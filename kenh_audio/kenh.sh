@@ -19,6 +19,12 @@ cap_nhat() {
   git fetch origin "$NHANH" && git checkout "$NHANH" && git pull --ff-only origin "$NHANH" || {
     echo "Không cập nhật được (anh có sửa file trong repo không? xem: git status)"; return 1; }
   "$REPO/.venv/bin/pip" install -q -r kenh_audio/requirements.txt
+  sudo timedatectl set-timezone Asia/Ho_Chi_Minh 2>/dev/null || true
+  local dich="$HOME/.config/systemd/user"; mkdir -p "$dich"
+  for f in kenh-audio.service kenh-audio.timer; do
+    sed "s|__REPO__|$REPO|g" "kenh_audio/he_thong/$f" > "$dich/$f"
+  done
+  systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now kenh-audio.timer 2>/dev/null
   echo "Đã cập nhật."
 }
 

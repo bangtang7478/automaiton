@@ -2,7 +2,7 @@
 Description=Hen gio chay kenh audio hang dem
 
 [Timer]
-OnCalendar=*-*-* 01:00:00
+OnCalendar=*-*-* 01:00:00 Asia/Ho_Chi_Minh
 Persistent=true
 
 [Install]

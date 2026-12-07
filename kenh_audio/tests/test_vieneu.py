@@ -21,7 +21,7 @@ class VieneuGia:
 
     def __init__(self):
         self.goi = []
-        self._v = {"Ngọc Linh": "female", "Trúc Ly": "female", "Hải Đăng": "male"}
+        self._v = {"Ngọc Linh": "female", "Ngọc Huyền": "female", "Trúc Ly": "female", "Hải Đăng": "male"}
 
     def list_preset_voices(self):
         return [(f"⭐ {n}", n) for n in self._v]
@@ -60,7 +60,7 @@ def gia(monkeypatch):
 
 def test_mac_dinh_la_vieneu_nu(cfg):
     assert cfg["giong"]["engine"] == "vieneu"
-    assert cfg["giong"]["vieneu_voice"] == "Ngọc Linh"
+    assert cfg["giong"]["vieneu_voice"] == "Ngọc Huyền"
     assert cfg["giong"]["voice_du_phong"] == "vi-VN-HoaiMyNeural"
 
 
@@ -73,7 +73,7 @@ def test_goi_dung_voice_va_ref(cfg, gia, tmp_path):
     giong_doc._tts_vieneu("Xin chào.", cfg, tmp_path / "a.wav")
     assert (tmp_path / "a.wav").stat().st_size > 0
     text, kw = gia.goi[-1]
-    assert kw["voice"] == "Ngọc Linh" and "ref_audio" not in kw
+    assert kw["voice"] == "Ngọc Huyền" and "ref_audio" not in kw
     assert kw["max_chars"] == giong_doc.TOI_DA_VIENEU
 
     cfg["giong"]["vieneu_ref_audio"] = "du_lieu/giong_mau.wav"
@@ -117,6 +117,6 @@ def test_nghe_thu(cfg, gia, monkeypatch):
                         lambda t, c, ra: Path(ra).write_bytes(b"mp3"))
     files = giong_doc.nghe_thu(cfg)
     ten = sorted(f.name for f in files)
-    assert ten == sorted(["edge_HoaiMy.mp3", "Ngọc_Linh.wav", "Trúc_Ly.wav"])
+    assert ten == sorted(["edge_HoaiMy.mp3", "Ngọc_Linh.wav", "Ngọc_Huyền.wav", "Trúc_Ly.wav"])
     assert all(f.exists() for f in files)
-    assert [kw["voice"] for _, kw in gia.goi] == ["Ngọc Linh", "Trúc Ly"]  # không có giọng nam
+    assert [kw["voice"] for _, kw in gia.goi] == ["Ngọc Linh", "Ngọc Huyền", "Trúc Ly"]  # không có giọng nam

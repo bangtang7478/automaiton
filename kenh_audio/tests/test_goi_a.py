@@ -33,6 +33,7 @@ def cfg(tmp_path):
     c["_goc"] = str(tmp_path)  # mọi đường dẫn tương đối nằm trong thư mục tạm
     c["chung"]["thu_muc_du_lieu"] = "du_lieu"
     c["giong"]["engine"] = "edge"  # test cũ dùng edge giả; test VieNeu ở test_vieneu.py
+    c["kenh"] = {"loi_mo_dau": "", "loi_ket": ""}  # test cũ đo mốc chương không có lời giới thiệu
     return c
 
 
@@ -199,3 +200,11 @@ def test_thumbnail(cfg, tmp_path):
     with Image.open(ra) as im:
         assert im.size == (1280, 720) and im.format == "JPEG"
     assert ra.stat().st_size < 2 * 1024 * 1024
+
+
+def test_loi_mo_dau_va_ket():
+    c = cau_hinh.doc()
+    c["kenh"]["ten_kenh"] = "Truyện Đêm"
+    loi = giong_doc.loi_mo_dau_va_ket({"tieu_de": "Sống Lại"}, c)
+    assert "kênh Truyện Đêm" in loi["mo_dau"] and "Sống Lại" in loi["mo_dau"]
+    assert "Truyện Đêm" in loi["ket"]

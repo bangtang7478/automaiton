@@ -74,6 +74,9 @@ mkdir -p du_lieu dau_ra
 buoc "8b. Tải sẵn model giọng đọc VieNeu (từ Hugging Face, một lần)"
 .venv/bin/python -c "from vieneu import Vieneu; Vieneu(mode='v3turbo', backend='onnx'); print('Đã tải model VieNeu.')"
 
+buoc "8d. Đặt múi giờ máy về giờ Việt Nam"
+sudo timedatectl set-timezone Asia/Ho_Chi_Minh || true
+
 buoc "9/10 Cài systemd user timer"
 DICH="$HOME/.config/systemd/user"
 mkdir -p "$DICH"

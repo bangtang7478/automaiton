@@ -273,6 +273,22 @@ def _thoi_luong_file(p: Path) -> float:
     return float(r.stdout.strip())
 
 
+def loi_mo_dau_va_ket(kb: dict, cfg) -> dict:
+    """Lời giới thiệu kênh ở đầu và lời chào ở cuối video, lấy từ mục [kenh] của cấu hình."""
+    k = cfg.get("kenh", {}) if isinstance(cfg, dict) else {}
+    ten = (k.get("ten_kenh") or "").strip()
+    gia_tri = {"ten_kenh": ten or "truyện audio", "tieu_de": kb.get("tieu_de", "").strip()}
+    mo = (k.get("loi_mo_dau") or "").strip()
+    ket = (k.get("loi_ket") or "").strip()
+    try:
+        mo = mo.format(**gia_tri) if mo else ""
+        ket = ket.format(**gia_tri) if ket else ""
+    except (KeyError, IndexError, ValueError):
+        logger.warning("Lời mở đầu/kết trong cấu hình sai mẫu, bỏ qua")
+        mo, ket = "", ""
+    return {"mo_dau": mo, "ket": ket}
+
+
 def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
     """Đọc toàn bộ kịch bản -> thu_muc/giong.m4a. Trả {audio, thoi_luong, moc_chuong}."""
     thu_muc = Path(thu_muc)
@@ -281,7 +297,10 @@ def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
 
     # danh sách đoạn: (văn bản, chỉ số chương bắt đầu hoặc None, lặng sau đoạn)
     doan_list: list[tuple[str, int | None, float]] = []
-    if kb.get("tieu_de"):
+    loi = loi_mo_dau_va_ket(kb, cfg)
+    if loi["mo_dau"]:
+        doan_list.append((loi["mo_dau"], None, LANG_GIUA_CHUONG))
+    elif kb.get("tieu_de"):
         doan_list.append((kb["tieu_de"], None, LANG_GIUA_CHUONG))
     for i, ch in enumerate(kb.get("chuong", [])):
         cac_doan = [d.strip() for d in ch.get("doan", []) if d.strip()]
@@ -290,6 +309,8 @@ def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
             doan_list.append((d, None, LANG_GIUA_CHUONG if j == len(cac_doan) - 1 else LANG_GIUA_DOAN))
     if not doan_list:
         raise ValueError("Kịch bản rỗng")
+    if loi["ket"]:
+        doan_list.append((loi["ket"], None, LANG_GIUA_CHUONG))
     # sau đoạn cuối cùng không cần lặng dài
     doan_list[-1] = (doan_list[-1][0], doan_list[-1][1], 0.0)
 

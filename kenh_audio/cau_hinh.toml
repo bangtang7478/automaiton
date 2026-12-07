@@ -1,5 +1,11 @@
 # Cấu hình kênh audio truyện trùng sinh. Sửa file này rồi chạy lại, không cần sửa code.
 
+[kenh]
+ten_kenh = ""                 # tên kênh YouTube, đọc ở lời giới thiệu đầu video
+# {ten_kenh} và {tieu_de} sẽ được thay tự động. Để trống loi_ket nếu không muốn lời chào cuối.
+loi_mo_dau = "Xin chào quý vị và các bạn, chào mừng đến với kênh {ten_kenh}. Đêm nay, mời quý vị cùng lắng nghe câu chuyện: {tieu_de}."
+loi_ket = "Câu chuyện đến đây là kết thúc. Cảm ơn quý vị đã lắng nghe kênh {ten_kenh}. Nếu thấy hay, hãy bấm đăng ký và nhấn chuông để nghe truyện mới mỗi ngày. Chúc quý vị ngủ ngon."
+
 [chung]
 so_video_moi_lan = 2          # mỗi đêm làm 2 video (khớp 2 giờ đăng 11:00 và 19:00)
 thu_muc_du_lieu = "du_lieu"
@@ -38,7 +44,7 @@ the_loai = [
 
 [giong]
 engine = "vieneu"             # "vieneu" (offline, CPU, giọng nữ kể chuyện) | "edge" (cần mạng) | "piper" (offline)
-vieneu_voice = "Ngọc Linh"    # giọng nữ Bắc, phong cách kể chuyện; nghe thử: python -m kenh_audio nghe-thu
+vieneu_voice = "Ngọc Huyền"   # anh đã chốt giọng Ngọc Huyền; nghe thử: python -m kenh_audio nghe-thu
 vieneu_ref_audio = ""         # file wav 5-10 giây giọng của chính mình (nếu muốn giọng riêng), vd "du_lieu/giong_mau.wav"
 vieneu_ref_text = ""          # lời trong file mẫu (VieNeu v3 Turbo không bắt buộc)
 voice_du_phong = "vi-VN-HoaiMyNeural"  # giọng edge dùng khi VieNeu lỗi hẳn
