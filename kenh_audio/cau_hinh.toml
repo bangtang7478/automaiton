@@ -1,7 +1,7 @@
 # Cấu hình kênh audio truyện trùng sinh. Sửa file này rồi chạy lại, không cần sửa code.
 
 [kenh]
-ten_kenh = "Kể Chuyện Đêm Mưa"               # tên kênh YouTube, đọc ở lời giới thiệu đầu video
+ten_kenh = "Băng Băng Audio"                 # tên kênh YouTube, đọc ở lời giới thiệu đầu video
 # {ten_kenh} và {tieu_de} sẽ được thay tự động. Để trống loi_ket nếu không muốn lời chào cuối.
 loi_mo_dau = "Xin chào quý vị và các bạn, chào mừng đến với kênh {ten_kenh}. Đêm nay, mời quý vị cùng lắng nghe câu chuyện: {tieu_de}."
 loi_ket = "Câu chuyện đến đây là kết thúc. Cảm ơn quý vị đã lắng nghe kênh {ten_kenh}. Nếu thấy hay, hãy bấm đăng ký và nhấn chuông để nghe truyện mới mỗi ngày. Chúc quý vị ngủ ngon."
