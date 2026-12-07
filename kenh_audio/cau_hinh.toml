@@ -1,13 +1,13 @@
 # Cấu hình kênh audio truyện trùng sinh. Sửa file này rồi chạy lại, không cần sửa code.
 
 [kenh]
-ten_kenh = ""                 # tên kênh YouTube, đọc ở lời giới thiệu đầu video
+ten_kenh = "Kể Chuyện Đêm Mưa"               # tên kênh YouTube, đọc ở lời giới thiệu đầu video
 # {ten_kenh} và {tieu_de} sẽ được thay tự động. Để trống loi_ket nếu không muốn lời chào cuối.
 loi_mo_dau = "Xin chào quý vị và các bạn, chào mừng đến với kênh {ten_kenh}. Đêm nay, mời quý vị cùng lắng nghe câu chuyện: {tieu_de}."
 loi_ket = "Câu chuyện đến đây là kết thúc. Cảm ơn quý vị đã lắng nghe kênh {ten_kenh}. Nếu thấy hay, hãy bấm đăng ký và nhấn chuông để nghe truyện mới mỗi ngày. Chúc quý vị ngủ ngon."
 
 [chung]
-so_video_moi_lan = 2          # mỗi đêm làm 2 video (khớp 2 giờ đăng 11:00 và 19:00)
+so_video_moi_lan = 2          # mỗi đêm làm 2 video (khớp 2 giờ đăng 19:00 và 21:00)
 thu_muc_du_lieu = "du_lieu"
 thu_muc_ra = "dau_ra"
 email_lien_he = "bangtang7478@users.noreply.github.com"   # dùng trong User-Agent khi tải ảnh Wikimedia
@@ -117,7 +117,7 @@ tu_kiem_tra_duyet = true
 client_secret = "du_lieu/client_secret.json"
 token = "du_lieu/token.json"
 danh_muc = "24"               # Entertainment
-gio_dang = ["11:00", "19:00"] # giờ đăng mỗi ngày (giờ Việt Nam): 11h sáng và 7h tối
+gio_dang = ["19:00", "21:00"] # giờ đăng mỗi ngày (giờ Việt Nam): 7h tối và 9h tối
 mui_gio = "Asia/Ho_Chi_Minh"
 hen_gio = true                # true: để riêng tư và hẹn giờ công khai; false: công khai ngay
 xoa_sau_khi_dang = true
