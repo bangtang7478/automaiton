@@ -12,7 +12,7 @@ import json
 import logging
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import cau_hinh
@@ -113,6 +113,94 @@ def _buoc_san_xuat(cfg: dict, tm: Path) -> None:
                                 kb=kb, nhan_vat=nhan_vat)
 
 
+KHOANG_KIEM_TRA = timedelta(hours=20)
+_da_kiem_tra_luot = False          # chỉ kiểm tra duyệt tối đa 1 lần mỗi lượt chạy
+_tieu_de_kenh_cache: set[str] | None = None
+
+
+def _dat_lai_cache() -> None:
+    global _da_kiem_tra_luot, _tieu_de_kenh_cache
+    _da_kiem_tra_luot = False
+    _tieu_de_kenh_cache = None
+
+
+def _file_kiem_duyet(cfg: dict) -> Path:
+    return duong_dan(cfg, cfg["chung"]["thu_muc_du_lieu"]) / "kiem_duyet.json"
+
+
+def _doc_kiem_duyet(cfg: dict) -> dict:
+    try:
+        d = json.loads(_file_kiem_duyet(cfg).read_text("utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _ghi_kiem_duyet(cfg: dict, da_duyet: bool) -> None:
+    p = _file_kiem_duyet(cfg)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tam = p.with_suffix(".tmp")
+    tam.write_text(json.dumps({"da_duyet": bool(da_duyet),
+                               "lan_kiem_tra_cuoi": datetime.now(timezone.utc).isoformat()},
+                              ensure_ascii=False, indent=1), "utf-8")
+    tam.replace(p)
+
+
+def _kiem_tra_ngay(cfg: dict) -> bool | None:
+    """Chạy kiểm tra thật, ghi file trạng thái nếu xác định được. True/False/None."""
+    from . import youtube
+
+    kq = youtube.kiem_tra_da_duyet(cfg)
+    if kq is not None:
+        _ghi_kiem_duyet(cfg, kq)
+        if kq:
+            log.warning("=" * 60)
+            log.warning("YouTube đã duyệt project: từ giờ agent tự đăng")
+            log.warning("=" * 60)
+    return kq
+
+
+def _da_duyet(cfg: dict) -> bool:
+    """Project YouTube API đã qua kiểm duyệt chưa (cấu hình, hoặc tự phát hiện mỗi ~20 giờ)."""
+    global _da_kiem_tra_luot
+    yt = cfg["youtube"]
+    if yt.get("da_qua_kiem_duyet"):
+        return True
+    kd = _doc_kiem_duyet(cfg)
+    if kd.get("da_duyet") is True:
+        return True
+    if _da_kiem_tra_luot or not yt.get("tu_kiem_tra_duyet", True):
+        return False
+    if not duong_dan(cfg, yt.get("token", "du_lieu/token.json")).exists():
+        return False
+    try:
+        cuoi = datetime.fromisoformat(str(kd.get("lan_kiem_tra_cuoi", "")))
+        if cuoi.tzinfo is None:
+            cuoi = cuoi.replace(tzinfo=timezone.utc)
+    except ValueError:
+        cuoi = None
+    if cuoi and datetime.now(timezone.utc) - cuoi < KHOANG_KIEM_TRA:
+        return False
+    _da_kiem_tra_luot = True
+    return _kiem_tra_ngay(cfg) is True
+
+
+def _tieu_de_tren_kenh(cfg: dict) -> set[str]:
+    """Tiêu đề video đã có trên kênh, lấy 1 lần mỗi lượt chạy. Ném lỗi nếu không lấy được."""
+    global _tieu_de_kenh_cache
+    if _tieu_de_kenh_cache is None:
+        from . import youtube
+        _tieu_de_kenh_cache = youtube.tieu_de_da_co_tren_kenh(cfg)
+    return _tieu_de_kenh_cache
+
+
+def _xoa_file_nang(cfg: dict, tm: Path, tt: dict) -> None:
+    if cfg["youtube"].get("xoa_sau_khi_dang", True):
+        for f in [tm / "video.mp4", Path(tt.get("audio", tm / "giong.m4a"))]:
+            f.unlink(missing_ok=True)
+        shutil.rmtree(tm / "tts", ignore_errors=True)
+
+
 def _buoc_dang(cfg: dict, tm: Path) -> bool:
     """Trả về False nếu hết hạn mức YouTube (để lần sau đăng tiếp)."""
     from . import lich, youtube
@@ -121,7 +209,7 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
     if tt.get("video_id"):
         return True
     kb = json.loads((tm / "kich_ban.json").read_text("utf-8"))
-    if not cfg["youtube"].get("da_qua_kiem_duyet", False):
+    if not _da_duyet(cfg):
         # Project API chưa qua kiểm duyệt của YouTube: video tải lên bằng API sẽ bị KHÓA ở chế độ riêng tư vĩnh viễn.
         # Nên không tải lên, để sẵn video + tiêu đề + mô tả cho anh đăng tay bằng YouTube Studio.
         if not tt.get("cho_dang_tay"):
@@ -137,7 +225,34 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
             _tt_ghi(tm, cho_dang_tay=True, gio_dang=gio_vn.isoformat())
             log.warning("[%s] Chưa bật da_qua_kiem_duyet: KHÔNG tải lên YouTube. Video sẵn để đăng tay ở %s", tm.name, tm)
         return True
-    gio = lich.gio_dang_ke_tiep(cfg) if cfg["youtube"].get("hen_gio", True) else None
+    hen_gio = cfg["youtube"].get("hen_gio", True)
+    gio = None
+    if tt.get("cho_dang_tay"):
+        # video từng chờ đăng tay: nếu anh đã đăng rồi thì không tải trùng
+        tieu_de = _tieu_de_video(kb).replace("<", "").replace(">", "").strip()[:100]
+        try:
+            da_co = tieu_de in _tieu_de_tren_kenh(cfg)
+        except (youtube.LoiHanMuc, youtube.ChuaDangNhap) as e:
+            log.warning("[%s] Chưa kiểm tra được video đã đăng tay (%s), để lần sau", tm.name, e)
+            return False
+        except Exception as e:  # noqa: BLE001
+            log.warning("[%s] Không đọc được danh sách video trên kênh (%s), để lần sau", tm.name, e)
+            return True
+        if da_co:
+            _tt_ghi(tm, video_id="dang-tay", da_dang=datetime.now().isoformat())
+            log.info("[%s] Video đã được đăng tay trên kênh, không tải lại", tm.name)
+            _xoa_file_nang(cfg, tm, tt)
+            return True
+        try:
+            cu = datetime.fromisoformat(tt["gio_dang"]) if tt.get("gio_dang") else None
+            if cu is not None and cu.tzinfo is None:
+                cu = cu.replace(tzinfo=timezone.utc)
+        except ValueError:
+            cu = None
+        if hen_gio and cu is not None and cu >= datetime.now(timezone.utc) + timedelta(hours=1):
+            gio = cu.astimezone(timezone.utc)  # dùng lại giờ đã giữ chỗ
+    if gio is None and hen_gio:
+        gio = lich.gio_dang_ke_tiep(cfg)
     try:
         vid = youtube.tai_len(cfg, tm / "video.mp4", tm / "thumbnail.jpg", _tieu_de_video(kb),
                               _mo_ta(kb, tt.get("moc_chuong", [])), kb.get("the", []), gio)
@@ -152,11 +267,23 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
     _tt_ghi(tm, video_id=vid, gio_dang=gio.isoformat() if gio else "ngay", da_dang=datetime.now().isoformat())
     log.info("[%s] Đã tải lên https://youtu.be/%s, công khai lúc %s", tm.name, vid,
              gio.astimezone().strftime("%d/%m %H:%M") if gio else "ngay bây giờ")
-    if cfg["youtube"].get("xoa_sau_khi_dang", True):
-        for f in [tm / "video.mp4", Path(tt.get("audio", tm / "giong.m4a"))]:
-            f.unlink(missing_ok=True)
-        shutil.rmtree(tm / "tts", ignore_errors=True)
+    _xoa_file_nang(cfg, tm, tt)
     return True
+
+
+def kiem_tra_duyet(cfg: dict) -> None:
+    """Lệnh kiem-tra-duyet: kiểm tra ngay, in kết quả, ghi du_lieu/kiem_duyet.json."""
+    if not duong_dan(cfg, cfg["youtube"]["token"]).exists():
+        print("Chưa đăng nhập YouTube, chạy dang-nhap trước.")
+        return
+    print("Đang tải thử video 3 giây để kiểm tra (mất vài phút, video thử sẽ được xóa ngay)...")
+    kq = _kiem_tra_ngay(cfg)
+    if kq is True:
+        print("ĐÃ DUYỆT: YouTube đã duyệt project. Từ giờ agent tự đăng hẹn giờ.")
+    elif kq is False:
+        print("CHƯA DUYỆT: YouTube vẫn ép video tải lên bằng API về riêng tư. Tiếp tục đăng tay theo dang_tay.txt.")
+    else:
+        print("KHÔNG XÁC ĐỊNH ĐƯỢC (lỗi mạng, hết hạn mức hoặc chưa đăng nhập). Xem nhat_ky.log, thử lại sau.")
 
 
 def lam(cfg: dict, so_video: int, dang: bool = True) -> None:
@@ -225,6 +352,7 @@ def main(argv: list[str] | None = None) -> None:
     l.add_argument("--so-video", type=int)
     l.add_argument("--khong-dang", action="store_true")
     sub.add_parser("thu", help="chạy thử nhanh, không đăng")
+    sub.add_parser("kiem-tra-duyet", help="kiểm tra ngay YouTube đã duyệt project chưa")
     sub.add_parser("nghe-thu", help="tạo file nghe thử các giọng nữ")
     a = p.parse_args(argv)
 
@@ -235,6 +363,8 @@ def main(argv: list[str] | None = None) -> None:
         youtube.dang_nhap(cfg)
     elif a.lenh == "lam":
         lam(cfg, a.so_video or int(cfg["chung"].get("so_video_moi_lan", 1)), dang=not a.khong_dang)
+    elif a.lenh == "kiem-tra-duyet":
+        kiem_tra_duyet(cfg)
     elif a.lenh == "nghe-thu":
         from . import giong_doc
         files = giong_doc.nghe_thu(cfg)

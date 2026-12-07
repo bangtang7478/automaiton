@@ -34,7 +34,7 @@ Việt Nam thật → dựng video ~60 phút → thumbnail ảnh phong cảnh + 
 
 **Quan trọng:** video tải lên bằng API từ project Google Cloud *chưa qua kiểm duyệt* của YouTube sẽ bị khóa ở chế độ
 riêng tư vĩnh viễn. Vì vậy cấu hình để `da_qua_kiem_duyet = false`: agent vẫn làm video nhưng không tự đăng, anh đăng tay
-cho tới khi YouTube duyệt project (bước 2.6), rồi đổi thành `true`.
+cho tới khi YouTube duyệt project (bước 2.6); khi đó agent tự phát hiện và tự đăng, không cần đổi cấu hình.
 
 2.1. Vào https://console.cloud.google.com → chọn project → **New Project**, đặt tên `kenh-audio` → Create.
 
@@ -62,7 +62,9 @@ scp client_secret.json root@<IP-VPS>:~/automaiton/du_lieu/
 2.6. Xin kiểm duyệt để video được công khai: mở form **YouTube API Services - Audit and Quota Extension**
 (https://support.google.com/youtube/contact/yt_api_form), chọn yêu cầu kiểm duyệt, điền số project (Project number ở
 trang chủ Cloud Console), mô tả: công cụ cá nhân tự đăng video lên kênh của chính mình, không thu thập dữ liệu người khác.
-Duyệt có thể mất vài tuần. Được duyệt thì sửa `da_qua_kiem_duyet = true` (`kenh sua-cau-hinh`).
+Duyệt có thể mất vài tuần. Được duyệt thì anh không cần làm gì: agent tự phát hiện (mỗi ngày tự thử tải 1 video 3 giây
+rồi xóa ngay) và tự chuyển sang đăng hẹn giờ 11:00/19:00. Mỗi lần thử tốn ~1.650 đơn vị hạn mức (tải lên 1.600 + xóa 50),
+chỉ 1 lần/ngày. Muốn kiểm tra ngay: `kenh kiem-tra-duyet`. Tắt tự kiểm tra: `tu_kiem_tra_duyet = false`.
 
 ## 3. Đăng nhập YouTube trên VPS
 
@@ -85,6 +87,10 @@ scp -r root@<IP-VPS>:~/automaiton/dau_ra/<mã-video> .
 Mở YouTube Studio → Tạo → Tải video lên `video.mp4`, dán tiêu đề/mô tả/thẻ từ `dang_tay.txt`, ảnh bìa `thumbnail.jpg`,
 mục "Nội dung bị thay đổi/tổng hợp" chọn **Có**, rồi Lên lịch.
 Đăng xong xóa thư mục đó trên VPS để đỡ tốn ổ: `rm -r ~/automaiton/dau_ra/<mã-video>`.
+
+Khi YouTube duyệt project, agent tự chuyển sang tự đăng, kể cả các video đang chờ đăng tay: video nào đã có trên kênh
+(trùng tiêu đề) thì bỏ qua, chưa có thì tải lên hẹn giờ (giữ giờ đã giữ chỗ nếu còn hạn, không thì lấy khung 11:00/19:00 kế tiếp).
+`kenh trang-thai` hiện dòng "Đăng tự động" cho biết đã bật chưa.
 
 ## 4. Chạy thử
 

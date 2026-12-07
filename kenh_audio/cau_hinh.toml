@@ -101,9 +101,13 @@ so_buoc_ve = 4                      # nhiều bước hơn = đẹp hơn nhưng 
 
 [youtube]
 # QUAN TRỌNG: project Google Cloud chưa qua kiểm duyệt (audit) của YouTube thì mọi video tải lên bằng API
-# bị khóa ở chế độ riêng tư, không gỡ được. Để false cho tới khi YouTube báo duyệt xong, khi đó đổi thành true.
-# Trong lúc chờ: agent vẫn làm video, để sẵn video + dang_tay.txt trong dau_ra/<mã>/ để anh đăng tay.
+# bị khóa ở chế độ riêng tư, không gỡ được. Trong lúc chờ: agent vẫn làm video, để sẵn video + dang_tay.txt
+# trong dau_ra/<mã>/ để anh đăng tay. Không cần tự sửa nữa: khi YouTube duyệt, agent tự phát hiện (xem tu_kiem_tra_duyet).
+# Chỉ đặt true để ÉP coi như đã duyệt (bỏ qua kiểm tra); để false là đúng.
 da_qua_kiem_duyet = false
+# true: mỗi ngày tự thử tải 1 video 3 giây (rồi xóa ngay) để biết YouTube đã duyệt chưa; duyệt rồi thì tự đăng.
+# Mỗi lần thử tốn ~1.650 đơn vị hạn mức API (tải lên 1.600 + xóa 50), chỉ 1 lần/ngày.
+tu_kiem_tra_duyet = true
 client_secret = "du_lieu/client_secret.json"
 token = "du_lieu/token.json"
 danh_muc = "24"               # Entertainment

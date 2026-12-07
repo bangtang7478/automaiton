@@ -31,6 +31,21 @@ trang_thai() {
   systemctl --user list-timers kenh-audio.timer --no-pager 2>/dev/null | head -3 || echo "(chưa bật)"
   if systemctl --user is-active --quiet kenh-audio.service 2>/dev/null; then echo ">> Agent ĐANG CHẠY"; fi
   echo
+  echo "== Đăng tự động"
+  "$PY" - "$DL/kiem_duyet.json" <<'PYEOF'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+try:
+    d = json.loads(p.read_text("utf-8")) if p.exists() else {}
+except ValueError:
+    d = {}
+if d.get("da_duyet"):
+    print("Đăng tự động: ĐÃ BẬT (YouTube đã duyệt)")
+else:
+    print(f"Đăng tự động: CHƯA (đang chờ YouTube duyệt, đăng tay theo dang_tay.txt; kiểm tra lần cuối: {d.get('lan_kiem_tra_cuoi', 'chưa kiểm tra')[:16]})")
+PYEOF
+  echo
   echo "== Video"
   if [ -d "$REPO/dau_ra" ]; then
     "$PY" - "$REPO/dau_ra" <<'PYEOF'
@@ -43,7 +58,9 @@ if not ds:
 for d in ds[-15:]:
     tt = json.loads((d / "trang_thai.json").read_text("utf-8")) if (d / "trang_thai.json").exists() else {}
     kb = json.loads((d / "kich_ban.json").read_text("utf-8")) if (d / "kich_ban.json").exists() else {}
-    if tt.get("video_id"):
+    if tt.get("video_id") == "dang-tay":
+        buoc = "ĐÃ ĐĂNG TAY"
+    elif tt.get("video_id"):
         buoc = f"ĐÃ ĐĂNG https://youtu.be/{tt['video_id']} (công khai: {tt.get('gio_dang', '?')[:16]})"
     elif tt.get("cho_dang_tay"):
         buoc = f"XONG, chờ đăng tay lúc {tt.get('gio_dang', '?')[11:16]} ngày {tt.get('gio_dang', '?')[8:10]}/{tt.get('gio_dang', '?')[5:7]} ({d})"
@@ -84,12 +101,13 @@ chay_lenh() {
     lam-nen)     can_cai; systemctl --user start --no-block kenh-audio.service
                  echo "Agent đang chạy nền (tắt SSH vẫn chạy). Xem tiến độ: kenh nhat-ky" ;;
     nhat-ky)     tail -n 40 -f "$DL/nhat_ky.log" ;;
+    kiem-tra-duyet) can_cai; "$PY" -m kenh_audio kiem-tra-duyet ;;
     trang-thai)  trang_thai ;;
     sua-cau-hinh) "${EDITOR:-nano}" "$REPO/kenh_audio/cau_hinh.toml" ;;
     bat-tu-dong) systemctl --user enable --now kenh-audio.timer && echo "Đã bật: tự làm video lúc 01:00 mỗi đêm." ;;
     tat-tu-dong) systemctl --user disable --now kenh-audio.timer && echo "Đã tắt tự chạy hằng đêm." ;;
     ""|menu)     menu ;;
-    *)           echo "Lệnh không rõ: $lenh"; echo "Các lệnh: cap-nhat nghe-thu thu dang-nhap lam [N] lam-nen nhat-ky trang-thai sua-cau-hinh bat-tu-dong tat-tu-dong"; exit 1 ;;
+    *)           echo "Lệnh không rõ: $lenh"; echo "Các lệnh: cap-nhat nghe-thu thu dang-nhap lam [N] lam-nen nhat-ky trang-thai kiem-tra-duyet sua-cau-hinh bat-tu-dong tat-tu-dong"; exit 1 ;;
   esac
 }
 

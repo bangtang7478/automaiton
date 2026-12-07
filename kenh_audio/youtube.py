@@ -221,3 +221,91 @@ def tai_len(cfg: dict, video: Path, thumbnail: Path, tieu_de: str, mo_ta: str,
         except Exception as e:  # noqa: BLE001
             log.warning("Không đặt được thumbnail (video vẫn đã đăng): %s", e)
     return video_id
+
+
+# ---------------------------------------------------------------- phát hiện project đã qua kiểm duyệt
+
+def _tao_video_thu(duong: Path) -> None:
+    """Video thử 3 giây: màn đen 1280x720 + im lặng."""
+    import subprocess
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error",
+         "-f", "lavfi", "-i", "color=c=black:s=1280x720:r=15:d=3",
+         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+         "-t", "3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(duong)],
+        check=True, capture_output=True, timeout=120,
+    )
+
+
+def kiem_tra_da_duyet(cfg: dict) -> bool | None:
+    """Tải thử video 3 giây (unlisted) rồi xem YouTube có ép về private không; luôn xóa video thử.
+
+    True = đã duyệt (còn unlisted), False = chưa duyệt (bị ép private), None = không xác định được.
+    Không ném lỗi ra ngoài.
+    """
+    yt = None
+    vid = None
+    try:
+        from googleapiclient.http import MediaFileUpload
+
+        yt = lay_dich_vu(cfg)
+        with tempfile.TemporaryDirectory(prefix="kiemtra_") as tmp:
+            f = Path(tmp) / "thu.mp4"
+            _tao_video_thu(f)
+            body = {
+                "snippet": {"title": "kiem tra he thong - se xoa", "description": "", "categoryId": "24"},
+                "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False},
+            }
+            media = MediaFileUpload(str(f), mimetype="video/mp4", chunksize=CHUNK, resumable=True)
+            req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+            resp = None
+            while resp is None:
+                _, resp = _thu_lai(req.next_chunk, "Tải video thử")
+            vid = resp["id"]
+        log.info("Đã tải video thử %s để kiểm tra kiểm duyệt", vid)
+
+        privacy = None
+        for lan in range(15):  # tối đa ~5 phút, 20 giây một lần
+            r = _thu_lai(lambda: yt.videos().list(part="status", id=vid).execute(), "Đọc trạng thái video thử")
+            items = (r or {}).get("items") or []
+            st = items[0].get("status", {}) if items else {}
+            privacy = st.get("privacyStatus")
+            if st.get("uploadStatus") and st.get("uploadStatus") != "uploaded":
+                break
+            if lan < 14:
+                time.sleep(20)
+        if privacy == "unlisted":
+            return True
+        if privacy == "private":
+            return False
+        return None
+    except Exception as e:  # noqa: BLE001  (gồm LoiHanMuc, ChuaDangNhap, lỗi mạng, thiếu ffmpeg)
+        log.warning("Không kiểm tra được trạng thái kiểm duyệt: %s", e)
+        return None
+    finally:
+        if vid and yt is not None:
+            try:
+                _thu_lai(lambda: yt.videos().delete(id=vid).execute(), "Xóa video thử")
+                log.info("Đã xóa video thử %s", vid)
+            except Exception as e:  # noqa: BLE001
+                log.warning("KHÔNG xóa được video thử %s, anh xóa tay trong YouTube Studio: %s", vid, e)
+
+
+def tieu_de_da_co_tren_kenh(cfg: dict) -> set[str]:
+    """Tiêu đề của 200 video gần nhất trên kênh (để biết video nào đã đăng tay)."""
+    yt = lay_dich_vu(cfg)
+    kenh = _thu_lai(lambda: yt.channels().list(part="contentDetails", mine=True).execute(), "Đọc kênh")
+    ds_up = kenh["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    kq: set[str] = set()
+    trang = None
+    for _ in range(4):
+        r = _thu_lai(lambda: yt.playlistItems().list(
+            part="snippet", playlistId=ds_up, maxResults=50, pageToken=trang).execute(), "Đọc danh sách video")
+        for it in r.get("items", []):
+            t = (it.get("snippet") or {}).get("title")
+            if t:
+                kq.add(t.strip())
+        trang = r.get("nextPageToken")
+        if not trang:
+            break
+    return kq
