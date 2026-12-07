@@ -135,7 +135,7 @@ systemctl --user list-timers
 
 Sửa `kenh_audio/cau_hinh.toml`:
 
-- Giờ đăng: `[youtube] gio_dang = ["19:00", "21:00"]` (mặc định 7h tối và 9h tối; `so_video_moi_lan = 2` để mỗi đêm làm đủ 2 video).
+- Giờ đăng: `[youtube] gio_dang = ["11:00", "19:00"]` (mặc định 11h trưa và 7h tối; `so_video_moi_lan = 2` để mỗi đêm làm đủ 2 video).
 - Giọng đọc: `[giong] voice`, `rate`, `pitch`.
 - Số video mỗi đêm: `[chung] so_video_moi_lan`.
 
@@ -150,5 +150,5 @@ Mỗi project Google Cloud có 10.000 đơn vị/ngày, mỗi lần tải lên t
 - Viết truyện: khoảng 2 đến 4 giờ mỗi video.
 - Giọng đọc: khoảng 1 đến 2 giờ mỗi video.
 - Dựng video: khoảng 15 phút.
-- 2 video mỗi đêm: khoảng 6 đến 12 giờ tính từ 01:00, vẫn kịp đăng 19:00 và 21:00.
+- 2 video mỗi đêm: khoảng 6 đến 12 giờ tính từ 01:00, video đầu thường xong trước 09:00 nên kịp 11:00; nếu xong muộn hơn thì tự dời sang khung 19:00 kế tiếp.
 - Dung lượng: khoảng 1,5 đến 2,6 GB mỗi video khi đang chờ đăng tay (chưa bị xóa). Xóa thư mục đã đăng tay trong `dau_ra/` để lấy lại chỗ; dưới 12 GB trống thì agent không tạo video mới.
