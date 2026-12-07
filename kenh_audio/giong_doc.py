@@ -1,0 +1,213 @@
+"""Giọng đọc: biến kịch bản thành một file audio (m4a) kèm mốc chương."""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import logging
+import re
+import subprocess
+import tempfile
+import time
+import wave
+from pathlib import Path
+
+logger = logging.getLogger(__name__)
+
+TOI_DA_KY_TU = 2500            # độ dài tối đa mỗi khúc gửi TTS
+LAN_CHO_THU_LAI = (2, 4, 8, 16)  # giây chờ giữa các lần thử lại
+LANG_GIUA_DOAN = 0.6
+LANG_GIUA_CHUONG = 1.5
+TAN_SO = 44100
+
+
+# ---------- tách khúc ----------
+
+def _tach_cau(van_ban: str) -> list[str]:
+    cau = re.split(r"(?<=[.!?…。])\s+|\n+", van_ban.strip())
+    return [c.strip() for c in cau if c.strip()]
+
+
+def tach_khuc(van_ban: str, toi_da: int = TOI_DA_KY_TU) -> list[str]:
+    """Chia văn bản thành các khúc <= toi_da ký tự, cắt ở ranh giới câu."""
+    van_ban = van_ban.strip()
+    if not van_ban:
+        return []
+    if len(van_ban) <= toi_da:
+        return [van_ban]
+    khuc: list[str] = []
+    hien_tai = ""
+    for cau in _tach_cau(van_ban):
+        # câu quá dài: cắt cứng theo dấu phẩy / khoảng trắng
+        while len(cau) > toi_da:
+            cat = max(cau.rfind(", ", 0, toi_da), cau.rfind("; ", 0, toi_da))
+            if cat < toi_da // 2:
+                cat = cau.rfind(" ", 0, toi_da)
+            if cat <= 0:
+                cat = toi_da
+            phan, cau = cau[: cat + 1].strip(), cau[cat + 1:].strip()
+            if hien_tai:
+                khuc.append(hien_tai)
+                hien_tai = ""
+            khuc.append(phan)
+        if not cau:
+            continue
+        if hien_tai and len(hien_tai) + 1 + len(cau) > toi_da:
+            khuc.append(hien_tai)
+            hien_tai = cau
+        else:
+            hien_tai = f"{hien_tai} {cau}".strip()
+    if hien_tai:
+        khuc.append(hien_tai)
+    return khuc
+
+
+# ---------- engine ----------
+
+def _tts_edge(van_ban: str, cfg: dict, ra: Path) -> None:
+    """Gọi edge-tts, ghi mp3 ra `ra`. (Tách riêng để test monkeypatch.)"""
+    import edge_tts
+
+    g = cfg.get("giong", {})
+    giong = g.get("voice", "vi-VN-NamMinhNeural")
+    rate = g.get("rate", "+0%")
+    pitch = g.get("pitch", "+0Hz")
+
+    async def chay():
+        await edge_tts.Communicate(van_ban, giong, rate=rate, pitch=pitch).save(str(ra))
+
+    asyncio.run(chay())
+
+
+def _tts_piper(van_ban: str, cfg: dict, ra: Path) -> None:
+    model = cfg.get("giong", {}).get("piper_model", "")
+    subprocess.run(["piper", "--model", model, "--output_file", str(ra)],
+                   input=van_ban.encode("utf-8"), check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def _doc_khuc(van_ban: str, cfg: dict, thu_muc_tts: Path, stt: int) -> Path:
+    """Đọc 1 khúc, có cache. Trả về đường dẫn file âm thanh (mp3 hoặc wav)."""
+    ma = hashlib.sha1((van_ban + str(cfg.get("giong", {}))).encode("utf-8")).hexdigest()[:10]
+    mp3 = thu_muc_tts / f"{stt:04d}_{ma}.mp3"
+    wav = thu_muc_tts / f"{stt:04d}_{ma}.wav"
+    for p in (mp3, wav):
+        if p.exists() and p.stat().st_size > 0:
+            return p
+
+    engine = cfg.get("giong", {}).get("engine", "edge")
+    loi_cuoi: Exception | None = None
+    if engine == "edge":
+        for lan in range(len(LAN_CHO_THU_LAI) + 1):
+            try:
+                tam = mp3.with_suffix(".part.mp3")
+                _tts_edge(van_ban, cfg, tam)
+                if not tam.exists() or tam.stat().st_size == 0:
+                    raise RuntimeError("edge-tts không trả về âm thanh")
+                tam.replace(mp3)
+                return mp3
+            except Exception as e:  # lỗi mạng / dịch vụ
+                loi_cuoi = e
+                if lan < len(LAN_CHO_THU_LAI):
+                    cho = LAN_CHO_THU_LAI[lan]
+                    logger.warning("edge-tts lỗi khúc %d (%s), thử lại sau %d s", stt, e, cho)
+                    time.sleep(cho)
+        logger.error("edge-tts hỏng hẳn ở khúc %d: %s", stt, loi_cuoi)
+
+    if cfg.get("giong", {}).get("piper_model"):
+        try:
+            logger.info("Dùng piper cho khúc %d", stt)
+            _tts_piper(van_ban, cfg, wav)
+            return wav
+        except Exception as e:
+            loi_cuoi = e
+            logger.error("piper lỗi: %s", e)
+    raise RuntimeError(f"Không tạo được giọng đọc khúc {stt}: {loi_cuoi}")
+
+
+# ---------- ghép ----------
+
+def _chay(lenh: list[str]) -> None:
+    r = subprocess.run(lenh, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{lenh[0]} lỗi: {r.stderr[-800:]}")
+
+
+def _sang_wav(nguon: Path, dich: Path) -> float:
+    """Chuyển về wav 44.1k mono s16, trả về thời lượng chính xác (giây)."""
+    _chay(["ffmpeg", "-y", "-v", "error", "-i", str(nguon), "-ar", str(TAN_SO), "-ac", "1",
+           "-c:a", "pcm_s16le", str(dich)])
+    with wave.open(str(dich), "rb") as w:
+        return w.getnframes() / w.getframerate()
+
+
+def _ghi_lang(duong: Path, giay: float) -> float:
+    n = int(round(giay * TAN_SO))
+    with wave.open(str(duong), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(TAN_SO)
+        w.writeframes(b"\x00\x00" * n)
+    return n / TAN_SO
+
+
+def _thoi_luong_file(p: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "default=nw=1:nk=1", str(p)], capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
+    """Đọc toàn bộ kịch bản -> thu_muc/giong.m4a. Trả {audio, thoi_luong, moc_chuong}."""
+    thu_muc = Path(thu_muc)
+    thu_muc_tts = thu_muc / "tts"
+    thu_muc_tts.mkdir(parents=True, exist_ok=True)
+
+    # danh sách đoạn: (văn bản, chỉ số chương bắt đầu hoặc None, lặng sau đoạn)
+    doan_list: list[tuple[str, int | None, float]] = []
+    if kb.get("tieu_de"):
+        doan_list.append((kb["tieu_de"], None, LANG_GIUA_CHUONG))
+    for i, ch in enumerate(kb.get("chuong", [])):
+        cac_doan = [d.strip() for d in ch.get("doan", []) if d.strip()]
+        doan_list.append((ch.get("ten", f"Chương {i + 1}"), i, LANG_GIUA_DOAN if cac_doan else LANG_GIUA_CHUONG))
+        for j, d in enumerate(cac_doan):
+            doan_list.append((d, None, LANG_GIUA_CHUONG if j == len(cac_doan) - 1 else LANG_GIUA_DOAN))
+    if not doan_list:
+        raise ValueError("Kịch bản rỗng")
+    # sau đoạn cuối cùng không cần lặng dài
+    doan_list[-1] = (doan_list[-1][0], doan_list[-1][1], 0.0)
+
+    moc = [0.0] * len(kb.get("chuong", []))
+    t = 0.0
+    stt = 0
+    with tempfile.TemporaryDirectory(prefix="wav_", dir=thu_muc) as tmp:
+        tmp = Path(tmp)
+        ds_concat: list[Path] = []
+        lang_cache: dict[float, Path] = {}
+        for van_ban, chuong_idx, lang in doan_list:
+            if chuong_idx is not None:
+                moc[chuong_idx] = round(t, 3)
+            khuc_list = tach_khuc(van_ban)
+            for k in khuc_list:
+                nguon = _doc_khuc(k, cfg, thu_muc_tts, stt)
+                wav = tmp / f"{stt:04d}.wav"
+                t += _sang_wav(nguon, wav)
+                ds_concat.append(wav)
+                stt += 1
+            if lang > 0:
+                if lang not in lang_cache:
+                    lang_cache[lang] = tmp / f"lang_{lang}.wav"
+                    _ghi_lang(lang_cache[lang], lang)
+                ds_concat.append(lang_cache[lang])
+                t += int(round(lang * TAN_SO)) / TAN_SO
+            logger.info("Đã đọc %d khúc, %.0f s", stt, t)
+
+        ds = tmp / "ds.txt"
+        ds.write_text("".join(f"file '{p.as_posix()}'\n" for p in ds_concat), encoding="utf-8")
+        audio = thu_muc / "giong.m4a"
+        _chay(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds),
+               "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(TAN_SO), "-ac", "1",
+               "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(audio)])
+
+    thoi_luong = _thoi_luong_file(audio)
+    logger.info("Xong giọng đọc: %.1f s, %d chương", thoi_luong, len(moc))
+    return {"audio": audio, "thoi_luong": thoi_luong, "moc_chuong": moc}

@@ -1,0 +1,77 @@
+# Cấu hình kênh audio truyện trùng sinh. Sửa file này rồi chạy lại, không cần sửa code.
+
+[chung]
+so_video_moi_lan = 1          # mỗi lần chạy (timer hằng đêm) làm bao nhiêu video
+thu_muc_du_lieu = "du_lieu"
+thu_muc_ra = "dau_ra"
+email_lien_he = "bangtang7478@users.noreply.github.com"   # dùng trong User-Agent khi tải ảnh Wikimedia
+
+[ollama]
+model = "qwen2.5:7b"          # viết tiếng Việt tốt, vừa 8 GB RAM. Máy 16 GB có thể đổi "qwen2.5:14b"
+url = "http://127.0.0.1:11434"
+tu_bat_tat = true             # tự bật ollama khi viết truyện, xong thì tắt
+nhiet_do = 0.85
+so_ngu_canh = 8192
+
+[kich_ban]
+so_chuong = 12                # 12 chương x ~850 chữ ≈ 10.000 chữ ≈ 60 phút đọc
+so_tu_moi_chuong = 850
+so_lan_thu_lai = 3
+# Các kiểu truyện trùng sinh / sống lại, agent chọn ngẫu nhiên và tránh lặp ý cũ
+the_loai = [
+  "trùng sinh về tuổi 18, làm lại cuộc đời, báo đáp cha mẹ, tránh sai lầm kiếp trước",
+  "sống lại trước ngày bị phản bội, lặng lẽ vạch trần kẻ phản bội",
+  "trùng sinh về thập niên 90 ở nông thôn Việt Nam, khởi nghiệp từ hai bàn tay trắng",
+  "người cha nghèo sống lại, quyết bù đắp cho vợ con đã chịu khổ",
+  "cô gái bị nhà chồng hắt hủi, sống lại trước đám cưới và chọn con đường khác",
+  "doanh nhân phá sản trùng sinh về 20 năm trước, nắm trước thời cơ",
+  "sinh viên nghèo sống lại, đổi số phận cả gia đình nhờ biết trước tương lai",
+  "người lính già sống lại tuổi đôi mươi, gặp lại người thương năm xưa",
+  "con bất hiếu sống lại khi mẹ còn sống, chuộc lỗi và báo hiếu",
+  "nhân viên văn phòng bị hãm hại, sống lại một năm trước, từng bước lật ngược thế cờ",
+]
+
+[giong]
+engine = "edge"               # "edge" (miễn phí, giọng tự nhiên) hoặc "piper" (chạy hoàn toàn offline)
+voice = "vi-VN-NamMinhNeural" # giọng nam
+rate = "-6%"                  # chậm nhẹ cho truyện đêm
+pitch = "-2Hz"
+piper_model = ""              # đường dẫn .onnx nếu dùng piper
+
+[anh]
+giay_moi_anh = 12
+so_anh_moi_video = 60
+kho_toi_da = 600
+wikimedia_rong_thumb = 1920   # cỡ ảnh thu nhỏ chuẩn của Wikimedia
+pexels_api_key = ""           # không bắt buộc; có key thì thêm nguồn ảnh Pexels
+pexels_tu_khoa = ["mountain landscape", "misty forest", "countryside sunset", "lake mountains", "rice terraces", "night sky landscape"]
+wikimedia_categories = [
+  "Featured pictures of landscapes",
+  "Quality images of landscapes",
+  "Featured pictures of mountains",
+  "Featured pictures of lakes",
+  "Featured pictures of forests",
+  "Featured pictures of sunsets",
+]
+
+[video]
+rong = 1920
+cao = 1080
+fps = 30
+crf = 23
+preset = "veryfast"
+nhac_nen_thu_muc = "du_lieu/nhac_nen"   # bỏ file mp3 nhạc không lời có bản quyền vào đây (không bắt buộc)
+am_luong_nhac_db = -24
+
+[thumbnail]
+font = "kenh_audio/fonts/BeVietnamPro-ExtraBold.ttf"
+
+[youtube]
+client_secret = "du_lieu/client_secret.json"
+token = "du_lieu/token.json"
+danh_muc = "24"               # Entertainment
+gio_dang = ["20:00"]          # giờ đăng mỗi ngày (giờ Việt Nam); thêm "11:00" nếu muốn 2 video/ngày
+mui_gio = "Asia/Ho_Chi_Minh"
+hen_gio = true                # true: để riêng tư và hẹn giờ công khai; false: công khai ngay
+xoa_sau_khi_dang = true
+the_mac_dinh = ["truyện audio", "trùng sinh", "sống lại", "truyện đêm khuya", "truyện ngắn", "nghe truyện"]
