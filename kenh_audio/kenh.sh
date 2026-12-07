@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Lệnh điều khiển kênh audio trên VPS. Gõ `kenh` để hiện menu, hoặc `kenh <lệnh>`.
+set -uo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+cd "$REPO" || exit 1
+PY="$REPO/.venv/bin/python"
+DL="$REPO/du_lieu"
+NHANH="kenh-audio-trung-sinh"
+
+can_cai() {
+  if [ ! -x "$PY" ]; then
+    echo "Chưa cài đặt. Chạy: bash $REPO/kenh_audio/cai_dat.sh"; exit 1
+  fi
+}
+
+cap_nhat() {
+  echo "==> Cập nhật code mới nhất"
+  git fetch origin "$NHANH" && git checkout "$NHANH" && git pull --ff-only origin "$NHANH" || {
+    echo "Không cập nhật được (anh có sửa file trong repo không? xem: git status)"; return 1; }
+  "$REPO/.venv/bin/pip" install -q -r kenh_audio/requirements.txt
+  echo "Đã cập nhật."
+}
+
+trang_thai() {
+  echo "== Máy"
+  free -h | sed -n 1,2p
+  df -h "$REPO" | tail -1 | awk '{print "Ổ đĩa: đã dùng "$3" / "$2" (còn "$4")"}'
+  echo
+  echo "== Lịch tự chạy hằng đêm"
+  systemctl --user list-timers kenh-audio.timer --no-pager 2>/dev/null | head -3 || echo "(chưa bật)"
+  if systemctl --user is-active --quiet kenh-audio.service 2>/dev/null; then echo ">> Agent ĐANG CHẠY"; fi
+  echo
+  echo "== Video"
+  if [ -d "$REPO/dau_ra" ]; then
+    "$PY" - "$REPO/dau_ra" <<'PYEOF'
+import json, sys
+from pathlib import Path
+goc = Path(sys.argv[1])
+ds = sorted(d for d in goc.iterdir() if d.is_dir() and not d.name.startswith(("thu-", "nghe_thu")))
+if not ds:
+    print("(chưa có video nào)")
+for d in ds[-15:]:
+    tt = json.loads((d / "trang_thai.json").read_text("utf-8")) if (d / "trang_thai.json").exists() else {}
+    kb = json.loads((d / "kich_ban.json").read_text("utf-8")) if (d / "kich_ban.json").exists() else {}
+    if tt.get("video_id"):
+        buoc = f"ĐÃ ĐĂNG https://youtu.be/{tt['video_id']} (công khai: {tt.get('gio_dang', '?')[:16]})"
+    elif tt.get("video_xong"):
+        buoc = "đã dựng, chờ đăng"
+    elif tt.get("thoi_luong"):
+        buoc = "đã có giọng đọc"
+    elif kb:
+        buoc = "đã có kịch bản"
+    else:
+        so = len(list(d.glob("chuong_*.json")))
+        buoc = f"đang viết ({so} chương)"
+    print(f"- {d.name}: {kb.get('tieu_de', '...')[:60]} | {buoc}")
+PYEOF
+  else
+    echo "(chưa có video nào)"
+  fi
+}
+
+chay_lenh() {
+  local lenh="${1:-}"; shift || true
+  case "$lenh" in
+    cap-nhat)    cap_nhat ;;
+    nghe-thu)    can_cai; "$PY" -m kenh_audio nghe-thu
+                 echo; echo "Tải file về laptop để nghe (chạy trên laptop):"
+                 echo "  scp -r $(whoami)@<IP-VPS>:$REPO/dau_ra/nghe_thu ."
+                 echo "Chọn xong: sửa dòng vieneu_voice trong kenh_audio/cau_hinh.toml (kenh sua-cau-hinh)" ;;
+    thu)         can_cai; "$PY" -m kenh_audio thu ;;
+    dang-nhap)   can_cai
+                 if [ ! -f "$DL/client_secret.json" ]; then
+                   echo "Thiếu $DL/client_secret.json. Xem mục 2 trong kenh_audio/HUONG_DAN.md, rồi copy lên bằng:"
+                   echo "  scp client_secret.json $(whoami)@<IP-VPS>:$DL/"; exit 1
+                 fi
+                 echo "Trên LAPTOP, mở một cửa sổ khác và chạy:  ssh -L 8080:localhost:8080 $(whoami)@<IP-VPS>"
+                 echo "rồi mở đường link hiện ra dưới đây bằng trình duyệt trên laptop."
+                 "$PY" -m kenh_audio dang-nhap ;;
+    lam)         can_cai; "$PY" -m kenh_audio lam --so-video "${1:-1}" ;;
+    lam-nen)     can_cai; systemctl --user start --no-block kenh-audio.service
+                 echo "Agent đang chạy nền (tắt SSH vẫn chạy). Xem tiến độ: kenh nhat-ky" ;;
+    nhat-ky)     tail -n 40 -f "$DL/nhat_ky.log" ;;
+    trang-thai)  trang_thai ;;
+    sua-cau-hinh) "${EDITOR:-nano}" "$REPO/kenh_audio/cau_hinh.toml" ;;
+    bat-tu-dong) systemctl --user enable --now kenh-audio.timer && echo "Đã bật: tự làm video lúc 01:00 mỗi đêm." ;;
+    tat-tu-dong) systemctl --user disable --now kenh-audio.timer && echo "Đã tắt tự chạy hằng đêm." ;;
+    ""|menu)     menu ;;
+    *)           echo "Lệnh không rõ: $lenh"; echo "Các lệnh: cap-nhat nghe-thu thu dang-nhap lam [N] lam-nen nhat-ky trang-thai sua-cau-hinh bat-tu-dong tat-tu-dong"; exit 1 ;;
+  esac
+}
+
+menu() {
+  cat <<'MENU'
+
+ ===== KÊNH AUDIO TRUYỆN TRÙNG SINH =====
+  1) Nghe thử các giọng nữ để chọn giọng
+  2) Làm 1 video ngắn để xem thử (không đăng)
+  3) Đăng nhập YouTube (làm 1 lần)
+  4) Làm video thật và hẹn giờ đăng (chạy nền, tắt SSH vẫn chạy)
+  5) Xem nhật ký đang chạy (Ctrl+C để thoát)
+  6) Xem trạng thái máy, lịch, video
+  7) Sửa cấu hình (giọng, giờ đăng, số video/ngày)
+  8) Cập nhật code mới nhất
+  9) Bật / tắt tự làm video mỗi đêm
+  0) Thoát
+MENU
+  read -rp " Chọn số: " so < /dev/tty
+  case "$so" in
+    1) chay_lenh nghe-thu ;;
+    2) chay_lenh thu ;;
+    3) chay_lenh dang-nhap ;;
+    4) chay_lenh lam-nen ;;
+    5) chay_lenh nhat-ky ;;
+    6) chay_lenh trang-thai ;;
+    7) chay_lenh sua-cau-hinh ;;
+    8) chay_lenh cap-nhat ;;
+    9) if systemctl --user is-enabled --quiet kenh-audio.timer 2>/dev/null; then chay_lenh tat-tu-dong; else chay_lenh bat-tu-dong; fi ;;
+    0|"") exit 0 ;;
+    *) echo "Không có lựa chọn $so" ;;
+  esac
+}
+
+chay_lenh "$@"

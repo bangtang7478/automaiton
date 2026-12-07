@@ -2,16 +2,33 @@
 
 Tất cả lệnh chạy trên VPS (Ubuntu 24.04) trừ khi có ghi "trên laptop".
 
-## 1. Cài đặt trên VPS
+## 1. Cài đặt trên VPS (một lệnh)
+
+Dán dòng này vào Terminal đang SSH vào VPS:
 
 ```bash
-git clone https://github.com/bangtang7478/automaiton
-cd automaiton
-git checkout kenh-audio-trung-sinh
-bash kenh_audio/cai_dat.sh
+curl -fsSL https://raw.githubusercontent.com/bangtang7478/automaiton/kenh-audio-trung-sinh/kenh_audio/cai_nhanh.sh | bash
 ```
 
-Script cài ffmpeg, Python venv, font, Ollama, tải model, thêm swap và bật timer chạy lúc 01:00 hằng đêm. Chạy lại nhiều lần được.
+Lệnh tự tải code về `~/automaiton`, cài ffmpeg, Python, font, Ollama, model AI, giọng đọc, thêm swap, bật lịch chạy 01:00 hằng đêm
+và tạo lệnh tắt `kenh`. Lần đầu mất 15-25 phút. Chạy lại lệnh này bất cứ lúc nào để cập nhật.
+
+Sau đó chỉ cần gõ `kenh` để hiện menu:
+
+```
+  1) Nghe thử các giọng nữ để chọn giọng
+  2) Làm 1 video ngắn để xem thử (không đăng)
+  3) Đăng nhập YouTube (làm 1 lần)
+  4) Làm video thật và hẹn giờ đăng (chạy nền, tắt SSH vẫn chạy)
+  5) Xem nhật ký đang chạy
+  6) Xem trạng thái máy, lịch, video
+  7) Sửa cấu hình (giọng, giờ đăng, số video/ngày)
+  8) Cập nhật code mới nhất
+  9) Bật / tắt tự làm video mỗi đêm
+```
+
+Quy trình agent mỗi video: viết truyện bằng Ollama (tự tắt khi xong) → đọc bằng giọng nữ VieNeu → tải ảnh phong cảnh
+Việt Nam thật → dựng video ~60 phút → thumbnail ảnh phong cảnh + chữ ngắn → tải lên YouTube hẹn giờ → xóa file video lớn.
 
 ## 2. Tạo OAuth client trên Google Cloud Console
 
