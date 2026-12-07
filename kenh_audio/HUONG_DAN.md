@@ -129,7 +129,7 @@ systemctl --user list-timers
 
 Sửa `kenh_audio/cau_hinh.toml`:
 
-- Giờ đăng: `[youtube] gio_dang = ["11:00", "19:00"]` (thêm `"11:00"` nếu muốn 2 video/ngày).
+- Giờ đăng: `[youtube] gio_dang = ["11:00", "19:00"]` (mặc định 11h sáng và 7h tối; `so_video_moi_lan = 2` để mỗi đêm làm đủ 2 video).
 - Giọng đọc: `[giong] voice`, `rate`, `pitch`.
 - Số video mỗi đêm: `[chung] so_video_moi_lan`.
 
