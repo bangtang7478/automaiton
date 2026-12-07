@@ -111,11 +111,39 @@ def _ve_chu(nen: Image.Image, dong: list[str], font, vien: int, cao_dong: int, x
         ve.text((xd, y + i * cao_dong), d, font=font, fill=mau, stroke_width=vien, stroke_fill=DEN)
 
 
-def _nen(anh: Path) -> Image.Image:
+def _nen(anh: Path, nhu_anh_that: bool = False) -> Image.Image:
     with Image.open(anh) as im:
         nen = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (RONG, CAO), Image.LANCZOS)
+    if nhu_anh_that:
+        # giữ ảnh phong cảnh sắc nét như ảnh chụp, chỉ tăng nhẹ màu và tương phản
+        from PIL import ImageEnhance
+        nen = ImageEnhance.Color(nen).enhance(1.15)
+        return ImageEnhance.Contrast(nen).enhance(1.06)
     nen = nen.filter(ImageFilter.GaussianBlur(3))
     return nen.point(lambda v: int(v * 0.5))
+
+
+def _diem_anh_dep(p: Path) -> float:
+    """Điểm chọn ảnh bìa: sáng vừa phải, nhiều màu, nét (ảnh thu nhỏ để tính nhanh)."""
+    from PIL import ImageStat
+    with Image.open(p) as im:
+        nho = im.convert("RGB").resize((160, 90))
+    r, g, b = [ImageStat.Stat(k).mean[0] for k in nho.split()]
+    sang = (r + g + b) / 3
+    mau = ImageStat.Stat(nho.convert("HSV").split()[1]).mean[0]
+    net = ImageStat.Stat(nho.convert("L").filter(ImageFilter.FIND_EDGES)).mean[0]
+    return mau * 1.0 + net * 2.0 - abs(sang - 130) * 0.8
+
+
+def chon_anh_bia(ds: list[Path]) -> Path:
+    """Chọn ảnh phong cảnh đẹp nhất trong danh sách làm nền thumbnail."""
+    diem = []
+    for p in ds:
+        try:
+            diem.append((_diem_anh_dep(Path(p)), p))
+        except Exception:  # noqa: BLE001
+            continue
+    return max(diem, key=lambda x: x[0])[1] if diem else ds[0]
 
 
 def _dan_nhan_vat(nen: Image.Image, duong_nv: Path) -> int:
@@ -158,17 +186,20 @@ def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg, kb: dict | None = None
     chu = (kb.get("thumbnail_chu") or "").strip().upper() or rut_gon_tieu_de(tieu_de)
     phu = (kb.get("thumbnail_phu") or "").strip()
 
-    nen = _nen(Path(anh))
     co_nv = bool(nhan_vat) and Path(nhan_vat).is_file()
+    nen = _nen(Path(anh), nhu_anh_that=not co_nv)
     if co_nv:
         try:
             _dan_nhan_vat(nen, Path(nhan_vat))
         except Exception as e:  # noqa: BLE001 - ảnh hỏng thì bỏ nhân vật
             logger.warning("Ảnh nhân vật lỗi (%s); dùng bố cục không nhân vật", e)
-            nen = _nen(Path(anh))
+            nen = _nen(Path(anh), nhu_anh_that=True)
             co_nv = False
-    # lớp tối nhẹ phía dưới để chữ nổi
-    lop = Image.linear_gradient("L").resize((RONG, CAO)).point(lambda v: int(v * 0.35))
+    # lớp tối phía dưới để chữ nổi (ảnh thật: chỉ tối nửa dưới, nửa trên giữ nguyên phong cảnh)
+    if co_nv:
+        lop = Image.linear_gradient("L").resize((RONG, CAO)).point(lambda v: int(v * 0.35))
+    else:
+        lop = Image.linear_gradient("L").resize((RONG, CAO)).point(lambda v: int(215 * max(0, v / 255 - 0.3) / 0.7) ** 1)
     nen = Image.composite(Image.new("RGB", (RONG, CAO), DEN), nen, lop)
     if co_nv:
         # tối thêm bên trái để chữ nổi
@@ -182,14 +213,24 @@ def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg, kb: dict | None = None
         vung_cao = CAO - 150
         can_giua = None
     else:
-        le, rong_chu = 90, RONG - 180
-        vung_cao = CAO - 170
-        can_giua = rong_chu
+        # chữ ở nửa dưới, canh trái, phong cảnh lộ rõ nửa trên
+        le, rong_chu = 60, RONG - 120
+        vung_cao = int(CAO * 0.5)
+        can_giua = None
     cao_phu_du_kien = 0
     if phu:
         cao_phu_du_kien = 120 if co_nv else 100
     f1, v1, d1, c1 = _vua_chu(chu, font_path, rong_chu, vung_cao - cao_phu_du_kien,
-                              co_max=190, co_min=48, toi_da_dong=4)
+                              co_max=190, co_min=48, toi_da_dong=4 if co_nv else 2)
+    # cân dòng: tránh một chữ lẻ loi ở dòng cuối (vd "CƯỚI" nằm riêng)
+    if len(d1) >= 2:
+        tren, duoi = d1[-2].split(), d1[-1].split()
+        while len(tren) >= 3 and len(duoi) < len(tren) - 1:
+            thu = [tren[-1]] + duoi
+            if _do_rong(f1, " ".join(thu), v1) > rong_chu:
+                break
+            tren, duoi = tren[:-1], thu
+        d1 = d1[:-2] + [" ".join(tren), " ".join(duoi)]
     khoi1 = c1 * len(d1)
     khoi2 = 0
     if phu:
@@ -198,7 +239,7 @@ def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg, kb: dict | None = None
                                   cao_phu_du_kien, co_max=co_phu_max, co_min=28, toi_da_dong=2, he_so_dong=1.2)
         khoi2 = c2 * len(d2) + 18
     tong = khoi1 + khoi2
-    y = max(110, (CAO - tong) // 2 + 30)
+    y = max(110, (CAO - tong) // 2 + 30) if co_nv else CAO - tong - 45
     _ve_chu(nen, d1, f1, v1, c1, le, y, VANG, can_giua)
     if phu:
         _ve_chu(nen, d2, f2, v2, c2, le, y + khoi1 + 18, TRANG, can_giua)

@@ -99,7 +99,7 @@ def _buoc_san_xuat(cfg: dict, tm: Path) -> None:
         anh = anh_phong_canh.lay_anh(cfg, so_anh)
         log.info("[%s] Dựng video từ %d ảnh phong cảnh", tm.name, len(anh))
         dung_video.dung_video(Path(tt["audio"]), anh, video, cfg, tt["thoi_luong"])
-        tt = _tt_ghi(tm, video_xong=True, anh_bia=str(anh[0]))
+        tt = _tt_ghi(tm, video_xong=True, anh_bia=str(thumbnail.chon_anh_bia(anh)))
     if not (tm / "thumbnail.jpg").exists():
         nhan_vat = None
         if kb.get("anh_nhan_vat") and cfg.get("thumbnail", {}).get("ve_nhan_vat", True):

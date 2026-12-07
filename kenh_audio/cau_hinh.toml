@@ -75,7 +75,7 @@ am_luong_nhac_db = -24
 [thumbnail]
 font = "kenh_audio/fonts/BeVietnamPro-ExtraBold.ttf"
 # Vẽ nhân vật chính bằng AI chạy CPU (miễn phí, ~1-3 phút/ảnh); tắt = thumbnail chỉ chữ + ảnh phong cảnh
-ve_nhan_vat = true
+ve_nhan_vat = false          # false: thumbnail là ảnh phong cảnh thật + chữ ngắn (mặc định)
 model_ve = "stabilityai/sd-turbo"   # 512x512, 1-4 bước. Giấy phép Stability AI Community License:
                                     # miễn phí kể cả kiếm tiền khi doanh thu < 1 triệu USD/năm,
                                     # cần đăng ký tại stability.ai/community-license
