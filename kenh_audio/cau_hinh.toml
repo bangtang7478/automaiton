@@ -100,6 +100,10 @@ model_ve = "stabilityai/sd-turbo"   # 512x512, 1-4 bước. Giấy phép Stabili
 so_buoc_ve = 4                      # nhiều bước hơn = đẹp hơn nhưng chậm hơn
 
 [youtube]
+# QUAN TRỌNG: project Google Cloud chưa qua kiểm duyệt (audit) của YouTube thì mọi video tải lên bằng API
+# bị khóa ở chế độ riêng tư, không gỡ được. Để false cho tới khi YouTube báo duyệt xong, khi đó đổi thành true.
+# Trong lúc chờ: agent vẫn làm video, để sẵn video + dang_tay.txt trong dau_ra/<mã>/ để anh đăng tay.
+da_qua_kiem_duyet = false
 client_secret = "du_lieu/client_secret.json"
 token = "du_lieu/token.json"
 danh_muc = "24"               # Entertainment

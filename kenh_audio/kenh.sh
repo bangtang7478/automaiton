@@ -45,6 +45,8 @@ for d in ds[-15:]:
     kb = json.loads((d / "kich_ban.json").read_text("utf-8")) if (d / "kich_ban.json").exists() else {}
     if tt.get("video_id"):
         buoc = f"ĐÃ ĐĂNG https://youtu.be/{tt['video_id']} (công khai: {tt.get('gio_dang', '?')[:16]})"
+    elif tt.get("cho_dang_tay"):
+        buoc = f"XONG, chờ đăng tay (video.mp4 + dang_tay.txt trong {d})"
     elif tt.get("video_xong"):
         buoc = "đã dựng, chờ đăng"
     elif tt.get("thoi_luong"):

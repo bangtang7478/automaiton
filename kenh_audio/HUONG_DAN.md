@@ -30,36 +30,61 @@ Sau đó chỉ cần gõ `kenh` để hiện menu:
 Quy trình agent mỗi video: viết truyện bằng Ollama (tự tắt khi xong) → đọc bằng giọng nữ VieNeu → tải ảnh phong cảnh
 Việt Nam thật → dựng video ~60 phút → thumbnail ảnh phong cảnh + chữ ngắn → tải lên YouTube hẹn giờ → xóa file video lớn.
 
-## 2. Tạo OAuth client trên Google Cloud Console
+## 2. Liên kết YouTube (làm một lần, trên laptop)
 
-1. Vào https://console.cloud.google.com, tạo project mới.
-2. APIs & Services > Library > tìm **YouTube Data API v3** > Enable.
-3. APIs & Services > OAuth consent screen > chọn **External** > điền tên app, email > ở mục **Test users** thêm email Google của anh (email chủ kênh YouTube).
-4. APIs & Services > Credentials > Create credentials > OAuth client ID > loại **Desktop app** > Create > **Download JSON**.
-5. Copy file lên VPS (chạy trên laptop):
+**Quan trọng:** video tải lên bằng API từ project Google Cloud *chưa qua kiểm duyệt* của YouTube sẽ bị khóa ở chế độ
+riêng tư vĩnh viễn. Vì vậy cấu hình để `da_qua_kiem_duyet = false`: agent vẫn làm video nhưng không tự đăng, anh đăng tay
+cho tới khi YouTube duyệt project (bước 2.6), rồi đổi thành `true`.
 
-```bash
-scp ~/Downloads/client_secret_*.json user@IP:~/automaiton/du_lieu/client_secret.json
+2.1. Vào https://console.cloud.google.com → chọn project → **New Project**, đặt tên `kenh-audio` → Create.
+
+2.2. Menu **APIs & Services → Library** → tìm **YouTube Data API v3** → **Enable**.
+
+2.3. Menu **Google Auth Platform** (cũ gọi là OAuth consent screen) → **Get started**:
+  - App name: `Kenh Audio Uploader`, User support email: email của anh.
+  - Audience: **External**. Contact email: email của anh → Create.
+  - **Branding**: Application home page `https://github.com/bangtang7478/automaiton`,
+    Privacy policy `https://github.com/bangtang7478/automaiton/blob/privacy-policy/PRIVACY.md` → Save.
+  - **Audience → Test users → Add users**: thêm đúng email Google đang sở hữu kênh YouTube.
+  - **Data Access → Add or remove scopes**: tick `.../auth/youtube.upload` và `.../auth/youtube` → Update → Save.
+  - **Audience → Publish app** (nếu nút bấm được). Còn ở chế độ Testing thì đăng nhập hết hạn sau 7 ngày,
+    phải chạy lại `kenh dang-nhap` mỗi tuần.
+
+2.4. **Google Auth Platform → Clients → Create client** → Application type **Desktop app** → Create →
+**Download JSON**. Đổi tên file thành `client_secret.json`.
+
+2.5. Copy lên VPS (chạy trong PowerShell trên laptop, ở thư mục chứa file):
+
+```powershell
+scp client_secret.json root@<IP-VPS>:~/automaiton/du_lieu/
 ```
 
-## 3. Đăng nhập YouTube
+2.6. Xin kiểm duyệt để video được công khai: mở form **YouTube API Services - Audit and Quota Extension**
+(https://support.google.com/youtube/contact/yt_api_form), chọn yêu cầu kiểm duyệt, điền số project (Project number ở
+trang chủ Cloud Console), mô tả: công cụ cá nhân tự đăng video lên kênh của chính mình, không thu thập dữ liệu người khác.
+Duyệt có thể mất vài tuần. Được duyệt thì sửa `da_qua_kiem_duyet = true` (`kenh sua-cau-hinh`).
 
-Trên laptop mở đường hầm và giữ cửa sổ này:
+## 3. Đăng nhập YouTube trên VPS
 
-```bash
-ssh -L 8080:localhost:8080 user@IP
+Cần đường hầm để link đăng nhập mở được trên laptop:
+
+1. Trên laptop mở PowerShell **mới**: `ssh -L 8080:localhost:8080 root@<IP-VPS>` (giữ cửa sổ này).
+2. Trong cửa sổ đó gõ `kenh` → chọn **3**.
+3. Copy đường link hiện ra, dán vào Chrome trên laptop, chọn đúng tài khoản/kênh YouTube → Continue
+   (màn hình "Google hasn't verified this app" thì bấm **Advanced → Go to Kenh Audio Uploader**) → Allow.
+4. Thấy báo đăng nhập thành công là xong; token lưu ở `du_lieu/token.json`.
+
+## 3b. Đăng tay trong lúc chờ kiểm duyệt
+
+`kenh trang-thai` liệt kê video "XONG, chờ đăng tay". Tải về laptop (PowerShell):
+
+```powershell
+scp -r root@<IP-VPS>:~/automaiton/dau_ra/<mã-video> .
 ```
 
-Trong phiên ssh đó chạy:
-
-```bash
-cd ~/automaiton
-.venv/bin/python -m kenh_audio dang-nhap
-```
-
-Mở link hiện ra bằng trình duyệt trên laptop, chọn kênh, cho phép. Xong sẽ có `du_lieu/token.json`.
-
-Lưu ý: app ở chế độ **Testing** thì token hết hạn sau **7 ngày**. Anh vào OAuth consent screen bấm **Publish app** để hết hạn chế này (chỉ mình anh dùng nên không cần Google xác minh; sẽ hiện cảnh báo "chưa xác minh", anh chọn Advanced > tiếp tục).
+Mở YouTube Studio → Tạo → Tải video lên `video.mp4`, dán tiêu đề/mô tả/thẻ từ `dang_tay.txt`, ảnh bìa `thumbnail.jpg`,
+mục "Nội dung bị thay đổi/tổng hợp" chọn **Có**, rồi Lên lịch.
+Đăng xong xóa thư mục đó trên VPS để đỡ tốn ổ: `rm -r ~/automaiton/dau_ra/<mã-video>`.
 
 ## 4. Chạy thử
 

@@ -121,6 +121,16 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
     if tt.get("video_id"):
         return True
     kb = json.loads((tm / "kich_ban.json").read_text("utf-8"))
+    if not cfg["youtube"].get("da_qua_kiem_duyet", False):
+        # Project API chưa qua kiểm duyệt của YouTube: video tải lên bằng API sẽ bị KHÓA ở chế độ riêng tư vĩnh viễn.
+        # Nên không tải lên, để sẵn video + tiêu đề + mô tả cho anh đăng tay bằng YouTube Studio.
+        (tm / "dang_tay.txt").write_text(
+            f"TIÊU ĐỀ:\n{_tieu_de_video(kb)}\n\nMÔ TẢ:\n{_mo_ta(kb, tt.get('moc_chuong', []))}\n\n"
+            f"THẺ:\n{', '.join(kb.get('the', []))}\n", "utf-8")
+        if not tt.get("cho_dang_tay"):
+            _tt_ghi(tm, cho_dang_tay=True)
+            log.warning("[%s] Chưa bật da_qua_kiem_duyet: KHÔNG tải lên YouTube. Video sẵn để đăng tay ở %s", tm.name, tm)
+        return True
     gio = lich.gio_dang_ke_tiep(cfg) if cfg["youtube"].get("hen_gio", True) else None
     try:
         vid = youtube.tai_len(cfg, tm / "video.mp4", tm / "thumbnail.jpg", _tieu_de_video(kb),
