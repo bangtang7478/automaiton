@@ -26,6 +26,7 @@ fi
 buoc "3/10 Tạo môi trường Python (.venv) và cài thư viện"
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu   # bản CPU, nhẹ hơn nhiều bản GPU
 .venv/bin/pip install -r kenh_audio/requirements.txt
 
 buoc "4/10 Tải font Be Vietnam Pro"
@@ -70,6 +71,13 @@ fi
 
 buoc "8/10 Tạo thư mục du_lieu/ và dau_ra/"
 mkdir -p du_lieu dau_ra
+
+buoc "8b. Tải sẵn model giọng đọc VieNeu (từ Hugging Face, một lần)"
+.venv/bin/python -c "from vieneu import Vieneu; Vieneu(mode='v3turbo', backend='onnx'); print('Đã tải model VieNeu.')"
+
+buoc "8c. Tải sẵn model vẽ nhân vật thumbnail sd-turbo (~2.5 GB, một lần)"
+.venv/bin/python -c "from diffusers import AutoPipelineForText2Image as P; P.from_pretrained('stabilityai/sd-turbo'); print('xong')" \
+  || echo "Chưa tải được model vẽ, thumbnail sẽ dùng bố cục không nhân vật."
 
 buoc "9/10 Cài systemd user timer"
 DICH="$HOME/.config/systemd/user"

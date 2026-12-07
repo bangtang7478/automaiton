@@ -23,10 +23,19 @@ log = logging.getLogger(__name__)
 
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
 
-LUAT_VIET = """Luật viết bắt buộc:
+NGOI_KE = {
+    "thu_ba": ('- Kể ở ngôi thứ ba (gọi nhân vật bằng tên, "cô", "anh", "bà"...), như người dẫn truyện ngồi kể lại, '
+               'giọng ấm, cảm xúc, hợp nghe vào ban đêm; nội tâm nhân vật viết dạng "cô thầm nghĩ..." hoặc lời độc thoại trong ngoặc kép.'),
+    "thu_nhat": '- Kể ở ngôi thứ nhất "tôi" của nhân vật chính, giọng trầm, cảm xúc, hợp nghe vào ban đêm.',
+}
+
+
+def _luat(cfg: dict) -> str:
+    ngoi = NGOI_KE.get(cfg["kich_ban"].get("ngoi_ke", "thu_ba"), NGOI_KE["thu_ba"])
+    return f"""Luật viết bắt buộc:
 - Viết hoàn toàn bằng tiếng Việt tự nhiên như người Việt kể chuyện, KHÔNG dùng chữ Hán, không xen tiếng Anh.
 - Bối cảnh, tên người, địa danh là Việt Nam (tên kiểu Việt: Minh, Lan, Hùng, Thảo, Quân...).
-- Kể ở ngôi thứ nhất "tôi" của nhân vật chính, giọng trầm, cảm xúc, hợp nghe vào ban đêm.
+{ngoi}
 - Văn để ĐỌC THÀNH TIẾNG: câu rõ ràng, không dùng ký hiệu, không gạch đầu dòng, không markdown, không tiêu đề, không chú thích.
 - Hội thoại đặt trong ngoặc kép, có câu dẫn ai nói để người nghe không lẫn.
 - Không có nội dung tình dục, không bạo lực ghê rợn, không chính trị, không nhắc thương hiệu hay người thật."""
@@ -158,11 +167,14 @@ Yêu cầu truyện:
 - Đúng {n} chương, mỗi chương một bước ngoặt, chương cuối kết thúc trọn vẹn, ấm áp, có bài học.
 - Tiêu đề kiểu YouTube, gây tò mò, nêu đúng chuyện chính, bắt đầu bằng "Trùng Sinh" hoặc "Sống Lại", tối đa 90 ký tự, viết hoa chữ cái đầu mỗi từ.
 
-{LUAT_VIET}
+{_luat(cfg)}
 
 Trả về JSON đúng dạng:
 {{"tieu_de": "...", "y_tuong": "một câu tóm ý tưởng chính", "gioi_thieu": "2-3 câu giới thiệu hấp dẫn cho phần mô tả video",
  "boi_canh": "thời gian, nơi chốn", "nhan_vat": [{{"ten": "...", "vai": "...", "tinh_cach": "..."}}],
+ "thumbnail_chu": "3-6 chữ IN HOA gây tò mò cho ảnh bìa, vd SỐNG LẠI TUỔI 18",
+ "thumbnail_phu": "dòng phụ tối đa 7 chữ IN HOA, vd QUYẾT KHÔNG ĐỂ MẸ KHÓC",
+ "anh_nhan_vat": "English prompt, 1-2 sentences: the main character (gender, age, era clothing) in the most emotional moment of the story, facial expression, setting",
  "chuong": [{{"ten": "tên chương ngắn, không đánh số", "tom_tat": "3-4 câu: chuyện gì xảy ra, kết chương thế nào"}}]}}
 Mảng "chuong" phải có đúng {n} phần tử."""
     for lan in range(4):
@@ -199,7 +211,7 @@ def _viet_chuong(cfg: dict, url: str, dy: dict, i: int, tom_tat_truoc: str, duoi
               "chương KẾT: giải quyết mọi xung đột, kết ấm áp, câu cuối đọng lại" if i == tong - 1 else
               "chương giữa: đẩy xung đột lên, kết chương bằng một chi tiết khiến người nghe muốn nghe tiếp")
     he_thong = ("Bạn là nhà văn Việt Nam viết truyện audio trùng sinh rất cuốn, giàu cảm xúc, chi tiết đời thường chân thật.\n"
-                + LUAT_VIET)
+                + _luat(cfg))
     cau_hoi = f"""Truyện: «{dy['tieu_de']}»
 Bối cảnh: {dy.get('boi_canh', '')}
 Nhân vật: {nv}
@@ -277,6 +289,9 @@ def tao_kich_ban(cfg: dict, thu_muc: Path, url: str | None = None) -> dict:
         "tieu_de": dy["tieu_de"],
         "mo_ta": dy.get("gioi_thieu", ""),
         "the": list(dict.fromkeys(cfg["youtube"].get("the_mac_dinh", []))),
+        "thumbnail_chu": dy.get("thumbnail_chu", "").strip().upper()[:40],
+        "thumbnail_phu": dy.get("thumbnail_phu", "").strip().upper()[:50],
+        "anh_nhan_vat": dy.get("anh_nhan_vat", "").strip()[:400],
         "chuong": chuong_ra,
         "so_chu": sum(_dem_tu(c["doan"]) for c in chuong_ra),
     }

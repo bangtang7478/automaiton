@@ -53,6 +53,21 @@ cd ~/automaiton
 
 Truyện 2 chương ngắn, không đăng, để kiểm tra máy.
 
+## 4b. Chọn giọng đọc
+
+Mặc định đọc bằng VieNeu-TTS (offline, chạy CPU), giọng nữ "Ngọc Linh" (Bắc, kể chuyện).
+
+```bash
+.venv/bin/python -m kenh_audio nghe-thu
+```
+
+Lệnh tạo file nghe thử mọi giọng nữ trong `dau_ra/nghe_thu/`. Tải về laptop bằng `scp`
+(chạy trên laptop): `scp -r user@IP_VPS:~/automaiton/dau_ra/nghe_thu .`. Nghe rồi sửa `vieneu_voice` trong `kenh_audio/cau_hinh.toml`
+(tên file chính là tên giọng, dấu `_` là khoảng trắng).
+
+Muốn giọng riêng: thu 5-10 giây giọng của chính mình (hoặc người đã đồng ý cho dùng) vào `du_lieu/giong_mau.wav`,
+rồi đặt `vieneu_ref_audio = "du_lieu/giong_mau.wav"`. Không dùng giọng sao chép từ kênh khác.
+
 ## 5. Làm thật
 
 ```bash

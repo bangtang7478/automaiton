@@ -101,7 +101,16 @@ def _buoc_san_xuat(cfg: dict, tm: Path) -> None:
         dung_video.dung_video(Path(tt["audio"]), anh, video, cfg, tt["thoi_luong"])
         tt = _tt_ghi(tm, video_xong=True, anh_bia=str(anh[0]))
     if not (tm / "thumbnail.jpg").exists():
-        thumbnail.tao_thumbnail(Path(tt["anh_bia"]), kb["tieu_de"], tm / "thumbnail.jpg", cfg)
+        nhan_vat = None
+        if kb.get("anh_nhan_vat") and cfg.get("thumbnail", {}).get("ve_nhan_vat", True):
+            nv = tm / "nhan_vat.png"
+            if nv.exists():
+                nhan_vat = nv
+            else:
+                from . import ve_nhan_vat
+                nhan_vat = ve_nhan_vat.ve_nhan_vat(kb["anh_nhan_vat"], nv, cfg)
+        thumbnail.tao_thumbnail(Path(tt["anh_bia"]), kb["tieu_de"], tm / "thumbnail.jpg", cfg,
+                                kb=kb, nhan_vat=nhan_vat)
 
 
 def _buoc_dang(cfg: dict, tm: Path) -> bool:
@@ -200,6 +209,7 @@ def main(argv: list[str] | None = None) -> None:
     l.add_argument("--so-video", type=int)
     l.add_argument("--khong-dang", action="store_true")
     sub.add_parser("thu", help="chạy thử nhanh, không đăng")
+    sub.add_parser("nghe-thu", help="tạo file nghe thử các giọng nữ")
     a = p.parse_args(argv)
 
     cfg = cau_hinh.doc(a.cau_hinh)
@@ -209,5 +219,12 @@ def main(argv: list[str] | None = None) -> None:
         youtube.dang_nhap(cfg)
     elif a.lenh == "lam":
         lam(cfg, a.so_video or int(cfg["chung"].get("so_video_moi_lan", 1)), dang=not a.khong_dang)
+    elif a.lenh == "nghe-thu":
+        from . import giong_doc
+        files = giong_doc.nghe_thu(cfg)
+        print("Các file nghe thử:")
+        for f in files:
+            print("  ", f)
+        print("Nghe xong, đổi giọng: sửa vieneu_voice trong kenh_audio/cau_hinh.toml (tên file = tên giọng, _ là khoảng trắng).")
     else:
         thu(cfg)

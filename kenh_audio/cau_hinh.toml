@@ -17,6 +17,7 @@ so_ngu_canh = 8192
 so_chuong = 12                # 12 chương x ~850 chữ ≈ 10.000 chữ ≈ 60 phút đọc
 so_tu_moi_chuong = 850
 so_lan_thu_lai = 3
+ngoi_ke = "thu_ba"           # "thu_ba": người dẫn truyện kể lại (hợp giọng nữ đọc mọi nhân vật); "thu_nhat": xưng "tôi"
 # Các kiểu truyện trùng sinh / sống lại, agent chọn ngẫu nhiên và tránh lặp ý cũ
 the_loai = [
   "trùng sinh về tuổi 18, làm lại cuộc đời, báo đáp cha mẹ, tránh sai lầm kiếp trước",
@@ -29,12 +30,20 @@ the_loai = [
   "người lính già sống lại tuổi đôi mươi, gặp lại người thương năm xưa",
   "con bất hiếu sống lại khi mẹ còn sống, chuộc lỗi và báo hiếu",
   "nhân viên văn phòng bị hãm hại, sống lại một năm trước, từng bước lật ngược thế cờ",
+  "nữ chính bị chồng và em gái phản bội, trùng sinh về ngày cưới và từ hôn",
+  "con dâu bị mẹ chồng hành hạ đến chết, sống lại và tự đứng trên đôi chân mình",
+  "cô gái nghèo bị cướp công trình, sống lại năm 20 tuổi, tự lập nghiệp thành công",
+  "người mẹ mất con vì nghèo khó, trùng sinh về năm con còn nhỏ, quyết thay đổi số phận",
 ]
 
 [giong]
-engine = "edge"               # "edge" (miễn phí, giọng tự nhiên) hoặc "piper" (chạy hoàn toàn offline)
-voice = "vi-VN-NamMinhNeural" # giọng nam
-rate = "-6%"                  # chậm nhẹ cho truyện đêm
+engine = "vieneu"             # "vieneu" (offline, CPU, giọng nữ kể chuyện) | "edge" (cần mạng) | "piper" (offline)
+vieneu_voice = "Ngọc Linh"    # giọng nữ Bắc, phong cách kể chuyện; nghe thử: python -m kenh_audio nghe-thu
+vieneu_ref_audio = ""         # file wav 5-10 giây giọng của chính mình (nếu muốn giọng riêng), vd "du_lieu/giong_mau.wav"
+vieneu_ref_text = ""          # lời trong file mẫu (VieNeu v3 Turbo không bắt buộc)
+voice_du_phong = "vi-VN-HoaiMyNeural"  # giọng edge dùng khi VieNeu lỗi hẳn
+voice = "vi-VN-HoaiMyNeural"  # giọng nữ edge (khi engine = "edge")
+rate = "-6%"                  # chỉ áp cho edge; chậm nhẹ cho truyện đêm
 pitch = "-2Hz"
 piper_model = ""              # đường dẫn .onnx nếu dùng piper
 
@@ -65,6 +74,12 @@ am_luong_nhac_db = -24
 
 [thumbnail]
 font = "kenh_audio/fonts/BeVietnamPro-ExtraBold.ttf"
+# Vẽ nhân vật chính bằng AI chạy CPU (miễn phí, ~1-3 phút/ảnh); tắt = thumbnail chỉ chữ + ảnh phong cảnh
+ve_nhan_vat = true
+model_ve = "stabilityai/sd-turbo"   # 512x512, 1-4 bước. Giấy phép Stability AI Community License:
+                                    # miễn phí kể cả kiếm tiền khi doanh thu < 1 triệu USD/năm,
+                                    # cần đăng ký tại stability.ai/community-license
+so_buoc_ve = 4                      # nhiều bước hơn = đẹp hơn nhưng chậm hơn
 
 [youtube]
 client_secret = "du_lieu/client_secret.json"

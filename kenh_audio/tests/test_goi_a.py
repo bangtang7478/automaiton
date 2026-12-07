@@ -32,6 +32,7 @@ def cfg(tmp_path):
     c = cau_hinh.doc()
     c["_goc"] = str(tmp_path)  # mọi đường dẫn tương đối nằm trong thư mục tạm
     c["chung"]["thu_muc_du_lieu"] = "du_lieu"
+    c["giong"]["engine"] = "edge"  # test cũ dùng edge giả; test VieNeu ở test_vieneu.py
     return c
 
 

@@ -47,7 +47,8 @@ dùng `cau_hinh.duong_dan(cfg, "du_lieu/abc")` để ra Path tuyệt đối.
 `doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict` trả về
 `{"audio": Path(thu_muc/"giong.m4a"), "thoi_luong": float_giay, "moc_chuong": [giây bắt đầu mỗi chương]}`.
 - Câu mở đầu: đọc `kb["tieu_de"]` trước chương 1; mỗi chương đọc `ten` rồi các `doan`.
-- Engine mặc định `edge` (thư viện `edge-tts`, giọng `cfg["giong"]["voice"]` = vi-VN-NamMinhNeural, `rate`, `pitch`).
+- Engine mặc định `vieneu` (VieNeu-TTS v3 Turbo, ONNX/CPU, giọng nữ `vieneu_voice`; clone từ `vieneu_ref_audio` nếu có; khúc ≤ 256 ký tự; lỗi hẳn thì dùng edge với `voice_du_phong`).
+- Engine `edge` (thư viện `edge-tts`, giọng `cfg["giong"]["voice"]` = vi-VN-NamMinhNeural, `rate`, `pitch`).
   Chia văn bản thành khúc ≤ 2500 ký tự theo ranh giới câu; mỗi khúc thử lại 4 lần (chờ 2,4,8,16 s) khi lỗi mạng.
   Engine dự phòng `piper` (`piper` CLI, model `cfg["giong"]["piper_model"]`) dùng khi edge lỗi hẳn và piper_model khác rỗng.
 - Chèn khoảng lặng: 0.6 s giữa đoạn, 1.5 s giữa chương.

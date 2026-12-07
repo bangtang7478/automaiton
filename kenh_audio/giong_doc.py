@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import copy
 import hashlib
 import logging
 import re
@@ -11,9 +12,12 @@ import time
 import wave
 from pathlib import Path
 
+import numpy as np
+
 logger = logging.getLogger(__name__)
 
-TOI_DA_KY_TU = 2500            # độ dài tối đa mỗi khúc gửi TTS
+TOI_DA_KY_TU = 2500            # độ dài tối đa mỗi khúc gửi TTS (edge / piper)
+TOI_DA_VIENEU = 256            # VieNeu tự cắt câu ở 256 ký tự (tham số max_chars của infer)
 LAN_CHO_THU_LAI = (2, 4, 8, 16)  # giây chờ giữa các lần thử lại
 LANG_GIUA_DOAN = 0.6
 LANG_GIUA_CHUONG = 1.5
@@ -78,6 +82,93 @@ def _tts_edge(van_ban: str, cfg: dict, ra: Path) -> None:
     asyncio.run(chay())
 
 
+_VIENEU: dict = {"tts": None, "hong": False}  # đối tượng Vieneu dùng chung (khởi tạo lười)
+
+DOAN_TRUYEN_MAU = (
+    "Đêm ấy, Lâm mở mắt và thấy mình đang nằm trong căn phòng nhỏ của tuổi mười tám. "
+    "Mẹ anh vẫn còn sống, tiếng bà quét sân ngoài hiên nghe quen thuộc đến nghẹn lòng. "
+    "Anh siết chặt bàn tay và thầm hứa rằng kiếp này, anh sẽ không để ai phải chịu khổ thêm nữa."
+)
+
+
+def _dat_lai_vieneu() -> None:
+    _VIENEU["tts"] = None
+    _VIENEU["hong"] = False
+
+
+def _lay_vieneu():
+    """Khởi tạo lười một đối tượng Vieneu (v3 Turbo, ONNX chạy CPU, 48 kHz)."""
+    if _VIENEU["tts"] is None:
+        from vieneu import Vieneu
+
+        # mode="v3turbo": backend="onnx" -> chạy CPU không cần torch. Tham số style đã bị
+        # bỏ ở v3 (kiểu đọc nằm trong giọng mẫu), nên chọn giọng "phong cách kể chuyện".
+        _VIENEU["tts"] = Vieneu(mode="v3turbo", backend="onnx")
+    return _VIENEU["tts"]
+
+
+def _tts_vieneu(van_ban: str, cfg: dict, ra: Path) -> None:
+    """Đọc bằng VieNeu-TTS, ghi wav ra `ra`. (Tách riêng để test monkeypatch.)"""
+    from .cau_hinh import duong_dan
+
+    g = cfg.get("giong", {})
+    tts = _lay_vieneu()
+    ref = str(g.get("vieneu_ref_audio", "") or "").strip()
+    if ref:
+        # clone giọng từ file mẫu; v3 Turbo không cần ref_text
+        audio = tts.infer(van_ban, ref_audio=str(duong_dan(cfg, ref)), max_chars=TOI_DA_VIENEU)
+    else:
+        audio = tts.infer(van_ban, voice=g.get("vieneu_voice", "Ngọc Linh"), max_chars=TOI_DA_VIENEU)
+    audio = np.asarray(audio, dtype=np.float32)
+    if audio.size == 0:
+        raise RuntimeError("VieNeu không trả về âm thanh")
+    tts.save(audio, ra)
+
+
+def _giong_nu_vieneu() -> list[str]:
+    """Tên các giọng nữ có sẵn của VieNeu (lấy từ thư viện)."""
+    tts = _lay_vieneu()
+    ten = []
+    for _nhan, ten_giong in tts.list_preset_voices():
+        v = tts.get_preset_voice(ten_giong)
+        if str(v.get("gender", "")).lower() == "female":
+            ten.append(ten_giong)
+    return ten
+
+
+def nghe_thu(cfg: dict) -> list[Path]:
+    """Đọc đoạn truyện mẫu bằng mọi giọng nữ của VieNeu (+ 1 bản edge HoaiMy)."""
+    from .cau_hinh import duong_dan
+
+    thu_muc = duong_dan(cfg, cfg["chung"]["thu_muc_ra"]) / "nghe_thu"
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    ket_qua: list[Path] = []
+    try:
+        ten_list = _giong_nu_vieneu()
+    except Exception as e:
+        logger.error("Không nạp được VieNeu: %s", e)
+        ten_list = []
+    for ten in ten_list:
+        ra = thu_muc / f"{ten.replace(' ', '_')}.wav"
+        c = copy.deepcopy(cfg)
+        c.setdefault("giong", {})["vieneu_voice"] = ten
+        c["giong"]["vieneu_ref_audio"] = ""
+        try:
+            _tts_vieneu(DOAN_TRUYEN_MAU, c, ra)
+            ket_qua.append(ra)
+        except Exception as e:
+            logger.error("Giọng %s lỗi: %s", ten, e)
+    ra = thu_muc / "edge_HoaiMy.mp3"
+    c = copy.deepcopy(cfg)
+    c.setdefault("giong", {})["voice"] = "vi-VN-HoaiMyNeural"
+    try:
+        _tts_edge(DOAN_TRUYEN_MAU, c, ra)
+        ket_qua.append(ra)
+    except Exception as e:
+        logger.error("edge HoaiMy lỗi: %s", e)
+    return ket_qua
+
+
 def _tts_piper(van_ban: str, cfg: dict, ra: Path) -> None:
     model = cfg.get("giong", {}).get("piper_model", "")
     subprocess.run(["piper", "--model", model, "--output_file", str(ra)],
@@ -96,6 +187,32 @@ def _doc_khuc(van_ban: str, cfg: dict, thu_muc_tts: Path, stt: int) -> Path:
 
     engine = cfg.get("giong", {}).get("engine", "edge")
     loi_cuoi: Exception | None = None
+    if engine == "vieneu":
+        for lan in range(3):
+            if _VIENEU["hong"]:
+                break
+            try:
+                tam = wav.with_suffix(".part.wav")
+                _tts_vieneu(van_ban, cfg, tam)
+                if not tam.exists() or tam.stat().st_size == 0:
+                    raise RuntimeError("VieNeu không ghi ra file")
+                tam.replace(wav)
+                return wav
+            except Exception as e:
+                loi_cuoi = e
+                if isinstance(e, (ImportError, OSError)):
+                    _VIENEU["hong"] = True  # không nạp được model: khỏi thử lại ở các khúc sau
+                logger.warning("VieNeu lỗi khúc %d lần %d: %s", stt, lan + 1, e)
+        # Không trộn 2 giọng trong một video: nếu đã có khúc đọc bằng VieNeu thì báo lỗi để lần sau làm lại,
+        # chỉ chuyển cả video sang edge khi VieNeu hỏng ngay từ đầu.
+        if any(thu_muc_tts.glob("*.wav")) and not any(thu_muc_tts.glob("*.mp3")):
+            raise RuntimeError(f"VieNeu lỗi giữa chừng ở khúc {stt}: {loi_cuoi}")
+        if loi_cuoi is not None:  # chỉ báo một lần
+            logger.error("VieNeu không dùng được (%s), cả video đọc bằng giọng dự phòng", loi_cuoi)
+        # dự phòng: edge với giọng nữ voice_du_phong
+        cfg = copy.deepcopy(cfg)
+        cfg.setdefault("giong", {})["voice"] = cfg["giong"].get("voice_du_phong", "vi-VN-HoaiMyNeural")
+        engine = "edge"
     if engine == "edge":
         for lan in range(len(LAN_CHO_THU_LAI) + 1):
             try:
@@ -176,6 +293,8 @@ def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
     # sau đoạn cuối cùng không cần lặng dài
     doan_list[-1] = (doan_list[-1][0], doan_list[-1][1], 0.0)
 
+    engine = cfg.get("giong", {}).get("engine", "edge")
+    toi_da = TOI_DA_VIENEU if engine == "vieneu" else TOI_DA_KY_TU
     moc = [0.0] * len(kb.get("chuong", []))
     t = 0.0
     stt = 0
@@ -186,7 +305,7 @@ def doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict:
         for van_ban, chuong_idx, lang in doan_list:
             if chuong_idx is not None:
                 moc[chuong_idx] = round(t, 3)
-            khuc_list = tach_khuc(van_ban)
+            khuc_list = tach_khuc(van_ban, toi_da)
             for k in khuc_list:
                 nguon = _doc_khuc(k, cfg, thu_muc_tts, stt)
                 wav = tmp / f"{stt:04d}.wav"

@@ -1,10 +1,15 @@
-"""Ảnh bìa 1280x720: nền phong cảnh tối nhẹ + tiêu đề lớn viền đen."""
+"""Ảnh bìa 1280x720 kiểu kênh truyện audio: nhân vật AI bên phải, chữ ngắn gây tò mò bên trái.
+
+Có nhân vật: nền phong cảnh mờ + tối, nhân vật chiếm ~55% bên phải (mép trái hòa dần), chữ bên trái.
+Không có nhân vật: chữ ngắn đặt giữa trên nền phong cảnh.
+"""
 from __future__ import annotations
 
 import logging
+import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from .cau_hinh import duong_dan
 
@@ -16,8 +21,11 @@ FONT_DU_PHONG = [
     "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
 ]
-VANG = (255, 221, 51)
+VANG = (255, 212, 0)  # #FFD400
 TRANG = (255, 255, 255)
+DEN = (0, 0, 0)
+DO = (205, 25, 25)
+RONG_NHAN_VAT = 0.55  # tỉ lệ chiều ngang khung do nhân vật chiếm
 
 
 def _tim_font(cfg: dict) -> str:
@@ -32,76 +40,169 @@ def _tim_font(cfg: dict) -> str:
     raise FileNotFoundError("Không tìm thấy font hỗ trợ tiếng Việt (Be Vietnam Pro / DejaVuSans-Bold)")
 
 
-def _do_rong(font: ImageFont.FreeTypeFont, chu: str, vien: int) -> int:
+def rut_gon_tieu_de(tieu_de: str, toi_da: int = 6) -> str:
+    """Lấy cụm trước dấu phẩy đầu tiên, tối đa `toi_da` chữ, IN HOA."""
+    cum = re.split(r"[,;:!?.…]", tieu_de.strip(), maxsplit=1)[0].strip() or tieu_de.strip()
+    return " ".join(cum.split()[:toi_da]).upper()
+
+
+def _do_rong(font, chu: str, vien: int) -> int:
     return int(font.getlength(chu)) + 2 * vien
 
 
-def _xuong_dong(chu: str, font, rong_toi_da: int, vien: int) -> list[str] | None:
-    """Greedy theo từ; trả None nếu cần > 3 dòng."""
+def _xuong_dong(chu: str, font, rong_toi_da: int, vien: int, toi_da_dong: int) -> list[str] | None:
+    """Xuống dòng theo từ; trả None nếu quá số dòng hoặc một từ dài hơn khung."""
     dong: list[str] = []
     hien = ""
     for tu in chu.split():
         thu = f"{hien} {tu}".strip()
-        if _do_rong(font, thu, vien) <= rong_toi_da or not hien:
+        if not hien or _do_rong(font, thu, vien) <= rong_toi_da:
             hien = thu
         else:
             dong.append(hien)
             hien = tu
     if hien:
         dong.append(hien)
-    if len(dong) > 3 or any(_do_rong(font, d, vien) > rong_toi_da for d in dong):
+    if len(dong) > toi_da_dong or any(_do_rong(font, d, vien) > rong_toi_da for d in dong):
         return None
     return dong
 
 
-def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg) -> Path:
-    """Tạo thumbnail 1280x720 JPEG < 2 MB."""
-    font_path = _tim_font(cfg)
+def _vua_chu(chu: str, font_path: str, rong: int, cao: int, co_max: int, co_min: int,
+             toi_da_dong: int, he_so_dong: float = 1.12):
+    """Cỡ chữ lớn nhất mà khối chữ vừa khung rong x cao. Trả (font, vien, dong, cao_dong)."""
+    co = co_max
+    while co >= co_min:
+        font = ImageFont.truetype(font_path, co)
+        vien = max(4, co // 10)
+        dong = _xuong_dong(chu, font, rong, vien, toi_da_dong)
+        cao_dong = int(co * he_so_dong)
+        if dong and cao_dong * len(dong) + 2 * vien <= cao:
+            return font, vien, dong, cao_dong
+        co -= 2
+    font = ImageFont.truetype(font_path, co_min)
+    vien = max(3, co_min // 10)
+    cat = chu
+    while len(cat) > 3:  # cực dài: cắt bớt cho vừa
+        dong = _xuong_dong(cat, font, rong, vien, toi_da_dong)
+        if dong:
+            return font, vien, dong, int(co_min * he_so_dong)
+        cat = cat[: int(len(cat) * 0.85)].rsplit(" ", 1)[0]
+    return font, vien, [chu[:12]], int(co_min * he_so_dong)
+
+
+def _ve_chu(nen: Image.Image, dong: list[str], font, vien: int, cao_dong: int, x: int, y: int,
+            mau, can_giua_rong: int | None = None) -> None:
+    """Vẽ chữ viền đen dày + đổ bóng. x là mép trái; nếu can_giua_rong thì căn giữa trong [x, x+rong]."""
+    bong = Image.new("RGBA", nen.size, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bong)
+    ve = ImageDraw.Draw(nen)
+    for i, d in enumerate(dong):
+        w = int(font.getlength(d))
+        xd = x + (can_giua_rong - w) // 2 if can_giua_rong else x
+        yd = y + i * cao_dong
+        off = max(4, vien)
+        bd.text((xd + off, yd + off), d, font=font, fill=(0, 0, 0, 200), stroke_width=vien, stroke_fill=(0, 0, 0, 200))
+    bong = bong.filter(ImageFilter.GaussianBlur(5))
+    nen.paste(bong, (0, 0), bong)
+    for i, d in enumerate(dong):
+        w = int(font.getlength(d))
+        xd = x + (can_giua_rong - w) // 2 if can_giua_rong else x
+        ve.text((xd, y + i * cao_dong), d, font=font, fill=mau, stroke_width=vien, stroke_fill=DEN)
+
+
+def _nen(anh: Path) -> Image.Image:
     with Image.open(anh) as im:
         nen = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (RONG, CAO), Image.LANCZOS)
+    nen = nen.filter(ImageFilter.GaussianBlur(3))
+    return nen.point(lambda v: int(v * 0.5))
 
-    # làm tối nhẹ + tối thêm phần dưới để chữ nổi
-    nen = Image.eval(nen, lambda x: int(x * 0.62))
-    lop = Image.new("L", (1, CAO))
-    for y in range(CAO):
-        lop.putpixel((0, y), int(90 * (y / CAO)))
-    nen = Image.composite(Image.new("RGB", (RONG, CAO), (0, 0, 0)), nen, lop.resize((RONG, CAO)))
 
+def _dan_nhan_vat(nen: Image.Image, duong_nv: Path) -> int:
+    """Dán nhân vật bên phải, mép trái hòa dần. Trả x mép trái của vùng nhân vật."""
+    with Image.open(duong_nv) as im:
+        nv = im.convert("RGB")
+    # phóng to cho cao = khung; chiều ngang ~55% (cắt giữa nếu ảnh vuông rộng hơn)
+    kich = CAO
+    nv = nv.resize((kich, kich), Image.LANCZOS)
+    rong_vung = int(RONG * RONG_NHAN_VAT)
+    if kich > rong_vung:
+        cat = (kich - rong_vung) // 2
+        nv = nv.crop((cat, 0, cat + rong_vung, kich))
+    else:
+        rong_vung = kich
+    x0 = RONG - nv.width
+    # mặt nạ alpha: mép trái mờ dần trên ~45% bề rộng
+    mo = int(nv.width * 0.45)
+    mat_na = Image.new("L", nv.size, 255)
+    md = ImageDraw.Draw(mat_na)
+    for x in range(mo):
+        md.line([(x, 0), (x, nv.height)], fill=int(255 * (x / mo) ** 1.4))
+    nen.paste(nv, (x0, 0), mat_na)
+    return x0
+
+
+def _nhan_audio(nen: Image.Image, font_path: str) -> None:
     ve = ImageDraw.Draw(nen)
-    chu = tieu_de.strip().upper()
-    le = 70
-    rong_chu = RONG - 2 * le
-    co = 120
-    dong = None
-    while co >= 40:
-        font = ImageFont.truetype(font_path, co)
-        vien = max(4, co // 9)
-        dong = _xuong_dong(chu, font, rong_chu, vien)
-        if dong:
-            break
-        co -= 4
-    if not dong:  # tiêu đề cực dài: cắt bớt
-        font = ImageFont.truetype(font_path, 40)
-        vien = 4
-        dong = _xuong_dong(chu[:80], font, rong_chu, vien) or [chu[:30]]
+    f = ImageFont.truetype(font_path, 34)
+    w = int(f.getlength("TRUYỆN AUDIO"))
+    ve.rounded_rectangle((30, 28, 30 + w + 40, 28 + 60), radius=10, fill=DO)
+    ve.text((50, 36), "TRUYỆN AUDIO", font=f, fill=TRANG)
 
-    cao_dong = int(co * 1.18)
-    tong = cao_dong * len(dong)
-    y = (CAO - tong) // 2 + 20
-    for i, d in enumerate(dong):
-        x = (RONG - int(font.getlength(d))) // 2
-        mau = VANG if i == 0 or len(dong) == 1 else TRANG
-        if len(dong) >= 3 and i == len(dong) - 1:
-            mau = VANG
-        ve.text((x, y + i * cao_dong), d, font=font, fill=mau,
-                stroke_width=vien, stroke_fill=(0, 0, 0))
 
-    # nhãn góc trên
-    f_nho = ImageFont.truetype(font_path, 34)
-    nhan = "TRUYỆN AUDIO"
-    w = int(f_nho.getlength(nhan))
-    ve.rounded_rectangle((30, 28, 30 + w + 40, 28 + 60), radius=10, fill=(200, 30, 30))
-    ve.text((50, 36), nhan, font=f_nho, fill=TRANG)
+def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg, kb: dict | None = None,
+                  nhan_vat: Path | None = None) -> Path:
+    """Tạo thumbnail 1280x720 JPEG < 2 MB. Gọi cũ tao_thumbnail(anh, tieu_de, ra, cfg) vẫn chạy."""
+    kb = kb or {}
+    font_path = _tim_font(cfg)
+    chu = (kb.get("thumbnail_chu") or "").strip().upper() or rut_gon_tieu_de(tieu_de)
+    phu = (kb.get("thumbnail_phu") or "").strip()
+
+    nen = _nen(Path(anh))
+    co_nv = bool(nhan_vat) and Path(nhan_vat).is_file()
+    if co_nv:
+        try:
+            _dan_nhan_vat(nen, Path(nhan_vat))
+        except Exception as e:  # noqa: BLE001 - ảnh hỏng thì bỏ nhân vật
+            logger.warning("Ảnh nhân vật lỗi (%s); dùng bố cục không nhân vật", e)
+            nen = _nen(Path(anh))
+            co_nv = False
+    # lớp tối nhẹ phía dưới để chữ nổi
+    lop = Image.linear_gradient("L").resize((RONG, CAO)).point(lambda v: int(v * 0.35))
+    nen = Image.composite(Image.new("RGB", (RONG, CAO), DEN), nen, lop)
+    if co_nv:
+        # tối thêm bên trái để chữ nổi
+        tr = Image.linear_gradient("L").rotate(90).resize((RONG, CAO))  # 255 ở trái -> 0 ở phải
+        tr = tr.point(lambda v: int(150 * (v / 255) ** 1.6))
+        nen = Image.composite(Image.new("RGB", (RONG, CAO), DEN), nen, tr)
+
+    # ---- bố trí chữ
+    if co_nv:
+        le, rong_chu = 45, 640
+        vung_cao = CAO - 150
+        can_giua = None
+    else:
+        le, rong_chu = 90, RONG - 180
+        vung_cao = CAO - 170
+        can_giua = rong_chu
+    cao_phu_du_kien = 0
+    if phu:
+        cao_phu_du_kien = 120 if co_nv else 100
+    f1, v1, d1, c1 = _vua_chu(chu, font_path, rong_chu, vung_cao - cao_phu_du_kien,
+                              co_max=190, co_min=48, toi_da_dong=4)
+    khoi1 = c1 * len(d1)
+    khoi2 = 0
+    if phu:
+        co_phu_max = max(36, int(f1.size * 0.42))
+        f2, v2, d2, c2 = _vua_chu(phu, font_path, rong_chu,
+                                  cao_phu_du_kien, co_max=co_phu_max, co_min=28, toi_da_dong=2, he_so_dong=1.2)
+        khoi2 = c2 * len(d2) + 18
+    tong = khoi1 + khoi2
+    y = max(110, (CAO - tong) // 2 + 30)
+    _ve_chu(nen, d1, f1, v1, c1, le, y, VANG, can_giua)
+    if phu:
+        _ve_chu(nen, d2, f2, v2, c2, le, y + khoi1 + 18, TRANG, can_giua)
+    _nhan_audio(nen, font_path)
 
     ra = Path(ra)
     ra.parent.mkdir(parents=True, exist_ok=True)
@@ -111,5 +212,5 @@ def tao_thumbnail(anh: Path, tieu_de: str, ra: Path, cfg) -> Path:
         if ra.stat().st_size < 1_900_000 or chat_luong <= 50:
             break
         chat_luong -= 10
-    logger.info("Thumbnail %s (%d KB, %d dòng, cỡ chữ %d)", ra, ra.stat().st_size // 1024, len(dong), co)
+    logger.info("Thumbnail %s (%d KB, chữ %r, nhân vật=%s)", ra, ra.stat().st_size // 1024, chu, co_nv)
     return ra
