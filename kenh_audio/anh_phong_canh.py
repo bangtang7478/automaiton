@@ -20,6 +20,8 @@ logger = logging.getLogger(__name__)
 WIKI_API = "https://commons.wikimedia.org/w/api.php"
 PEXELS_API = "https://api.pexels.com/v1/search"
 TEN_LOAI = re.compile(r"map|diagram|svg|logo|chart|flag|coat[_ ]of[_ ]arms|locator|plan", re.I)
+# tên khoa học kiểu "(Naja kaouthia)" => ảnh động vật/thực vật, không phải phong cảnh
+TEN_KHOA_HOC = re.compile(r"\([A-Z][a-z]+ [a-z]+")
 KICH_THUOC = (1920, 1080)
 
 
@@ -97,13 +99,38 @@ def _tai_bytes(s: requests.Session, url: str, headers: dict | None = None, thu: 
     return None
 
 
+def _goi_api(s: requests.Session, params: dict, cat: str) -> dict | None:
+    """Gọi Wikimedia API; bị giới hạn tốc độ (429/503) thì chờ theo Retry-After rồi thử lại."""
+    for lan in range(5):
+        try:
+            r = s.get(WIKI_API, params=params, timeout=40)
+            if r.status_code in (429, 503):
+                cho = min(120, int(r.headers.get("Retry-After", 0) or 0) or 15 * (2 ** lan))
+                logger.info("Wikimedia bảo chờ (%d), nghỉ %d giây rồi thử lại", r.status_code, cho)
+                time.sleep(cho)
+                continue
+            r.raise_for_status()
+            return r.json()
+        except (requests.RequestException, ValueError) as e:
+            logger.warning("Wikimedia API lỗi (%s) ở '%s'", e, cat)
+            time.sleep(5)
+    logger.warning("Bỏ qua '%s' sau 5 lần thử", cat)
+    return None
+
+
 def _ung_vien_wikimedia(cfg: dict, s: requests.Session):
     """Sinh (url_tải, tiêu đề) các ảnh Wikimedia đạt lọc, xáo trộn category."""
     a = cfg.get("anh", {})
-    cats = list(a.get("wikimedia_categories", []))
-    random.shuffle(cats)
+    # ưu tiên phong cảnh Việt Nam / châu Á trước, hết mới sang bộ phong cảnh chung
+    uu_tien = list(a.get("wikimedia_uu_tien", []))
+    chung = list(a.get("wikimedia_categories", []))
+    random.shuffle(uu_tien)
+    random.shuffle(chung)
+    loai_them = a.get("loai_tu_khoa", [])
+    loai_re = re.compile("|".join(map(re.escape, loai_them)), re.I) if loai_them else None
     rong = int(a.get("wikimedia_rong_thumb", 2400))
-    for cat in cats:
+
+    def mot_cat(cat: str):
         params = {
             "action": "query", "format": "json", "generator": "categorymembers",
             "gcmtitle": f"Category:{cat}", "gcmtype": "file", "gcmlimit": 50,
@@ -111,13 +138,9 @@ def _ung_vien_wikimedia(cfg: dict, s: requests.Session):
         }
         tiep: dict = {}
         for _ in range(6):  # tối đa 6 trang mỗi category mỗi lượt
-            try:
-                r = s.get(WIKI_API, params={**params, **tiep}, timeout=40)
-                r.raise_for_status()
-                j = r.json()
-            except (requests.RequestException, ValueError) as e:
-                logger.warning("Wikimedia API lỗi (%s) ở '%s'", e, cat)
-                break
+            j = _goi_api(s, {**params, **tiep}, cat)
+            if j is None:
+                return
             trang = list((j.get("query") or {}).get("pages", {}).values())
             random.shuffle(trang)
             for p in trang:
@@ -125,15 +148,31 @@ def _ung_vien_wikimedia(cfg: dict, s: requests.Session):
                 ii = (p.get("imageinfo") or [{}])[0]
                 w, h = ii.get("width", 0), ii.get("height", 0)
                 if (ii.get("mime") != "image/jpeg" or not h or w < 1920 or w / h < 1.3
-                        or TEN_LOAI.search(ten)):
+                        or TEN_LOAI.search(ten) or TEN_KHOA_HOC.search(ten) or (loai_re and loai_re.search(ten))):
                     continue
                 url = ii.get("thumburl") or ii.get("url")
                 if url:
                     yield url, ten
             if "continue" not in j:
-                break
+                return
             tiep = j["continue"]
             time.sleep(0.5)
+
+    # xen kẽ các bộ ảnh (mỗi lượt lấy tối đa 2 ảnh/bộ) để video có nhiều địa danh khác nhau;
+    # nhóm ưu tiên (Việt Nam) dùng hết trước rồi mới tới nhóm chung
+    for nhom in (uu_tien, [c for c in chung if c not in uu_tien]):
+        dang_chay = [mot_cat(c) for c in nhom]
+        while dang_chay:
+            con = []
+            for g in dang_chay:
+                lay = 0
+                for muc in g:
+                    yield muc
+                    lay += 1
+                    if lay >= 2:
+                        con.append(g)
+                        break
+            dang_chay = con
 
 
 def _ung_vien_pexels(cfg: dict, s: requests.Session):
