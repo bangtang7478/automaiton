@@ -187,9 +187,12 @@ def _doc_khuc(van_ban: str, cfg: dict, thu_muc_tts: Path, stt: int) -> Path:
 
     engine = cfg.get("giong", {}).get("engine", "edge")
     loi_cuoi: Exception | None = None
+    # Một video không bao giờ trộn 2 giọng: đã có khúc edge (mp3) mà chưa có wav thì mọi khúc còn lại dùng edge
+    da_dung_edge = engine == "vieneu" and not any(thu_muc_tts.glob("*.wav")) \
+        and any(f for f in thu_muc_tts.glob("*.mp3") if ".part" not in f.name)
     if engine == "vieneu":
         for lan in range(3):
-            if _VIENEU["hong"]:
+            if _VIENEU["hong"] or da_dung_edge:
                 break
             try:
                 tam = wav.with_suffix(".part.wav")
@@ -205,9 +208,11 @@ def _doc_khuc(van_ban: str, cfg: dict, thu_muc_tts: Path, stt: int) -> Path:
                 logger.warning("VieNeu lỗi khúc %d lần %d: %s", stt, lan + 1, e)
         # Không trộn 2 giọng trong một video: nếu đã có khúc đọc bằng VieNeu thì báo lỗi để lần sau làm lại,
         # chỉ chuyển cả video sang edge khi VieNeu hỏng ngay từ đầu.
-        if any(thu_muc_tts.glob("*.wav")) and not any(thu_muc_tts.glob("*.mp3")):
+        if any(thu_muc_tts.glob("*.wav")):
             raise RuntimeError(f"VieNeu lỗi giữa chừng ở khúc {stt}: {loi_cuoi}")
-        if loi_cuoi is not None:  # chỉ báo một lần
+        if da_dung_edge:
+            logger.info("Khúc %d: video này đã đọc bằng edge, giữ nguyên giọng dự phòng", stt)
+        elif loi_cuoi is not None:  # chỉ báo một lần
             logger.error("VieNeu không dùng được (%s), cả video đọc bằng giọng dự phòng", loi_cuoi)
         # dự phòng: edge với giọng nữ voice_du_phong
         cfg = copy.deepcopy(cfg)

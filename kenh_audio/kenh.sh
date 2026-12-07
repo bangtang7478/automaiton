@@ -32,6 +32,20 @@ trang_thai() {
   echo "== Máy"
   free -h | sed -n 1,2p
   df -h "$REPO" | tail -1 | awk '{print "Ổ đĩa: đã dùng "$3" / "$2" (còn "$4")"}'
+  local trong_gb
+  trong_gb="$(df -Pk "$REPO" | awk 'NR==2{printf "%d", $4/1048576}')"
+  if [ -n "$trong_gb" ] && [ "$trong_gb" -lt 12 ]; then
+    echo "CẢNH BÁO: ổ đĩa chỉ còn ${trong_gb} GB trống (< 12 GB), agent sẽ không tạo video mới. Xóa thư mục video đã đăng tay trong dau_ra/."
+  fi
+  if [ -f "$DL/token.json" ]; then
+    local tuoi_ngay=$(( ( $(date +%s) - $(stat -c %Y "$DL/token.json") ) / 86400 ))
+    echo "Token YouTube: ${tuoi_ngay} ngày tuổi"
+    if [ "$tuoi_ngay" -gt 6 ]; then
+      echo "CẢNH BÁO: Token có thể hết hạn (app ở chế độ Testing): chạy kenh dang-nhap"
+    fi
+  else
+    echo "Token YouTube: chưa có (chạy kenh dang-nhap)"
+  fi
   echo
   echo "== Lịch tự chạy hằng đêm"
   systemctl --user list-timers kenh-audio.timer --no-pager 2>/dev/null | head -3 || echo "(chưa bật)"
@@ -55,10 +69,10 @@ PYEOF
   echo "== Video"
   if [ -d "$REPO/dau_ra" ]; then
     "$PY" - "$REPO/dau_ra" <<'PYEOF'
-import json, sys
+import json, re, sys
 from pathlib import Path
 goc = Path(sys.argv[1])
-ds = sorted(d for d in goc.iterdir() if d.is_dir() and not d.name.startswith(("thu-", "nghe_thu")))
+ds = sorted(d for d in goc.iterdir() if d.is_dir() and re.match(r"^\d{8}-\d{6}-\d+$", d.name))
 if not ds:
     print("(chưa có video nào)")
 for d in ds[-15:]:

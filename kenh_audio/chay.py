@@ -10,6 +10,7 @@ import argparse
 import copy
 import json
 import logging
+import re
 import shutil
 import sys
 from datetime import datetime, timedelta, timezone
@@ -116,12 +117,30 @@ def _buoc_san_xuat(cfg: dict, tm: Path) -> None:
 KHOANG_KIEM_TRA = timedelta(hours=20)
 _da_kiem_tra_luot = False          # chỉ kiểm tra duyệt tối đa 1 lần mỗi lượt chạy
 _tieu_de_kenh_cache: set[str] | None = None
+_doc_kenh_loi = False              # đọc danh sách kênh lỗi một lần thì không thử lại trong cùng lượt
+
+# Tên thư mục video thật (đúng định dạng tạo trong lam); nghe_thu, thu-... không khớp
+MAU_THU_MUC_VIDEO = re.compile(r"^\d{8}-\d{6}-\d+$")
 
 
 def _dat_lai_cache() -> None:
-    global _da_kiem_tra_luot, _tieu_de_kenh_cache
+    global _da_kiem_tra_luot, _tieu_de_kenh_cache, _doc_kenh_loi
     _da_kiem_tra_luot = False
     _tieu_de_kenh_cache = None
+    _doc_kenh_loi = False
+
+
+def _chuan_tieu_de(t: str) -> str:
+    """Chuẩn hóa tiêu đề để so khớp: bỏ khoảng trắng thừa, không phân biệt hoa thường, bỏ đuôi ' | Truyện Audio'."""
+    t = " ".join(str(t).split()).casefold()
+    duoi = "| truyện audio"
+    if t.endswith(duoi):
+        t = t[: -len(duoi)].rstrip()
+    return t
+
+
+def _dung_luong_trong_gb(duong: Path) -> float:
+    return shutil.disk_usage(duong).free / 1024 ** 3
 
 
 def _file_kiem_duyet(cfg: dict) -> Path:
@@ -201,6 +220,27 @@ def _xoa_file_nang(cfg: dict, tm: Path, tt: dict) -> None:
         shutil.rmtree(tm / "tts", ignore_errors=True)
 
 
+def _da_dang_tay_tren_kenh(cfg: dict, tm: Path, kb: dict) -> bool:
+    """Chưa duyệt nhưng đã có token: video chờ đăng tay mà tiêu đề đã có trên kênh thì coi như đã đăng.
+    Chỉ đọc danh sách (không bị khóa), 1 lần mỗi lượt; lỗi đọc kênh thì bỏ qua êm."""
+    global _doc_kenh_loi
+    if _doc_kenh_loi or not duong_dan(cfg, cfg["youtube"].get("token", "du_lieu/token.json")).exists():
+        return False
+    try:
+        co = {_chuan_tieu_de(t) for t in _tieu_de_tren_kenh(cfg)}
+    except Exception as e:  # noqa: BLE001
+        _doc_kenh_loi = True
+        log.warning("[%s] Không đọc được danh sách video trên kênh (%s), bỏ qua lượt này", tm.name, e)
+        return False
+    if _chuan_tieu_de(_tieu_de_video(kb)) not in co and _chuan_tieu_de(kb["tieu_de"]) not in co:
+        return False
+    tt = _tt_doc(tm)
+    _tt_ghi(tm, video_id="dang-tay", da_dang=datetime.now().isoformat())
+    log.info("[%s] Video đã được đăng tay trên kênh, xóa file nặng", tm.name)
+    _xoa_file_nang(cfg, tm, tt)
+    return True
+
+
 def _buoc_dang(cfg: dict, tm: Path) -> bool:
     """Trả về False nếu hết hạn mức YouTube (để lần sau đăng tiếp)."""
     from . import lich, youtube
@@ -210,6 +250,8 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
         return True
     kb = json.loads((tm / "kich_ban.json").read_text("utf-8"))
     if not _da_duyet(cfg):
+        if tt.get("cho_dang_tay") and _da_dang_tay_tren_kenh(cfg, tm, kb):
+            return True
         # Project API chưa qua kiểm duyệt của YouTube: video tải lên bằng API sẽ bị KHÓA ở chế độ riêng tư vĩnh viễn.
         # Nên không tải lên, để sẵn video + tiêu đề + mô tả cho anh đăng tay bằng YouTube Studio.
         if not tt.get("cho_dang_tay"):
@@ -292,11 +334,17 @@ def lam(cfg: dict, so_video: int, dang: bool = True) -> None:
 
     goc = duong_dan(cfg, cfg["chung"]["thu_muc_ra"])
     goc.mkdir(parents=True, exist_ok=True)
-    # video dở dang từ lần trước (chưa có kịch bản xong, chưa dựng, hoặc chưa đăng)
-    do_dang = [d for d in sorted(goc.iterdir()) if d.is_dir() and not d.name.startswith("thu-")
+    # video dở dang từ lần trước (chưa có kịch bản xong, chưa dựng, hoặc chưa đăng); chỉ nhận thư mục đúng định dạng tên video
+    do_dang = [d for d in sorted(goc.iterdir()) if d.is_dir() and MAU_THU_MUC_VIDEO.match(d.name)
                and not _tt_doc(d).get("video_id")]
     can_viet = [d for d in do_dang if not (d / "kich_ban.json").exists()]
     so_moi = max(0, so_video - len(can_viet))
+    toi_thieu = float(cfg["chung"].get("dung_luong_toi_thieu_gb", 12))
+    trong = _dung_luong_trong_gb(goc)
+    if so_moi and trong < toi_thieu:
+        log.warning("Ổ đĩa chỉ còn %.1f GB trống, ít hơn mức tối thiểu %.1f GB: KHÔNG tạo video mới đêm nay "
+                    "(vẫn làm tiếp video dở). Hãy xóa thư mục đã đăng tay trong dau_ra/ để lấy lại chỗ.", trong, toi_thieu)
+        so_moi = 0
     for k in range(so_moi):
         d = goc / datetime.now().strftime(f"%Y%m%d-%H%M%S-{k}")
         d.mkdir()
@@ -307,8 +355,12 @@ def lam(cfg: dict, so_video: int, dang: bool = True) -> None:
     if can_viet:
         with ollama(cfg) as url:
             for d in can_viet:
-                log.info("[%s] Viết truyện", d.name)
-                tao_kich_ban(cfg, d, url)
+                try:
+                    log.info("[%s] Viết truyện", d.name)
+                    tao_kich_ban(cfg, d, url)
+                except Exception:
+                    log.exception("[%s] Lỗi khi viết truyện, bỏ qua video này, lượt sau làm tiếp", d.name)
+                    do_dang.remove(d)
 
     # 2) Sản xuất và đăng
     con_han_muc = dang

@@ -10,6 +10,7 @@ loi_ket = "Câu chuyện đến đây là kết thúc. Cảm ơn quý vị đã 
 so_video_moi_lan = 2          # mỗi đêm làm 2 video (khớp 2 giờ đăng 19:00 và 21:00)
 thu_muc_du_lieu = "du_lieu"
 thu_muc_ra = "dau_ra"
+dung_luong_toi_thieu_gb = 12  # ổ đĩa trống dưới mức này (GB) thì không tạo video mới, chỉ làm tiếp video dở
 email_lien_he = "bangtang7478@users.noreply.github.com"   # dùng trong User-Agent khi tải ảnh Wikimedia
 
 [ollama]
@@ -20,8 +21,8 @@ nhiet_do = 0.85
 so_ngu_canh = 8192
 
 [kich_ban]
-so_chuong = 12                # 12 chương x ~850 chữ ≈ 10.000 chữ ≈ 60 phút đọc
-so_tu_moi_chuong = 850
+so_chuong = 12                # 12 chương x ~950 chữ (model hay viết ngắn) ≈ 10.000 chữ ≈ 60 phút đọc
+so_tu_moi_chuong = 950        # model 7B thường viết ngắn hơn yêu cầu, đặt cao để tổng ~10.000 chữ
 so_lan_thu_lai = 3
 ngoi_ke = "thu_ba"           # "thu_ba": người dẫn truyện kể lại (hợp giọng nữ đọc mọi nhân vật); "thu_nhat": xưng "tôi"
 # Các kiểu truyện trùng sinh / sống lại, agent chọn ngẫu nhiên và tránh lặp ý cũ
@@ -57,6 +58,7 @@ piper_model = ""              # đường dẫn .onnx nếu dùng piper
 giay_moi_anh = 12
 so_anh_moi_video = 60
 kho_toi_da = 600
+tai_them_moi_lan = 20         # mỗi lần lấy ảnh, nếu kho chưa đầy thì tải thêm tối đa số ảnh MỚI này (0 = tắt) để các video không dùng lại mãi một bộ
 wikimedia_rong_thumb = 1920   # cỡ ảnh thu nhỏ chuẩn của Wikimedia
 pexels_api_key = ""           # không bắt buộc; có key thì thêm nguồn ảnh Pexels
 pexels_tu_khoa = ["vietnam landscape", "vietnam rice terraces", "vietnam countryside", "ha long bay", "mountain landscape", "misty forest", "countryside sunset", "lake mountains", "rice terraces", "night sky landscape"]
@@ -76,6 +78,8 @@ wikimedia_uu_tien = [
 loai_tu_khoa = ["portrait", "woman", "women", "girl", "boy", "child", "people", "man ", "men ", "vendor", "food", "dish", "soup",
   "noodle", "interior", "inside", "museum", "statue", "altar", "ceiling", "sign", "car ", "motorbike", "street", "market",
   "hotel", "restaurant", "wedding", "festival", "insect", "bird", "flower", "close-up", "closeup", "macro",
+  "buffalo", "elephant", "cow", "horse", "dog", "kitten", "ethnic", "hmong", "tribe", "minority", "selfie", "crowd",
+  "tourist", "student", "soldier", "police", "temple interior", "church", "cathedral", "pagoda interior", "tomb", "grave", "monument",
   "lizard", "snake", "cobra", "gecko", "skink", "frog", "butterfly", "moth", "beetle", "spider", "dragonfly", "monkey",
   "fish", "crab", "shrimp", "boat interior", "grill", "maker", "btv1b", "carte", "environs", "plan of", "engraving", "drawing", "painting", "postcard", "markt", "vendor", "seller", "cave interior", "panorama of the city", "building", "school", "office"]
 wikimedia_categories = [

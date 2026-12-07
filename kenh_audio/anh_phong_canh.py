@@ -127,7 +127,9 @@ def _ung_vien_wikimedia(cfg: dict, s: requests.Session):
     random.shuffle(uu_tien)
     random.shuffle(chung)
     loai_them = a.get("loai_tu_khoa", [])
-    loai_re = re.compile("|".join(map(re.escape, loai_them)), re.I) if loai_them else None
+    # so theo nguyên từ (không khớp chuỗi con) để "cat" không loại nhầm "Cat Ba", "Cát Tiên"
+    tu = [re.escape(t.strip()) for t in loai_them if t.strip()]
+    loai_re = re.compile(r"(?<![a-z])(?:" + "|".join(tu) + r")s?(?![a-z])", re.I) if tu else None
     rong = int(a.get("wikimedia_rong_thumb", 2400))
 
     def mot_cat(cat: str):
@@ -243,11 +245,14 @@ def lay_anh(cfg: dict, so_luong: int) -> list[Path]:
     """Trả về `so_luong` ảnh (ưu tiên ít dùng nhất, xáo trộn). Thiếu thì tải thêm."""
     kho = _thu_muc_kho(cfg)
     co = _liet_ke_kho(kho)
-    if len(co) < so_luong:
-        logger.info("Kho có %d ảnh, cần %d: tải thêm", len(co), so_luong)
+    a = cfg.get("anh", {})
+    moi_lan = int(a.get("tai_them_moi_lan", 20)) if len(co) < int(a.get("kho_toi_da", 600)) else 0
+    can = max(so_luong - len(co), moi_lan)
+    if can > 0:
+        logger.info("Kho có %d ảnh, cần %d: tải thêm tối đa %d ảnh mới", len(co), so_luong, can)
         try:
-            tai_them(cfg, so_luong - len(co))
-        except Exception as e:
+            tai_them(cfg, can)
+        except Exception as e:  # lỗi mạng: vẫn dùng kho hiện có
             logger.warning("Tải thêm ảnh thất bại: %s", e)
         co = _liet_ke_kho(kho)
     if not co:

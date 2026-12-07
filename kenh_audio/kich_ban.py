@@ -298,5 +298,9 @@ def tao_kich_ban(cfg: dict, thu_muc: Path, url: str | None = None) -> dict:
     out.write_text(json.dumps(kb, ensure_ascii=False, indent=1), "utf-8")
     _ghi_lich_su(cfg, {"ma": kb["ma"], "tieu_de": kb["tieu_de"], "y_tuong": dy.get("y_tuong", ""),
                        "the_loai": dy.get("the_loai", ""), "ngay": datetime.now().isoformat(timespec="minutes")})
+    muc_tieu = int(cfg["kich_ban"]["so_chuong"]) * int(cfg["kich_ban"]["so_tu_moi_chuong"])
+    if kb["so_chu"] < 0.75 * muc_tieu:
+        log.warning("Truyện ngắn hơn dự kiến: chỉ %d chữ (mục tiêu %d, ngưỡng cảnh báo %d), video sẽ ngắn hơn 60 phút",
+                    kb["so_chu"], muc_tieu, int(0.75 * muc_tieu))
     log.info("Kịch bản xong: %d chữ (~%.0f phút đọc)", kb["so_chu"], kb["so_chu"] / 160)
     return kb

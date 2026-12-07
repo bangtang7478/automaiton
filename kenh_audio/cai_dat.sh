@@ -62,7 +62,7 @@ else
     (exec 3<>/dev/tcp/127.0.0.1/11434) 2>/dev/null && break
     sleep 1
   done
-  ollama pull "$MODEL"
+  ollama pull "$MODEL" || echo "Chưa tải được model Ollama (lỗi mạng?), thử lại sau bằng: bash kenh_audio/cai_dat.sh"
   kill "$OLLAMA_PID" 2>/dev/null || true
   wait "$OLLAMA_PID" 2>/dev/null || true
   trap - EXIT
@@ -72,7 +72,8 @@ buoc "8/10 Tạo thư mục du_lieu/ và dau_ra/"
 mkdir -p du_lieu dau_ra
 
 buoc "8b. Tải sẵn model giọng đọc VieNeu (từ Hugging Face, một lần)"
-.venv/bin/python -c "from vieneu import Vieneu; Vieneu(mode='v3turbo', backend='onnx'); print('Đã tải model VieNeu.')"
+.venv/bin/python -c "from vieneu import Vieneu; Vieneu(mode='v3turbo', backend='onnx'); print('Đã tải model VieNeu.')" \
+  || echo "Chưa tải được model VieNeu (lỗi mạng?), thử lại sau bằng: bash kenh_audio/cai_dat.sh"
 
 buoc "8d. Đặt múi giờ máy về giờ Việt Nam"
 sudo timedatectl set-timezone Asia/Ho_Chi_Minh || true

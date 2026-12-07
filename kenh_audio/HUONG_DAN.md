@@ -147,6 +147,8 @@ Mỗi project Google Cloud có 10.000 đơn vị/ngày, mỗi lần tải lên t
 
 ## 9. Thời gian ước tính (VPS 4 CPU)
 
-- Viết truyện: khoảng 1 đến 1,5 giờ mỗi video.
-- Giọng đọc: khoảng 10 phút.
+- Viết truyện: khoảng 2 đến 4 giờ mỗi video.
+- Giọng đọc: khoảng 1 đến 2 giờ mỗi video.
 - Dựng video: khoảng 15 phút.
+- 2 video mỗi đêm: khoảng 6 đến 12 giờ tính từ 01:00, vẫn kịp đăng 19:00 và 21:00.
+- Dung lượng: khoảng 1,5 đến 2,6 GB mỗi video khi đang chờ đăng tay (chưa bị xóa). Xóa thư mục đã đăng tay trong `dau_ra/` để lấy lại chỗ; dưới 12 GB trống thì agent không tạo video mới.
