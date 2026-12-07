@@ -395,6 +395,18 @@ def thu(cfg: dict) -> None:
     log.info("Chạy thử xong. Xem video: %s", d / "video.mp4")
 
 
+def lam_moi_anh(cfg: dict) -> int:
+    """Chuyển ảnh cũ không đạt bộ lọc phong cảnh sang kho_anh_cu rồi tải đủ ảnh mới."""
+    from . import anh_phong_canh
+    n = anh_phong_canh.lam_moi_kho(cfg)
+    log.info("Đã chuyển %d ảnh cũ sang kho_anh_cu", n)
+    can = int(cfg["anh"]["so_anh_moi_video"])
+    duoc = anh_phong_canh.tai_them(cfg, can)
+    log.info("Đã tải thêm %d/%d ảnh phong cảnh mới", duoc, can)
+    print(f"Chuyển {n} ảnh cũ sang kho_anh_cu; tải mới {duoc}/{can} ảnh.")
+    return duoc
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m kenh_audio", description="Kênh audio truyện trùng sinh")
     p.add_argument("--cau-hinh", help="đường dẫn file cấu hình khác")
@@ -406,6 +418,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("thu", help="chạy thử nhanh, không đăng")
     sub.add_parser("kiem-tra-duyet", help="kiểm tra ngay YouTube đã duyệt project chưa")
     sub.add_parser("nghe-thu", help="tạo file nghe thử các giọng nữ")
+    sub.add_parser("lam-moi-anh", help="dọn kho ảnh cũ (không phải phong cảnh) và tải ảnh phong cảnh mới")
     a = p.parse_args(argv)
 
     cfg = cau_hinh.doc(a.cau_hinh)
@@ -417,6 +430,8 @@ def main(argv: list[str] | None = None) -> None:
         lam(cfg, a.so_video or int(cfg["chung"].get("so_video_moi_lan", 1)), dang=not a.khong_dang)
     elif a.lenh == "kiem-tra-duyet":
         kiem_tra_duyet(cfg)
+    elif a.lenh == "lam-moi-anh":
+        lam_moi_anh(cfg)
     elif a.lenh == "nghe-thu":
         from . import giong_doc
         files = giong_doc.nghe_thu(cfg)

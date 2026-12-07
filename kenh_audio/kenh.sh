@@ -120,6 +120,7 @@ chay_lenh() {
                  echo "Agent đang chạy nền (tắt SSH vẫn chạy). Xem tiến độ: kenh nhat-ky" ;;
     nhat-ky)     tail -n 40 -f "$DL/nhat_ky.log" ;;
     kiem-tra-duyet) can_cai; "$PY" -m kenh_audio kiem-tra-duyet ;;
+    lam-moi-anh) can_cai; "$PY" -m kenh_audio lam-moi-anh ;;
     trang-thai)  trang_thai ;;
     sua-cau-hinh) mkdir -p "$DL"
                  [ -f "$DL/cau_hinh_rieng.toml" ] || printf '# Chỗ anh tự chỉnh. Chỉ ghi mục muốn đổi, ví dụ:\n# [kenh]\n# ten_kenh = "Tên kênh"\n# [youtube]\n# gio_dang = ["11:00", "19:00"]\n# Xem đủ các mục trong kenh_audio/cau_hinh.toml\n' > "$DL/cau_hinh_rieng.toml"
@@ -127,7 +128,7 @@ chay_lenh() {
     bat-tu-dong) systemctl --user enable --now kenh-audio.timer && echo "Đã bật: tự làm video lúc 01:00 mỗi đêm." ;;
     tat-tu-dong) systemctl --user disable --now kenh-audio.timer && echo "Đã tắt tự chạy hằng đêm." ;;
     ""|menu)     menu ;;
-    *)           echo "Lệnh không rõ: $lenh"; echo "Các lệnh: cap-nhat nghe-thu thu dang-nhap lam [N] lam-nen nhat-ky trang-thai kiem-tra-duyet sua-cau-hinh bat-tu-dong tat-tu-dong"; exit 1 ;;
+    *)           echo "Lệnh không rõ: $lenh"; echo "Các lệnh: cap-nhat nghe-thu thu dang-nhap lam [N] lam-nen nhat-ky trang-thai kiem-tra-duyet lam-moi-anh sua-cau-hinh bat-tu-dong tat-tu-dong"; exit 1 ;;
   esac
 }
 

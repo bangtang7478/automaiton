@@ -25,7 +25,7 @@ def cfg(tmp_path):
         "chung": {"thu_muc_du_lieu": "du_lieu", "thu_muc_ra": "dau_ra", "so_video_moi_lan": 2},
         "youtube": {"gio_dang": ["19:00", "21:00"], "mui_gio": "Asia/Ho_Chi_Minh",
                     "token": "du_lieu/token.json", "hen_gio": True, "xoa_sau_khi_dang": True},
-        "anh": {},
+        "anh": {"tu_lam_moi_kho": False},   # ảnh giả trong test không có metadata
         "ollama": {"url": "http://127.0.0.1:1"},
     }
 

@@ -14,7 +14,7 @@ dung_luong_toi_thieu_gb = 12  # ổ đĩa trống dưới mức này (GB) thì k
 email_lien_he = "bangtang7478@users.noreply.github.com"   # dùng trong User-Agent khi tải ảnh Wikimedia
 
 [ollama]
-model = "qwen2.5:7b"          # viết tiếng Việt tốt, vừa 8 GB RAM. Máy 16 GB có thể đổi "qwen2.5:14b"
+model = "qwen2.5:7b"          # vừa 8 GB RAM. Nâng VPS lên 16 GB RAM thì đổi model = "qwen2.5:14b" để văn hay hơn rõ rệt
 url = "http://127.0.0.1:11434"
 tu_bat_tat = true             # tự bật ollama khi viết truyện, xong thì tắt
 nhiet_do = 0.85
@@ -43,6 +43,30 @@ the_loai = [
   "người mẹ mất con vì nghèo khó, trùng sinh về năm con còn nhỏ, quyết thay đổi số phận",
 ]
 
+# Phôi truyện: mỗi truyện code chọn ngẫu nhiên 1 mục mỗi danh sách (tránh trùng 5 truyện gần nhất), đưa vào dàn ý.
+# Thêm/bớt mục tùy ý; mốc quay về lạ do anh thêm sẽ được rút gọn tự động cho chữ thumbnail (lấy tối đa 3 từ cuối).
+[kich_ban.phoi]
+moc_quay_ve = ["năm 18 tuổi", "ngày cưới", "đêm trước ngày cưới", "năm 1990", "năm 1995", "năm 1998", "năm 2003",
+  "ngày nhận giấy báo đại học", "ngày mẹ đổ bệnh", "ngày ký giấy bán nhà", "ngày bị đuổi việc",
+  "ngày đầu về làm dâu", "năm con gái lên năm", "mùa lũ năm ấy"]
+noi_dau_kiep_truoc = [
+  "bị chồng và em gái ruột phản bội, chết cô độc trong bệnh viện",
+  "bị mẹ chồng và chồng đuổi khỏi nhà giữa đêm mưa",
+  "bị bạn thân cướp công trình và đổ tội",
+  "tin lời người yêu, bán nhà của cha mẹ rồi bị bỏ rơi",
+  "mải kiếm tiền, không kịp nhìn mặt mẹ lần cuối",
+  "bị anh em họ lừa hết ruộng đất, cả nhà tan nát",
+  "làm lụng cả đời cho nhà chồng, về già bị con riêng của chồng đuổi đi",
+  "bị đồng nghiệp hãm hại, mất việc, mang nợ",
+]
+ke_phan_dien = ["người chồng ngọt ngào giả dối", "em gái cùng cha khác mẹ", "mẹ chồng cay nghiệt", "bạn thân như chị em",
+  "người chú ruột tham lam", "cô em chồng đanh đá", "trưởng phòng thủ đoạn"]
+loi_the = ["biết trước giá đất ven đô sẽ tăng gấp mười", "biết trước một trận lũ lớn", "nhớ ngày kẻ xấu ra tay",
+  "biết trước nghề nào sẽ thịnh", "giữ bằng chứng mà kiếp trước bỏ lỡ", "biết trước bệnh của mẹ để chữa sớm"]
+bi_mat = ["kẻ phản bội thật ra có người đứng sau", "người tưởng là kẻ thù hóa ra âm thầm giúp đỡ",
+  "thân thế thật của nhân vật chính", "món nợ năm xưa của cha mẹ có uẩn khúc",
+  "người mình tin nhất cũng là người trùng sinh"]
+
 [giong]
 engine = "vieneu"             # "vieneu" (offline, CPU, giọng nữ kể chuyện) | "edge" (cần mạng) | "piper" (offline)
 vieneu_voice = "Ngọc Huyền"   # anh đã chốt giọng Ngọc Huyền; nghe thử: python -m kenh_audio nghe-thu
@@ -62,18 +86,27 @@ tai_them_moi_lan = 20         # mỗi lần lấy ảnh, nếu kho chưa đầy 
 wikimedia_rong_thumb = 1920   # cỡ ảnh thu nhỏ chuẩn của Wikimedia
 pexels_api_key = ""           # không bắt buộc; có key thì thêm nguồn ảnh Pexels
 pexels_tu_khoa = ["vietnam landscape", "vietnam rice terraces", "vietnam countryside", "ha long bay", "mountain landscape", "misty forest", "countryside sunset", "lake mountains", "rice terraces", "night sky landscape"]
-# Ưu tiên tải trước: phong cảnh Việt Nam (hợp bối cảnh truyện). Hết ảnh hợp lệ mới dùng bộ phong cảnh chung bên dưới.
+# Ưu tiên tải trước: phong cảnh THIÊN NHIÊN Việt Nam (chỉ giữ ảnh có từ thiên nhiên ở tên file/category, bỏ người, phố, nhà...).
+# Mọi category dưới đây đã kiểm tra tồn tại và có >= 20 file (API Wikimedia Commons). Bỏ: Sa Pa, Countryside in Vietnam (nhiều người/phố).
 wikimedia_uu_tien = [
   "Landscapes of Vietnam",
   "Mountains of Vietnam",
-  "Countryside in Vietnam",
+  "Mountains of Sa Pa",
   "Rice terraces in Vietnam",
+  "Rice terraces in Sa Pa",
+  "Mu Cang Chai District",
   "Ha Long Bay",
+  "Limestone islands in Ha Long Bay",
   "Lan Ha Bay",
-  "Bai Tu Long Bay",
-  "Sa Pa",
-  "Tràng An",
+  "Waterfalls in Vietnam",
+  "Lakes of Vietnam",
+  "Ba Be Lake",
+  "Rock formations in Vietnam",
+  "Fansipan",
 ]
+ty_le_viet_nam = 0.5          # xen kẽ nhóm Việt Nam với nhóm Featured/Quality quốc tế (0.5 = 1:1; 1.0 = hết Việt Nam mới sang nhóm chung)
+ti_le_toi_thieu = 1.45        # w/h tối thiểu của ảnh gốc (gần 16:9) để cắt khung ít mất cảnh
+tu_lam_moi_kho = true         # lay_anh tự chuyển ảnh cũ chưa có metadata sang du_lieu/kho_anh_cu (hoặc chạy: kenh lam-moi-anh)
 # Bỏ ảnh có tên chứa các từ này (người, đồ ăn, trong nhà...) để chỉ giữ phong cảnh
 loai_tu_khoa = ["portrait", "woman", "women", "girl", "boy", "child", "people", "man ", "men ", "vendor", "food", "dish", "soup",
   "noodle", "interior", "inside", "museum", "statue", "altar", "ceiling", "sign", "car ", "motorbike", "street", "market",
@@ -89,6 +122,12 @@ wikimedia_categories = [
   "Featured pictures of lakes",
   "Featured pictures of forests",
   "Featured pictures of sunsets",
+  "Quality images of mountains",
+  "Quality images of lakes",
+  "Quality images of waterfalls",
+  "Featured pictures of waterfalls",
+  "Featured pictures of beaches",
+  "Featured pictures of clouds",
 ]
 
 [video]

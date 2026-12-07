@@ -42,6 +42,13 @@ dùng `cau_hinh.duong_dan(cfg, "du_lieu/abc")` để ra Path tuyệt đối.
 {"ma": "20261207-xxxx", "tieu_de": "...", "mo_ta": "2-3 câu giới thiệu", "the": ["trùng sinh", ...],
  "chuong": [{"ten": "Chương 1: ...", "doan": ["đoạn văn 1", "đoạn văn 2", ...]}, ...]}
 ```
+Ngoài các khóa trên còn có `thumbnail_chu`, `thumbnail_phu`, `anh_nhan_vat`, `so_chu` (không đổi).
+
+Quy trình dàn ý (`dan_y.json`): code chọn ngẫu nhiên **phôi** (`[kich_ban.phoi]`: mốc quay về, nỗi đau kiếp trước, kẻ phản diện,
+lợi thế, bí mật; lưu vào `lich_su.json` trường `phoi`) -> **bước A** model nháp dàn ý theo khung cố định `KHUNG_12`
+(12 nhịp, co giãn theo `so_chuong`; mỗi chương có `canh_dinh`, `moc_cuoi`) -> **bước B** model biên tập (lỗi/hỏng thì giữ bản A;
+bản nháp lưu ở `dan_y_nhap`). Tiêu đề do code chấm điểm từ `tieu_de_ung_vien` (`_chon_tieu_de`, có tiêu đề dự phòng từ phôi),
+chữ thumbnail do code dựng từ mốc quay về (`RUT_GON_MOC`). `dan_y.json` kiểu cũ (không có trường mới) vẫn chạy.
 
 ### giong_doc.py (gói A)
 `doc_kich_ban(kb: dict, thu_muc: Path, cfg) -> dict` trả về
