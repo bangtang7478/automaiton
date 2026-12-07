@@ -51,13 +51,29 @@ def dang_nhap(cfg: dict):
         raise ChuaDangNhap(
             f"Không thấy file {cs}. Anh tạo OAuth client (Desktop app) rồi copy lên đó, xem HUONG_DAN.md."
         )
-    print("Trên laptop, mở một cửa sổ terminal khác và chạy:")
-    print("    ssh -L 8080:localhost:8080 <user>@<IP_VPS>")
-    print("Rồi mở đường link hiện ra bên dưới trong trình duyệt trên laptop và cho phép truy cập.")
+    import socket
+
+    def _cong_trong(c: int) -> bool:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as so:
+            try:
+                so.bind(("127.0.0.1", c))
+                return True
+            except OSError:
+                return False
+
+    cong = next((c for c in (8080, 8085, 8090, 8765, 9080) if _cong_trong(c)), None)
+    if cong is None:
+        raise RuntimeError("Các cổng 8080/8085/8090/8765/9080 đều đang bận, tắt bớt chương trình rồi thử lại.")
+    print()
+    print("=" * 64)
+    print(f" BƯỚC 1: Trên LAPTOP (PowerShell mới) chạy đúng lệnh này:")
+    print(f"     ssh -L {cong}:localhost:{cong} root@<IP-VPS>")
+    print(" BƯỚC 2: Mở link bên dưới bằng Chrome trên laptop, chọn kênh, Allow.")
+    print("=" * 64)
     flow = InstalledAppFlow.from_client_secrets_file(str(cs), SCOPES)
     creds = flow.run_local_server(
-        host="localhost", port=8080, open_browser=False,
-        authorization_prompt_message="Mở link này trong trình duyệt: {url}",
+        host="localhost", bind_addr="127.0.0.1", port=cong, open_browser=False,
+        authorization_prompt_message="Link đăng nhập: {url}",
         success_message="Đăng nhập xong, anh đóng tab này được rồi.",
     )
     _luu_token(cfg, creds)

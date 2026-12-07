@@ -100,8 +100,6 @@ chay_lenh() {
                    echo "Thiếu $DL/client_secret.json. Xem mục 2 trong kenh_audio/HUONG_DAN.md, rồi copy lên bằng:"
                    echo "  scp client_secret.json $(whoami)@<IP-VPS>:$DL/"; exit 1
                  fi
-                 echo "Trên LAPTOP, mở một cửa sổ khác và chạy:  ssh -L 8080:localhost:8080 $(whoami)@<IP-VPS>"
-                 echo "rồi mở đường link hiện ra dưới đây bằng trình duyệt trên laptop."
                  "$PY" -m kenh_audio dang-nhap ;;
     lam)         can_cai; "$PY" -m kenh_audio lam --so-video "${1:-1}" ;;
     lam-nen)     can_cai; systemctl --user start --no-block kenh-audio.service
