@@ -1,0 +1,124 @@
+# Cấu hình kênh audio truyện trùng sinh. Sửa file này rồi chạy lại, không cần sửa code.
+
+[kenh]
+ten_kenh = "Băng Băng Audio"                 # tên kênh YouTube, đọc ở lời giới thiệu đầu video
+# {ten_kenh} và {tieu_de} sẽ được thay tự động. Để trống loi_ket nếu không muốn lời chào cuối.
+loi_mo_dau = "Xin chào quý vị và các bạn, chào mừng đến với kênh {ten_kenh}. Đêm nay, mời quý vị cùng lắng nghe câu chuyện: {tieu_de}."
+loi_ket = "Câu chuyện đến đây là kết thúc. Cảm ơn quý vị đã lắng nghe kênh {ten_kenh}. Nếu thấy hay, hãy bấm đăng ký và nhấn chuông để nghe truyện mới mỗi ngày. Chúc quý vị ngủ ngon."
+
+[chung]
+so_video_moi_lan = 2          # mỗi đêm làm 2 video (khớp 2 giờ đăng 19:00 và 21:00)
+thu_muc_du_lieu = "du_lieu"
+thu_muc_ra = "dau_ra"
+email_lien_he = "bangtang7478@users.noreply.github.com"   # dùng trong User-Agent khi tải ảnh Wikimedia
+
+[ollama]
+model = "qwen2.5:7b"          # viết tiếng Việt tốt, vừa 8 GB RAM. Máy 16 GB có thể đổi "qwen2.5:14b"
+url = "http://127.0.0.1:11434"
+tu_bat_tat = true             # tự bật ollama khi viết truyện, xong thì tắt
+nhiet_do = 0.85
+so_ngu_canh = 8192
+
+[kich_ban]
+so_chuong = 12                # 12 chương x ~850 chữ ≈ 10.000 chữ ≈ 60 phút đọc
+so_tu_moi_chuong = 850
+so_lan_thu_lai = 3
+ngoi_ke = "thu_ba"           # "thu_ba": người dẫn truyện kể lại (hợp giọng nữ đọc mọi nhân vật); "thu_nhat": xưng "tôi"
+# Các kiểu truyện trùng sinh / sống lại, agent chọn ngẫu nhiên và tránh lặp ý cũ
+the_loai = [
+  "trùng sinh về tuổi 18, làm lại cuộc đời, báo đáp cha mẹ, tránh sai lầm kiếp trước",
+  "sống lại trước ngày bị phản bội, lặng lẽ vạch trần kẻ phản bội",
+  "trùng sinh về thập niên 90 ở nông thôn Việt Nam, khởi nghiệp từ hai bàn tay trắng",
+  "người cha nghèo sống lại, quyết bù đắp cho vợ con đã chịu khổ",
+  "cô gái bị nhà chồng hắt hủi, sống lại trước đám cưới và chọn con đường khác",
+  "doanh nhân phá sản trùng sinh về 20 năm trước, nắm trước thời cơ",
+  "sinh viên nghèo sống lại, đổi số phận cả gia đình nhờ biết trước tương lai",
+  "người lính già sống lại tuổi đôi mươi, gặp lại người thương năm xưa",
+  "con bất hiếu sống lại khi mẹ còn sống, chuộc lỗi và báo hiếu",
+  "nhân viên văn phòng bị hãm hại, sống lại một năm trước, từng bước lật ngược thế cờ",
+  "nữ chính bị chồng và em gái phản bội, trùng sinh về ngày cưới và từ hôn",
+  "con dâu bị mẹ chồng hành hạ đến chết, sống lại và tự đứng trên đôi chân mình",
+  "cô gái nghèo bị cướp công trình, sống lại năm 20 tuổi, tự lập nghiệp thành công",
+  "người mẹ mất con vì nghèo khó, trùng sinh về năm con còn nhỏ, quyết thay đổi số phận",
+]
+
+[giong]
+engine = "vieneu"             # "vieneu" (offline, CPU, giọng nữ kể chuyện) | "edge" (cần mạng) | "piper" (offline)
+vieneu_voice = "Ngọc Huyền"   # anh đã chốt giọng Ngọc Huyền; nghe thử: python -m kenh_audio nghe-thu
+vieneu_ref_audio = ""         # file wav 5-10 giây giọng của chính mình (nếu muốn giọng riêng), vd "du_lieu/giong_mau.wav"
+vieneu_ref_text = ""          # lời trong file mẫu (VieNeu v3 Turbo không bắt buộc)
+voice_du_phong = "vi-VN-HoaiMyNeural"  # giọng edge dùng khi VieNeu lỗi hẳn
+voice = "vi-VN-HoaiMyNeural"  # giọng nữ edge (khi engine = "edge")
+rate = "-6%"                  # chỉ áp cho edge; chậm nhẹ cho truyện đêm
+pitch = "-2Hz"
+piper_model = ""              # đường dẫn .onnx nếu dùng piper
+
+[anh]
+giay_moi_anh = 12
+so_anh_moi_video = 60
+kho_toi_da = 600
+wikimedia_rong_thumb = 1920   # cỡ ảnh thu nhỏ chuẩn của Wikimedia
+pexels_api_key = ""           # không bắt buộc; có key thì thêm nguồn ảnh Pexels
+pexels_tu_khoa = ["vietnam landscape", "vietnam rice terraces", "vietnam countryside", "ha long bay", "mountain landscape", "misty forest", "countryside sunset", "lake mountains", "rice terraces", "night sky landscape"]
+# Ưu tiên tải trước: phong cảnh Việt Nam (hợp bối cảnh truyện). Hết ảnh hợp lệ mới dùng bộ phong cảnh chung bên dưới.
+wikimedia_uu_tien = [
+  "Landscapes of Vietnam",
+  "Mountains of Vietnam",
+  "Countryside in Vietnam",
+  "Rice terraces in Vietnam",
+  "Ha Long Bay",
+  "Lan Ha Bay",
+  "Bai Tu Long Bay",
+  "Sa Pa",
+  "Tràng An",
+]
+# Bỏ ảnh có tên chứa các từ này (người, đồ ăn, trong nhà...) để chỉ giữ phong cảnh
+loai_tu_khoa = ["portrait", "woman", "women", "girl", "boy", "child", "people", "man ", "men ", "vendor", "food", "dish", "soup",
+  "noodle", "interior", "inside", "museum", "statue", "altar", "ceiling", "sign", "car ", "motorbike", "street", "market",
+  "hotel", "restaurant", "wedding", "festival", "insect", "bird", "flower", "close-up", "closeup", "macro",
+  "lizard", "snake", "cobra", "gecko", "skink", "frog", "butterfly", "moth", "beetle", "spider", "dragonfly", "monkey",
+  "fish", "crab", "shrimp", "boat interior", "grill", "maker", "btv1b", "carte", "environs", "plan of", "engraving", "drawing", "painting", "postcard", "markt", "vendor", "seller", "cave interior", "panorama of the city", "building", "school", "office"]
+wikimedia_categories = [
+  "Featured pictures of landscapes",
+  "Quality images of landscapes",
+  "Featured pictures of mountains",
+  "Featured pictures of lakes",
+  "Featured pictures of forests",
+  "Featured pictures of sunsets",
+]
+
+[video]
+rong = 1920
+cao = 1080
+fps = 30
+crf = 23
+preset = "veryfast"
+nhac_nen_thu_muc = "du_lieu/nhac_nen"   # bỏ file mp3 nhạc không lời có bản quyền vào đây (không bắt buộc)
+am_luong_nhac_db = -24
+
+[thumbnail]
+font = "kenh_audio/fonts/BeVietnamPro-ExtraBold.ttf"
+# Vẽ nhân vật chính bằng AI chạy CPU (miễn phí, ~1-3 phút/ảnh); tắt = thumbnail chỉ chữ + ảnh phong cảnh
+ve_nhan_vat = false          # false: thumbnail là ảnh phong cảnh thật + chữ ngắn (mặc định)
+model_ve = "stabilityai/sd-turbo"   # 512x512, 1-4 bước. Giấy phép Stability AI Community License:
+                                    # miễn phí kể cả kiếm tiền khi doanh thu < 1 triệu USD/năm,
+                                    # cần đăng ký tại stability.ai/community-license
+so_buoc_ve = 4                      # nhiều bước hơn = đẹp hơn nhưng chậm hơn
+
+[youtube]
+# QUAN TRỌNG: project Google Cloud chưa qua kiểm duyệt (audit) của YouTube thì mọi video tải lên bằng API
+# bị khóa ở chế độ riêng tư, không gỡ được. Trong lúc chờ: agent vẫn làm video, để sẵn video + dang_tay.txt
+# trong dau_ra/<mã>/ để anh đăng tay. Không cần tự sửa nữa: khi YouTube duyệt, agent tự phát hiện (xem tu_kiem_tra_duyet).
+# Chỉ đặt true để ÉP coi như đã duyệt (bỏ qua kiểm tra); để false là đúng.
+da_qua_kiem_duyet = false
+# true: mỗi ngày tự thử tải 1 video 3 giây (rồi xóa ngay) để biết YouTube đã duyệt chưa; duyệt rồi thì tự đăng.
+# Mỗi lần thử tốn ~1.650 đơn vị hạn mức API (tải lên 1.600 + xóa 50), chỉ 1 lần/ngày.
+tu_kiem_tra_duyet = true
+client_secret = "du_lieu/client_secret.json"
+token = "du_lieu/token.json"
+danh_muc = "24"               # Entertainment
+gio_dang = ["19:00", "21:00"] # giờ đăng mỗi ngày (giờ Việt Nam): 7h tối và 9h tối
+mui_gio = "Asia/Ho_Chi_Minh"
+hen_gio = true                # true: để riêng tư và hẹn giờ công khai; false: công khai ngay
+xoa_sau_khi_dang = true
+the_mac_dinh = ["truyện audio", "trùng sinh", "sống lại", "truyện đêm khuya", "truyện ngắn", "nghe truyện"]
