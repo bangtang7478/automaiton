@@ -124,11 +124,17 @@ def _buoc_dang(cfg: dict, tm: Path) -> bool:
     if not cfg["youtube"].get("da_qua_kiem_duyet", False):
         # Project API chưa qua kiểm duyệt của YouTube: video tải lên bằng API sẽ bị KHÓA ở chế độ riêng tư vĩnh viễn.
         # Nên không tải lên, để sẵn video + tiêu đề + mô tả cho anh đăng tay bằng YouTube Studio.
-        (tm / "dang_tay.txt").write_text(
-            f"TIÊU ĐỀ:\n{_tieu_de_video(kb)}\n\nMÔ TẢ:\n{_mo_ta(kb, tt.get('moc_chuong', []))}\n\n"
-            f"THẺ:\n{', '.join(kb.get('the', []))}\n", "utf-8")
         if not tt.get("cho_dang_tay"):
-            _tt_ghi(tm, cho_dang_tay=True)
+            # giữ chỗ khung giờ đăng (11:00 / 19:00) để anh lên lịch trong YouTube Studio cho đúng
+            gio = lich.gio_dang_ke_tiep(cfg)
+            lich.ghi_nhan(cfg, gio, "dang-tay", kb["tieu_de"])
+            from zoneinfo import ZoneInfo
+            gio_vn = gio.astimezone(ZoneInfo(cfg["youtube"].get("mui_gio", "Asia/Ho_Chi_Minh")))
+            (tm / "dang_tay.txt").write_text(
+                f"LÊN LỊCH ĐĂNG: {gio_vn.strftime('%H:%M ngày %d/%m/%Y')}\n\n"
+                f"TIÊU ĐỀ:\n{_tieu_de_video(kb)}\n\nMÔ TẢ:\n{_mo_ta(kb, tt.get('moc_chuong', []))}\n\n"
+                f"THẺ:\n{', '.join(kb.get('the', []))}\n", "utf-8")
+            _tt_ghi(tm, cho_dang_tay=True, gio_dang=gio_vn.isoformat())
             log.warning("[%s] Chưa bật da_qua_kiem_duyet: KHÔNG tải lên YouTube. Video sẵn để đăng tay ở %s", tm.name, tm)
         return True
     gio = lich.gio_dang_ke_tiep(cfg) if cfg["youtube"].get("hen_gio", True) else None

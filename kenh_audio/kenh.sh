@@ -46,7 +46,7 @@ for d in ds[-15:]:
     if tt.get("video_id"):
         buoc = f"ĐÃ ĐĂNG https://youtu.be/{tt['video_id']} (công khai: {tt.get('gio_dang', '?')[:16]})"
     elif tt.get("cho_dang_tay"):
-        buoc = f"XONG, chờ đăng tay (video.mp4 + dang_tay.txt trong {d})"
+        buoc = f"XONG, chờ đăng tay lúc {tt.get('gio_dang', '?')[11:16]} ngày {tt.get('gio_dang', '?')[8:10]}/{tt.get('gio_dang', '?')[5:7]} ({d})"
     elif tt.get("video_xong"):
         buoc = "đã dựng, chờ đăng"
     elif tt.get("thoi_luong"):
