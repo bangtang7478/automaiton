@@ -67,6 +67,72 @@ def _ngat_dong(d: ImageDraw.ImageDraw, text: str, f, maxw: int) -> list[str]:
 
 _TMP = ImageDraw.Draw(Image.new("RGB", (4, 4)))
 
+# Từ "yếu": không để một đoạn phụ đề kết thúc ở các từ này (treo giữa cụm từ).
+_TU_YEU = {
+    "a", "an", "the", "of", "to", "in", "on", "at", "for", "with", "from", "by", "and", "or", "but",
+    "as", "than", "that", "which", "who", "its", "their", "his", "her", "our", "your", "is", "are",
+    "was", "were", "be", "about", "into",
+    "của", "và", "các", "những", "một", "với", "cho", "tại", "từ", "là", "được", "bị", "để", "trong",
+    "khi", "nhưng", "hay", "hoặc", "theo", "về", "đã", "đang", "sẽ", "này", "đó", "ở", "ra", "lên",
+}
+
+
+def _cum_tu(text: str) -> list[str]:
+    """Tách câu thành cụm tại dấu câu (giữ dấu ở cuối cụm)."""
+    import re
+    parts = re.split(r"(?<=[,;:—–])\s+", text.strip())
+    return [p for p in parts if p]
+
+
+def chia_doan_phu_de(text: str, do_dai, maxw: int, so_dong: int = 2) -> list[list[str]]:
+    """Chia câu thành các đoạn (mỗi đoạn ≤ so_dong dòng) ưu tiên ngắt ở ranh giới cụm từ.
+    do_dai(s) -> độ rộng pixel. Không đoạn nào kết thúc bằng từ yếu (of, the, của, và...) nếu tránh được."""
+    def vua(chuoi: str) -> bool:
+        tam = _ngat_dong_ham(chuoi, do_dai, maxw)
+        return len(tam) <= so_dong
+
+    # 1) gom cụm theo dấu câu, tham lam
+    doan_chu: list[str] = []
+    cur = ""
+    for cum in _cum_tu(text):
+        thu = (cur + " " + cum).strip()
+        if vua(thu):
+            cur = thu
+            continue
+        if cur:
+            doan_chu.append(cur)
+        cur = cum
+        # cụm quá dài: ngắt theo từ, tránh kết thúc ở từ yếu
+        while not vua(cur):
+            tu = cur.split(" ")
+            n = len(tu)
+            while n > 1 and not vua(" ".join(tu[:n])):
+                n -= 1
+            m = n
+            while m > max(1, n - 4) and tu[m - 1].lower().strip(",.") in _TU_YEU:
+                m -= 1
+            if m <= 1:
+                m = n
+            doan_chu.append(" ".join(tu[:m]))
+            cur = " ".join(tu[m:])
+    if cur:
+        doan_chu.append(cur)
+    return [_ngat_dong_ham(s, do_dai, maxw) for s in doan_chu]
+
+
+def _ngat_dong_ham(text: str, do_dai, maxw: int) -> list[str]:
+    dong, cur = [], ""
+    for w in text.split(" "):
+        t = (cur + " " + w).strip()
+        if do_dai(t) <= maxw or not cur:
+            cur = t
+        else:
+            dong.append(cur)
+            cur = w
+    if cur:
+        dong.append(cur)
+    return dong
+
 
 class Lop:
     """Ảnh RGBA nhỏ chuyển thành premult BGR + alpha nghịch (uint8) để ghép nhanh bằng OpenCV."""
@@ -160,8 +226,7 @@ def _lop_phu_de(text: str, font_p: str, k: dict, t0: float, t1: float) -> list[t
     """Chia câu thành các đoạn tối đa 2 dòng; thời gian chia theo tỉ lệ ký tự."""
     W = k["W"]
     f = _font(font_p, k["sub_pt"])
-    dong = _ngat_dong(_TMP, text, f, k["sub_maxw"])
-    doan = [dong[i:i + 2] for i in range(0, len(dong), 2)]
+    doan = chia_doan_phu_de(text, lambda s: _TMP.textlength(s, font=f), k["sub_maxw"])
     tong = sum(len(" ".join(c)) for c in doan) or 1
     lh = int(k["sub_pt"] * 1.24)
     kq, t = [], t0
