@@ -9,6 +9,7 @@ from kenh_chung import dang_ky, trang_thai
 @pytest.fixture(autouse=True)
 def dang_ky_thu(monkeypatch):
     monkeypatch.setitem(dang_ky.KENH, "thu", {"goi": "kenh_thu", "mo_ta": "Kênh thử"})
+    monkeypatch.setitem(dang_ky.KENH, "chua_co", {"goi": "kenh_khong_ton_tai", "mo_ta": "Kênh chưa cài"})
     import kenh_thu
     kenh_thu.DA_CHAY.clear()
 
@@ -28,7 +29,7 @@ def test_registry():
 def test_danh_sach(capsys):
     assert cli.main(["danh-sach"]) == 0
     out = capsys.readouterr().out
-    assert "thu" in out and "đã cài" in out and "chưa cài gói kenh_tin_viet" in out
+    assert "thu" in out and "đã cài" in out and "chưa cài gói kenh_khong_ton_tai" in out
 
 
 def test_chay_san_tin_giu_khoa_va_dung_nen():
@@ -77,7 +78,7 @@ def test_menu_di_qua_cac_buoc(monkeypatch, capsys):
 
 def test_chua_cai_goi_thi_bao_ro(capsys):
     with pytest.raises(SystemExit) as e:
-        cli.main(["trang-thai", "tin_viet"])
+        cli.main(["trang-thai", "chua_co"])
     assert "chưa có gói" in str(e.value)
 
 
