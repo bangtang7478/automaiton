@@ -48,6 +48,7 @@ dang_bat = true
 gio_toi_da = 24                  # chỉ tin <= 24 giờ
 short_toi_da_moi_ngay = 4
 diem_short_toi_thieu = 11.0      # điểm "tin nóng" tối thiểu để làm Short
+anh_commons = false              # ảnh Commons chỉ bật khi đã kiểm tra được ảnh chụp ĐÚNG địa phương (không xác minh được thì dùng thẻ số/bản đồ)
 gio_gom_dem = "06:30"            # tin trong đêm (23:00-06:00) gom đăng lúc này
 tin_dai_toi_thieu = 3            # ít hơn thì không làm bản tin dài
 tin_dai_toi_da = 5

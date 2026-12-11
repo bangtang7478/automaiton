@@ -133,6 +133,47 @@ _DUOI_BO = {"của", "đối", "với", "là", "đạt", "lên", "tăng", "giả
             "và", "thì", "ở", "tại", "đã", "sẽ", "mức", "hơn", "gần", "trên", "dưới"}
 
 
+_NEO = ("tổng mức đầu tư", "mức đầu tư", "thiệt hại", "thâm hụt", "kinh phí", "vốn đầu tư", "tổng vốn", "doanh thu", "lợi nhuận",
+        "chi tiêu", "mức hỗ trợ", "ngân sách", "tổng số", "dự án")
+_DAU_BO = {"và", "đã", "sẽ", "cũng", "đang", "vừa", "nhưng", "khi", "để", "do", "rằng", "là", "thì"}
+
+
+def _viet_hoa(t: str) -> str:
+    return t[:1].upper() + t[1:] if t else t
+
+
+def _nhan_so(truoc: str) -> str:
+    """Cụm danh từ hoàn chỉnh (không dấu '…', không bị cắt giữa chừng) mô tả con số, lấy từ phần câu đứng trước số."""
+    doan = [x.strip() for x in re.split(r"[,;:]", truoc) if x.strip()]
+    doan = [x for x in doan if not re.match(r"^theo\b", x, re.I)] or doan
+    tu = (doan[-1] if doan else "").split()
+
+    def cat_duoi(t):
+        while len(t) > 1 and t[-1].lower().strip(",.;:") in _DUOI_BO:
+            t = t[:-1]
+        return t
+    tu = cat_duoi(tu)
+    while tu and tu[0].lower() in _DAU_BO:
+        tu = tu[1:]
+    chuoi = " ".join(tu)
+    # cụm danh từ then chốt gần số nhất (lấy từ cụm đó đến hết)
+    cac = [chuoi.lower().find(n) for n in _NEO]
+    cac = [v for v in cac if v >= 0]
+    vt = min(cac) if cac else -1
+    if vt >= 0:
+        goc = re.split(r"\s(?:của|là|dự kiến)\b", chuoi[vt:])[0]
+        if len(goc.split()) <= 8:
+            return _viet_hoa(goc)
+    if 2 <= len(tu) <= 8:
+        return _viet_hoa(chuoi)
+    # câu dài: bắt đầu từ danh từ riêng/viết hoa gần cuối (vd "Lệnh của Chủ tịch nước")
+    cuoi = tu[-8:]
+    for i, w in enumerate(cuoi):
+        if w[:1].isupper() and len(cuoi) - i >= 2:
+            return " ".join(cuoi[i:])
+    return "Số liệu nổi bật"
+
+
 def tim_so_lieu(cau: list[str]) -> tuple[str, str] | None:
     """Số liệu nổi bật trong các câu (đã kiểm định): (số kèm đơn vị, nhãn). Bỏ năm, ngày, số thứ tự.
     Ưu tiên số có đơn vị tiền/phần trăm/người và xuất hiện sớm (thường là số của sự việc chính)."""
@@ -152,15 +193,10 @@ def tim_so_lieu(cau: list[str]) -> tuple[str, str] | None:
             q = re.search(r"(" + _QUAL + r")\s*$", truoc, re.I)
             hien = f"{q.group(1)} " if q else ""
             phia_truoc = truoc[:q.start()] if q else truoc
-            tu_nhan = phia_truoc.split()
-            while len(tu_nhan) > 2 and tu_nhan[-1].lower().strip(",.;:") in _DUOI_BO:
-                tu_nhan.pop()
-            nhan = " ".join(tu_nhan[-9:]).strip(" ,.;:")
-            if len(tu_nhan) > 9:
-                nhan = "… " + nhan
+            nhan = _nhan_so(phia_truoc)
             sau = re.split(r"[,.;:]|\b(?:để|và|so với|trong|theo|nhằm|tại|với|do|của|đã|sẽ|là)\b", c[m.end():])[0].strip()
-            if sau and len(sau.split()) >= 2 and dv not in ("%", "phần trăm"):
-                nhan = " ".join(sau.split()[:7])
+            if sau and 2 <= len(sau.split()) <= 7 and dv not in ("%", "phần trăm"):
+                nhan = _viet_hoa(sau)
             so_hien = f"{hien}{so} {dv}".replace(" %", "%").strip()
             if tot is None or diem > tot[0]:
                 tot = (diem, so_hien, nhan)

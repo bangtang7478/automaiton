@@ -7,6 +7,7 @@ Mẫu dùng đúng đường chạy thật (nguon -> loc_tin -> kich_ban + kiem_
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import os
@@ -88,7 +89,7 @@ def main(ra: str | Path, so_ban_tin: int = 4) -> int:
     ung_short = [uvs[0]] if chon else ([u for u in uvs if ban_do.tim_dia_danh(
         u["chinh"]["tieu_de"] + " " + u["chinh"].get("tom_tat", ""), u["chinh"]["tieu_de"])][:6] or uvs[:6])
     kb_short, u_short = None, None
-    with ollama.ollama(cfg):
+    with (contextlib.nullcontext() if os.environ.get("KENH_MAU_UU_TIEN_TAY") else ollama.ollama(cfg)):
         for u in ung_short:
             t1 = time.time()
             kb_short = viet_mau(cfg, u, "short", tay, bay.year)

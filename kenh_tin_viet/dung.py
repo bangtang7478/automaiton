@@ -41,6 +41,21 @@ def chia_deu(n: int, k: int) -> list[int]:
     return [c + (1 if i < du else 0) for i in range(k)]
 
 
+_TU_CHUNG = {"viet", "nam", "vietnam", "cropped", "crop", "view", "panorama", "city", "province", "tinh", "thanh", "pho", "jpg", "jpeg",
+             "png", "tif", "tiff", "edit", "edited", "hdr", "of", "in", "at", "the", "and", "a", "from"}
+
+
+def dung_dia_danh(tieu_de_file: str, ten: str) -> bool:
+    """Tên file Commons phải nêu đúng địa danh và KHÔNG nêu thêm địa điểm/công trình khác (chỉ cho phép từ chung chung, số):
+    tránh dùng ảnh của nơi khác (hoặc một điểm cụ thể không chắc thuộc nội dung tin) làm minh hoạ cho địa phương."""
+    t = " " + re.sub(r"[_\-.,()]+", " ", bo_dau(tieu_de_file)) + " "
+    k = " " + bo_dau(ten) + " "
+    if k not in t:
+        return False
+    con_lai = re.sub(r"\d+", " ", t.replace(k, " ", 1)).split()
+    return all(w in _TU_CHUNG for w in con_lai)
+
+
 def anh_dia_danh(cfg: dict, ten: str, thu_muc: Path) -> Path | None:
     """Ảnh Commons PD/CC0 ĐÚNG địa danh (tên địa danh có trong tên file hoặc mô tả). Không có thì None."""
     try:
@@ -48,9 +63,8 @@ def anh_dia_danh(cfg: dict, ten: str, thu_muc: Path) -> Path | None:
     except Exception as e:  # noqa: BLE001
         log.info("Không tìm được ảnh Commons cho %s: %s", ten, e)
         return None
-    khoa = re.compile(r"(?<![a-z0-9])" + re.escape(bo_dau(ten)) + r"(?![a-z0-9])")
     for k in kq:
-        if khoa.search(re.sub(r"[_\-.]+", " ", bo_dau(k.get("tieu_de", "")))) and k.get("rong", 0) >= 1200:
+        if dung_dia_danh(k.get("tieu_de", ""), ten) and k.get("rong", 0) >= 1200:
             try:
                 p = nguon_media.tai(k, thu_muc, cfg)
             except Exception as e:  # noqa: BLE001

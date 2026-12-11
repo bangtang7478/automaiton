@@ -57,3 +57,33 @@ def test_cac_the_dung_khung(tmp_path, cfg):
 
 def test_chia_deu():
     assert dung.chia_deu(9, 4) == [3, 2, 2, 2] and sum(dung.chia_deu(10, 3)) == 10 and dung.chia_deu(2, 5) == [1, 1]
+
+
+def test_ban_do_co_hoang_sa_truong_sa(tmp_path, cfg, monkeypatch):
+    """Mọi bản đồ Việt Nam phải có nhãn và chấm hai quần đảo Hoàng Sa, Trường Sa, nằm trong khung bản đồ."""
+    from PIL import ImageDraw
+    nhan = []
+    goc = ImageDraw.ImageDraw.text
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", lambda self, xy, t, *a, **k: (nhan.append(t), goc(self, xy, t, *a, **k))[1])
+    ban_do.ve("Gia Lai", (13.98, 108.0), 1040, 840, cau_hinh.duong_font(cfg),
+              {"nen": (10, 18, 36), "vien": (255, 200, 110), "vn": (30, 52, 92), "nhan": (255, 200, 110)}, tmp_path / "b.jpg")
+    assert "Quần đảo Hoàng Sa" in nhan and "Quần đảo Trường Sa" in nhan
+    ten = {t: dao for t, dao, _ in ban_do.QUAN_DAO}
+    assert all(15.5 <= la <= 17 and 111 <= lo <= 113 for la, lo in ten["Quần đảo Hoàng Sa"])
+    assert all(8.5 <= la <= 11.6 and 111.5 <= lo <= 116.1 for la, lo in ten["Quần đảo Trường Sa"])
+    assert ban_do.KHUNG[2] >= 116.5 and ban_do.KHUNG[1] <= 8.0
+
+
+def test_nhan_so_lieu_la_cum_hoan_chinh():
+    for cau in (["Văn phòng Chủ tịch nước tổ chức họp báo công bố Lệnh của Chủ tịch nước đối với 19 luật."],
+                ["Đợt mưa lũ cuối tháng 11 và đầu tháng 12 đã gây thiệt hại hơn 182 tỷ đồng tại tỉnh Gia Lai."],
+                ["Trong tháng 11, thâm hụt ngân sách liên bang Mỹ tăng lên 182,6 tỷ USD."]):
+        so, nhan = do_hoa.tim_so_lieu(cau)
+        assert not nhan.startswith(("…", "...")) and "…" not in nhan and len(nhan.split()) >= 1
+        assert nhan[0].isupper() and nhan.split()[-1].lower() not in do_hoa._DUOI_BO
+
+
+def test_anh_commons_chi_nhan_dung_dia_danh():
+    assert dung.dung_dia_danh("Gia Lai, Việt Nam 02.jpg", "Gia Lai")
+    assert not dung.dung_dia_danh("Biển Hồ - Pleiku, Gia Lai, Việt Nam (cropped).jpg", "Gia Lai")   # nêu thêm địa điểm khác
+    assert not dung.dung_dia_danh("Hà Nội street.jpg", "Gia Lai")

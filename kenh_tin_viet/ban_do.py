@@ -1,8 +1,8 @@
 """Bản đồ Việt Nam vẽ từ dữ liệu Natural Earth (phạm vi công cộng) và đánh dấu địa phương trong tin.
 
 Dữ liệu ranh giới đã rút gọn nằm ở du_lieu_ban_do/ranh_gioi.json (tạo bằng `xay_du_lieu` từ file shapefile
-ne_10m_admin_0_countries). Natural Earth không có Hoàng Sa, Trường Sa nên bản đồ KHÔNG vẽ hai quần đảo này
-(không đánh dấu chủ quyền gì ngoài phần đất liền và đảo ven bờ mà dữ liệu có).
+ne_10m_admin_0_countries). Natural Earth không có Hoàng Sa, Trường Sa nên hai quần đảo được vẽ bổ sung
+(QUAN_DAO: chấm đúng toạ độ + nhãn, cùng màu với lãnh thổ Việt Nam); khung bản đồ mở rộng về phía đông để thấy cả hai.
 """
 from __future__ import annotations
 
@@ -18,7 +18,13 @@ from .loc_tin import bo_dau
 DUONG_DU_LIEU = Path(__file__).with_name("du_lieu_ban_do") / "ranh_gioi.json"
 NUOC = ("VNM", "LAO", "KHM", "CHN", "THA", "MMR")
 # khung bản đồ (kinh độ, vĩ độ)
-KHUNG = (101.8, 7.6, 111.0, 23.9)
+KHUNG = (101.8, 6.6, 117.6, 23.9)
+# Quần đảo thuộc Việt Nam: (nhãn, [(vĩ độ, kinh độ) các đảo], vị trí nhãn (vĩ, kinh) = góc trái-giữa của nhãn)
+QUAN_DAO = (
+    ("Quần đảo Hoàng Sa", [(16.55, 111.60), (16.50, 112.00), (16.45, 112.35), (16.05, 112.30), (16.00, 111.80), (15.80, 112.10)], (16.5, 112.75)),
+    ("Quần đảo Trường Sa", [(11.45, 114.35), (10.80, 115.80), (10.38, 114.30), (9.90, 114.50), (9.55, 112.90), (8.65, 111.90),
+                           (8.85, 113.80), (10.0, 116.0), (9.25, 114.10)], (7.55, 112.2)),
+)
 
 # Địa danh -> (vĩ độ, kinh độ). Tên theo cách gọi hiện hành (34 tỉnh, thành sau sắp xếp 2025) và tên cũ còn dùng phổ biến.
 DIA_DANH: dict[str, tuple[float, float]] = {
@@ -147,10 +153,10 @@ def ve(ten: str, toa_do: tuple[float, float], rong: int, cao: int, font: str, ma
     # giữ tỉ lệ: Việt Nam cao -> vừa chiều cao, canh giữa theo kinh độ
     kc = 1.0 / math.cos(math.radians(15))
     hh = (lat1 - lat0)
-    ty = (cao * 0.92) / hh
+    ty = (cao * (0.70 if rong > cao * 1.3 else 0.92)) / hh   # khung ngang: chừa chỗ cho phụ đề phía dưới
     tx = ty / kc
     def px(lon, lat):
-        cx = (lon - (lon0 + lon1) / 2) * tx + rong * 0.46
+        cx = (lon - (lon0 + lon1) / 2) * tx + rong * (0.50 if rong > cao * 1.3 else 0.46)
         cy = cao * 0.04 + (lat1 - lat) * ty
         return cx, cy
     S = 2
@@ -158,9 +164,9 @@ def ve(ten: str, toa_do: tuple[float, float], rong: int, cao: int, font: str, ma
     d = ImageDraw.Draw(im, "RGBA")
     # lưới mờ
     for lat in range(8, 25, 2):
-        d.line([px(100, lat)[0] * S, px(100, lat)[1] * S, px(113, lat)[0] * S, px(113, lat)[1] * S], fill=(255, 255, 255, 14), width=2)
-    for lon in range(102, 112, 2):
-        d.line([px(lon, 7)[0] * S, px(lon, 7)[1] * S, px(lon, 25)[0] * S, px(lon, 25)[1] * S], fill=(255, 255, 255, 14), width=2)
+        d.line([px(100, lat)[0] * S, px(100, lat)[1] * S, px(118, lat)[0] * S, px(118, lat)[1] * S], fill=(255, 255, 255, 14), width=2)
+    for lon in range(102, 118, 2):
+        d.line([px(lon, 6)[0] * S, px(lon, 6)[1] * S, px(lon, 25)[0] * S, px(lon, 25)[1] * S], fill=(255, 255, 255, 14), width=2)
     dl = du_lieu()
     for ma in ("LAO", "KHM", "CHN", "THA", "MMR"):
         for v in dl.get(ma, []):
@@ -169,6 +175,16 @@ def ve(ten: str, toa_do: tuple[float, float], rong: int, cao: int, font: str, ma
         pts = [(px(x, y)[0] * S, px(x, y)[1] * S) for x, y in v]
         d.polygon(pts, fill=nen_vn + (255,))
         d.line(pts + [pts[0]], fill=vien_vn + (255,), width=3 * S // 2 + 2)
+    # quần đảo Hoàng Sa, Trường Sa (thuộc Việt Nam): cùng màu/viền với lãnh thổ
+    fq = _font(font, int(min(rong, cao) * 0.036) * S)
+    for ten_qd, dao, (nl_lat, nl_lon) in QUAN_DAO:
+        for la, lo in dao:
+            qx, qy = px(lo, la)
+            r = 7 * S
+            d.ellipse([qx * S - r, qy * S - r, qx * S + r, qy * S + r], fill=nen_vn + (255,), outline=vien_vn + (255,), width=2 * S)
+        lx, ly = px(nl_lon, nl_lat)
+        lx = min(lx * S, rong * S - d.textlength(ten_qd, font=fq) - 8 * S)
+        d.text((lx, ly * S - fq.size // 2), ten_qd, font=fq, fill=vien_vn + (255,))
     x, y = px(toa_do[1], toa_do[0])
     x, y = x * S, y * S
     # quầng sáng
