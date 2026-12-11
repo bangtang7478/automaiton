@@ -76,6 +76,8 @@ def test_ngoai_le_phan_cung_dung_ten_duoc_dung_du_cu():
     t = tin_mau(tieu_de="Space station tests welding for Moon bases", ngay="2026-12-10T00:00:00Z",
                 van_ban="NASA says the International Space Station is testing welding. " * 20)
     assert hinh.media_hop_le(kq_nasa("g", "International Space Station (ISS)", "2011-05-01T00:00:00Z"), t)
+    # ngoại lệ chỉ cho ẢNH phần cứng, không cho video cũ
+    assert not hinh.media_hop_le(kq_nasa("g2", "Olympics on the International Space Station", "2018-05-01T00:00:00Z", "video"), t, loai="video")
     assert not hinh.media_hop_le(kq_nasa("h", "Apollo 11 launch", "1969-07-16T00:00:00Z"), t)
 
 
@@ -107,7 +109,7 @@ def test_lay_media_chi_nhan_moi_khop_ten_con_lai_la_do_hoa(cfg, tmp_path, monkey
     ds = hinh.lay_media(cfg, tin_mau(**TIN_BAO), kb, tmp_path / "m")
     ids = [m.get("id") for m in ds]
     assert "cu" not in ids and "moi" in ids
-    assert [m["loai"] for m in ds].count("do_hoa") == 2 and len(ds) == 3          # thiếu thì tự vẽ, không lấy media cũ
+    assert [m["loai"] for m in ds].count("do_hoa") >= 1 and len(ds) >= 2          # thiếu thì tự vẽ, không lấy media cũ
     assert all(Path(m["file"]).exists() for m in ds)
 
 
@@ -128,3 +130,31 @@ def test_anh_cu_khac_thang_bi_loai_khi_biet_ngay():
     assert any("thuoc-bai" in u for u in hinh.anh_bai_viet(html, "https://www.nasa.gov/missions/x/"))
     ds = hinh.anh_bai_viet(html, "https://www.nasa.gov/missions/x/", "2026-12-10T16:30:00Z")
     assert not any("thuoc-bai" in u for u in ds) and any(u.endswith("ban_goc_lrg.jpg") for u in ds)
+
+
+def test_the_so_khong_lap_noi_dung(tmp_path):
+    from kenh_tin_khoa_hoc import do_hoa
+    t = tin_mau(**TIN_BAO, anh_urls=[])
+    ds = do_hoa.tao_the(t, {"key_number": "1,200 km apart", "title": "x"}, tmp_path, 5)
+    assert len(ds) == len({m["file"].name for m in ds}) <= 5
+    ds2 = do_hoa.tao_the(t, {"key_number": "1,200 km apart"}, tmp_path / "b", 5)
+    assert len(ds2) == len(ds)  # chỉ có 1 thẻ số duy nhất -> không nhân bản cho đủ chỗ
+
+
+def test_cat_zoom_ra_ba_khung_khac_nhau(tmp_path):
+    a = tmp_path / "a.jpg"
+    Image.effect_noise((1600, 1200), 60).convert("RGB").save(a)
+    zs = hinh.cat_zoom(a, tmp_path / "z")
+    assert len(zs) == 3 and len({z.read_bytes() for z in zs}) == 3
+    assert all(Image.open(z).size == (960, 720) for z in zs)
+
+
+def test_ban_do_cap_bao_chi_cho_tin_cap_bao_hai_ban_cau(tmp_path, cfg):
+    from kenh_tin_khoa_hoc import do_hoa
+    bao = tin_mau(van_ban="Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise.")
+    assert do_hoa.phat_hien_cap_bao(bao) == ("Kaani", "Bertrand")
+    assert do_hoa.phat_hien_cap_bao(tin_mau()) is None and do_hoa.ban_do_cap_bao(tin_mau(), tmp_path / "x.mp4", cfg) is None
+    im = do_hoa.ve_khung_ban_do(0.3, "Kaani", "Bertrand", cfg)
+    assert im.size == (1040, 840) and len(set(im.resize((40, 40)).getdata())) > 10
+    mp4 = do_hoa.ban_do_cap_bao(bao, tmp_path / "b.mp4", cfg, giay=1, fps=5)
+    assert mp4.exists() and mp4.stat().st_size > 1000

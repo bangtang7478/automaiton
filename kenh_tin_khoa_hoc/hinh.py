@@ -208,7 +208,8 @@ def _ngay(s: str | None):
         return None
 
 
-def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: set[str] | None = None) -> bool:
+def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: set[str] | None = None,
+                 loai: str = "image") -> bool:
     """Quy tắc: (1) bỏ media có chữ/tên người cài sẵn (suy từ mô tả); (2) nhận nếu tên sự kiện khớp VÀ ngày tạo trong
     14 ngày trước tin; (3) ngoại lệ: hình phần cứng/tàu vũ trụ đúng tên, dù cũ. Còn lại (footage cũ của sự kiện khác) bị loại."""
     van = f"{kq.get('tieu_de', '')} {(kq.get('mo_ta') or '')[:300]}"
@@ -217,7 +218,7 @@ def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: se
     ten = ten_su_kien(tin) if ten is None else ten
     phan_cung = ten_phan_cung(tin) if phan_cung is None else phan_cung
     low = van.lower()
-    if phan_cung and any(re.search(r"\b" + re.escape(h), low) for h in phan_cung):
+    if loai == "image" and phan_cung and any(re.search(r"\b" + re.escape(h), low) for h in phan_cung):
         return True
     d, dt = _ngay(kq.get("ngay")), _ngay(tin.get("ngay"))
     if not d or not dt or not ten or not any(re.search(r"\b" + re.escape(t), low) for t in ten):
@@ -260,7 +261,7 @@ def lay_media(cfg: dict, tin: dict, kb: dict | None, thu_muc: Path, *, so_video:
             for kq in ds:
                 if len(ds_ra) >= gioi_han:
                     break
-                if any(x["id"] == kq["id"] for x in ds_ra) or not media_hop_le(kq, tin, ten, phan_cung):
+                if any(x["id"] == kq["id"] for x in ds_ra) or not media_hop_le(kq, tin, ten, phan_cung, loai):
                     continue
                 try:
                     f = nguon_media.tai(kq, thu_muc, cfg)
@@ -278,9 +279,37 @@ def lay_media(cfg: dict, tin: dict, kb: dict | None, thu_muc: Path, *, so_video:
             ra.append(videos.pop(0))
         if anh:
             ra.append(anh.pop(0))
-    # (c) thiếu thì đồ hoạ tự vẽ
-    if len(ra) < toi_thieu:
-        ra += do_hoa.tao_the(tin, kb, thu_muc / "do_hoa", toi_thieu - len(ra), cfg)
+    # (c) đồ hoạ tự vẽ: bản đồ định vị có hoạt cảnh (khi nhận ra được loại tin), khung zoom từ ảnh bài, rồi thẻ số
+    import hashlib
+    dh = thu_muc / "do_hoa" / hashlib.md5(str(tin.get("url", tin.get("title", ""))).encode()).hexdigest()[:8]
+    bd = do_hoa.ban_do_cap_bao(tin, dh / "ban_do.mp4", cfg)
+    if bd:
+        ra.insert(min(1, len(ra)), {"file": bd, "loai": "video", "id": "ban_do", "do_hoa": True})
+    hero = next((m for m in ra if m["loai"] == "image" and m.get("id", "").startswith("nasa-bai_")), None)
+    if hero:
+        zooms = cat_zoom(hero["file"], dh)
+        for i, z in enumerate(zooms):
+            ra.insert(min(3 + 2 * i, len(ra)), {"file": z, "loai": "image", "id": z.name, "do_hoa": True})
+    if len(ra) < toi_thieu + 2:
+        ra += do_hoa.tao_the(tin, kb, dh, toi_thieu + 2 - len(ra), cfg)
+    return ra
+
+
+def cat_zoom(anh: Path, thu_muc: Path, cac_khung=((0.0, 0.0), (0.4, 0.4), (0.2, 0.2)), kich_thuoc: float = 0.6) -> list[Path]:
+    """Cắt ảnh chính thành các khung zoom khác nhau (góc trên-trái, góc dưới-phải, giữa) để có nhịp hình."""
+    from PIL import Image as _I
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    ra = []
+    with _I.open(anh) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        for i, (fx, fy) in enumerate(cac_khung):
+            c = im.crop((int(fx * w), int(fy * h), int((fx + kich_thuoc) * w), int((fy + kich_thuoc) * h)))
+            if max(c.size) > 1920:
+                c.thumbnail((1920, 1920))
+            f = thu_muc / f"zoom_{i}.jpg"
+            c.save(f, quality=90)
+            ra.append(f)
     return ra
 
 

@@ -153,8 +153,10 @@ def lam_ban_tin(cfg: dict, cac_muc: list[dict], khung_bt: dict, thu_muc: Path, n
         cau = kich_ban.cau_cua(m["kb"])
         cs = _chia_canh(cau, m["media"], toi_da_tu, bat_dau_media=0)
         cs[0]["tieu_de_chuong"] = f"{i}. {m['kb'].get('thumb_words') or tieu_de_man_hinh(m['kb']['title'], 40)}"
-        if m["kb"].get("key_number") and len(cs) >= 2:
-            cs[1]["the_so"] = m["kb"]["key_number"]
+        # thẻ số không đè lên bản đồ định vị (bản đồ đã tự có nhãn)
+        ung = [c for c in cs[1:] if "ban_do" not in c["media"]]
+        if m["kb"].get("key_number") and ung:
+            ung[0]["the_so"] = m["kb"]["key_number"]
         cau_dau_chuong.append(so_cau)
         so_cau += len(cau)
         canh += cs
