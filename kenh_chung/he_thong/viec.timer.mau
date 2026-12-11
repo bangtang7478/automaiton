@@ -1,0 +1,10 @@
+[Unit]
+Description=Hen gio: __MO_TA__
+
+[Timer]
+__LICH__
+Persistent=__PERSISTENT__
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+# Dữ liệu chạy, không đưa lên git
+du_lieu/
+dau_ra/
+models/
+mo_hinh/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Bí mật và sản phẩm
+token*.json
+client_secret*.json
+*.mp4
+*.wav
+*.onnx
+*.bin
+*.db
+*.log

@@ -1,0 +1,24 @@
+[kenh]
+ma = "thu"
+ten = "Kênh Thử"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "test@example.com"
+
+[mau]
+nhan = [0, 229, 255]
+the_nen = [6, 12, 18]
+the_vien = [0, 229, 255]
+the_chu = [0, 229, 255]
+hop_am = [110.0, 164.81, 207.65, 246.94]
+
+[youtube]
+gio_dang = ["08:00"]
+
+[lich]
+san_tin_bat = true
+dung_nen_bat = true
+dang_bat = true
+san_tin_tu_gio = 6
+san_tin_den_gio = 22

@@ -1,0 +1,73 @@
+# Cấu hình mặc định chung. File <goi_kenh>/cau_hinh.toml của từng kênh chỉ cần ghi mục muốn đổi;
+# người dùng có thể đè tiếp bằng du_lieu/<ma_kenh>/cau_hinh_rieng.toml (không bị git ghi đè).
+
+[kenh]
+ma = "kenh"                    # mã ngắn không dấu, dùng làm tên thư mục du_lieu/<ma>, dau_ra/<ma>
+ten = "Kênh"                   # tên hiển thị
+ngon_ngu = "en"                # "en" | "vi"
+khoa_uu_tien = ""              # tên khoá ưu tiên (rỗng = dùng mã kênh)
+
+[chung]
+email_lien_he = "lien-he@example.com"   # đưa vào User-Agent khi tải Wikimedia/NASA; kênh nên đặt email thật
+thu_muc_du_lieu = "du_lieu"
+thu_muc_ra = "dau_ra"
+dung_luong_toi_thieu_gb = 12   # ổ đĩa trống ít hơn mức này thì không tạo video mới
+
+[ollama]
+model = "qwen2.5:7b"
+url = "http://127.0.0.1:11434"
+tu_bat_tat = true
+nhiet_do = 0.4
+so_ngu_canh = 8192
+thoi_gian_cho_giay = 900
+
+[giong]
+lang = "en"                    # "en" (Kokoro) | "vi" (VieNeu)
+voice = ""                     # để trống = mặc định theo ngôn ngữ (en: am_michael, vi: Minh Đức)
+toc_do = 1.0
+khoang_lang_giay = 0.25
+phat_am = {}                   # {"chữ hiển thị" = "chữ đọc"}
+
+[video]
+font = ""                      # để trống = tự tìm DejaVuSans-Bold (có dấu tiếng Việt)
+fps = 30
+crf = 23
+preset = "veryfast"
+am_luong_nhac_db = -30
+phu_de = true
+
+[mau]                          # màu RGB
+nhan = [255, 200, 110]         # màu nhấn
+the_nen = [150, 98, 40]
+the_vien = [255, 214, 130]
+the_chu = [255, 244, 220]
+hop_am = [110.0, 164.81, 220.0, 277.18]   # tần số Hz của nhạc nền tự tổng hợp
+
+[thumbnail]
+rong = 1280
+cao = 720
+toi_da_tu = 5
+
+[youtube]
+client_secret = ""             # để trống = du_lieu/<ma>/client_secret.json
+token = ""                     # để trống = du_lieu/<ma>/token.json
+danh_muc = "25"                # 25 News & Politics, 27 Education, 28 Science & Tech, 24 Entertainment
+mui_gio = "Asia/Ho_Chi_Minh"
+gio_dang = []                  # ["08:00"] giờ VN; rỗng = đăng ngay
+hen_gio = true
+xoa_sau_khi_dang = true
+da_qua_kiem_duyet = false      # true = ép coi như đã duyệt
+tu_kiem_tra_duyet = true       # mỗi ngày thử 1 video 3 giây (~1.650 đơn vị hạn mức)
+the_mac_dinh = []
+
+[lich]
+giu_khoa_uu_tien = false       # true: việc săn tin giữ khoá ưu tiên (các kênh dựng nền sẽ nhường)
+san_tin_bat = false
+san_tin_moi_phut = 30
+san_tin_tu_gio = 0             # khung giờ VN (giờ nguyên)
+san_tin_den_gio = 23
+dung_nen_bat = false
+dung_nen_luc = "21:00"
+dang_bat = true
+dang_moi_phut = 15
+mui_gio = "Asia/Ho_Chi_Minh"

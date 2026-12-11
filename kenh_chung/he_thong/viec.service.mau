@@ -1,0 +1,11 @@
+[Unit]
+Description=__MO_TA__
+
+[Service]
+Type=oneshot
+WorkingDirectory=__REPO__
+ExecStart=__PYTHON__ -m kenh_chung chay __MA__ __VIEC__
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=infinity
+__THEM__
