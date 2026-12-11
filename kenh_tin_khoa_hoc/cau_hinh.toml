@@ -1,0 +1,72 @@
+# Kênh Space, Earth & Science News (EN). Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "tin_khoa_hoc"
+ten = "Space, Earth & Science News"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "lien-he@example.com"   # ĐẶT EMAIL THẬT trong du_lieu/tin_khoa_hoc/cau_hinh_rieng.toml (NASA/Commons đọc User-Agent)
+
+[ollama]
+model = "qwen2.5:7b"
+
+[giong]
+lang = "en"
+voice = "am_michael"
+toc_do = 1.0
+khoang_lang_giay = 0.22
+# chữ hiển thị -> chữ đọc
+phat_am = { "JPL" = "J P L", "USGS" = "U S G S", "ESA" = "E S A", "NSF" = "N S F", "ESO" = "E S O", "ISS" = "I S S", "HiCAM" = "high cam", "VIIRS" = "vee eye eye are ess" }
+
+[mau]                       # xanh vũ trụ + vàng nhấn
+nhan = [255, 196, 61]
+the_nen = [10, 24, 52]
+the_vien = [255, 196, 61]
+the_chu = [240, 247, 255]
+hop_am = [98.0, 146.83, 196.0, 246.94]
+
+[thumbnail]
+toi_da_tu = 4
+
+[youtube]
+danh_muc = "28"             # Science & Technology
+gio_dang = ["08:00"]        # bản tin dài; Short đăng ngay (gio_dang=None khi đưa vào hàng đợi)
+the_mac_dinh = ["science news", "space news", "NASA", "earth science", "daily science news"]
+
+[lich]
+giu_khoa_uu_tien = true     # săn tin giữ khoá ưu tiên, các kênh dựng nền nhường
+san_tin_bat = true
+san_tin_moi_phut = 30
+san_tin_tu_gio = 0          # 24/24
+san_tin_den_gio = 23
+dung_nen_bat = true
+dung_nen_luc = "06:00"      # dựng bản tin dài 06:00 -> đăng 08:00
+dang_bat = true
+dang_moi_phut = 15
+
+# ---- riêng của kênh ----
+[tin]
+gio_toi_da = 24             # chỉ tin đăng trong N giờ qua
+gio_giu_ung_vien = 48       # tin chưa dùng giữ trong kho tối đa N giờ (gộp sang hôm sau khi < 3 tin)
+ky_tu_toi_thieu = 900       # bài nguồn ngắn hơn: bỏ (không đủ dữ kiện)
+so_short_toi_da_ngay = 3
+diem_short = 3              # tin đạt ngưỡng điểm này thì làm Short
+ban_tin_toi_thieu = 3       # ít hơn thì không làm, gộp sang hôm sau
+ban_tin_toi_da = 7
+ban_tin_phut_toi_thieu = 8
+ban_tin_phut_toi_da = 12
+so_lan_viet_lai = 2         # kiem_dinh sai: viết lại tối đa N lần rồi bỏ tin
+dong_ten = "Space, Earth and Science News"
+
+[short]
+tu_toi_thieu = 105
+tu_toi_da = 140
+giay_toi_thieu = 45
+giay_toi_da = 60
+cau_moi = "Want the full story and more? Watch our daily science news roundup, out every morning."
+
+[hinh]
+video_toi_da_moi_tin = 3
+anh_toi_da_moi_tin = 6
+giay_moi_canh = 14          # bản dài: mỗi cảnh ~ N giây lời đọc
