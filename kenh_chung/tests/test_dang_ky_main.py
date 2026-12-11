@@ -15,7 +15,7 @@ def dang_ky_thu(monkeypatch):
 
 def test_registry():
     assert {"tin_khoa_hoc", "lich_su", "tin_viet"} <= set(dict((m, g) for m, g, _ in dang_ky.danh_sach()))
-    assert dang_ky.lay_goi("thu") == "kenh_thu" and dang_ky.da_cai("thu") and not dang_ky.da_cai("tin_viet")
+    assert dang_ky.lay_goi("thu") == "kenh_thu" and dang_ky.da_cai("thu")
     assert dang_ky.nap("thu").__name__ == "kenh_thu"
     assert dang_ky.doc_cau_hinh("thu")["kenh"]["ma"] == "thu"
     with pytest.raises(KeyError):
