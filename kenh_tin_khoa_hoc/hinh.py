@@ -165,41 +165,81 @@ def tai_anh_bai(cfg: dict, url_anh: str, thu_muc: Path, url_bai: str) -> Path | 
 
 
 # ---------------------------------------------------------------- tổng hợp
+# ---------------------------------------------------------------- quy tắc chọn media (tin mới KHÔNG dùng footage cũ của sự kiện khác)
+SO_NGAY_MEDIA = 14
+_PHAN_CUNG = re.compile(
+    r"\b(International Space Station|ISS|Hubble|Webb|Chandra|Voyager|Artemis|Orion|SLS|Perseverance|Curiosity|Europa Clipper|"
+    r"Parker Solar Probe|Juno|Cassini|Starliner|Dragon|Starship|Landsat|Suomi|NOAA-\d+|GOES-\d+|Roman|Psyche|Lucy|OSIRIS-REx|"
+    r"Ingenuity|Dragonfly|Artemis II|Astrobee|Canadarm2)\b", re.I)
+_CO_CHU_SAN = re.compile(r"\b(interview|sound ?bites?|b-?roll|talks?|explains?|says|meteorologist|scientist|astronaut .{0,20}(says|answers)|"
+                         r"reel|ask ?nasa|host|presenter|speaks?|photograph(s|er)?|credits?)\b", re.I)
+_TU_KHONG_PHAI_TEN = {"The", "A", "An", "In", "On", "At", "NASA", "NOAA", "USGS", "December", "November", "January", "February",
+                      "March", "April", "May", "June", "July", "August", "September", "October", "Note", "Both", "Satellites", "Image",
+                      "Story", "According", "Around", "References", "Earth", "Moon", "Mars", "North", "South", "Northern", "Southern",
+                      "Hemisphere", "Universal", "Time", "Category", "Resources", "Observatory", "Accessed", "These", "This", "That",
+                      "Future", "Getting", "Once", "For", "From", "When", "While", "With", "And", "But", "One", "Two"}
+
+
+def ten_su_kien(tin: dict) -> set[str]:
+    """Tên riêng của sự kiện/đối tượng (bão, tàu, sứ mệnh, địa danh...) lấy từ tiêu đề và đầu bài nguồn."""
+    van = tin["tieu_de"] + ". " + (tin.get("van_ban") or "")[:1800]
+    ten, dau_cau = set(), {}
+    for cau in re.split(r"(?<=[.!?])\s+", van):
+        tok = re.findall(r"[A-Za-z][\w'-]*", cau)
+        for i, w in enumerate(tok):
+            if w[0].isupper() and len(w) >= 4 and w not in _TU_KHONG_PHAI_TEN:
+                if i > 0 or w.isupper():
+                    ten.add(w.lower())
+                else:  # đầu câu: chỉ tính là tên nếu xuất hiện từ 2 lần trở lên
+                    dau_cau[w.lower()] = dau_cau.get(w.lower(), 0) + 1
+    ten |= {w for w, n in dau_cau.items() if n >= 2}
+    return ten
+
+
+def ten_phan_cung(tin: dict) -> set[str]:
+    return {m.group(0).lower() for m in _PHAN_CUNG.finditer(tin["tieu_de"] + " " + (tin.get("van_ban") or "")[:600])}
+
+
+def _ngay(s: str | None):
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat((s or "")[:10])
+    except ValueError:
+        return None
+
+
+def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: set[str] | None = None) -> bool:
+    """Quy tắc: (1) bỏ media có chữ/tên người cài sẵn (suy từ mô tả); (2) nhận nếu tên sự kiện khớp VÀ ngày tạo trong
+    14 ngày trước tin; (3) ngoại lệ: hình phần cứng/tàu vũ trụ đúng tên, dù cũ. Còn lại (footage cũ của sự kiện khác) bị loại."""
+    van = f"{kq.get('tieu_de', '')} {(kq.get('mo_ta') or '')[:300]}"
+    if _CO_CHU_SAN.search(van):
+        return False
+    ten = ten_su_kien(tin) if ten is None else ten
+    phan_cung = ten_phan_cung(tin) if phan_cung is None else phan_cung
+    low = van.lower()
+    if phan_cung and any(re.search(r"\b" + re.escape(h), low) for h in phan_cung):
+        return True
+    d, dt = _ngay(kq.get("ngay")), _ngay(tin.get("ngay"))
+    if not d or not dt or not ten or not any(re.search(r"\b" + re.escape(t), low) for t in ten):
+        return False
+    return -2 <= (dt - d).days <= SO_NGAY_MEDIA
+
+
 def lay_media(cfg: dict, tin: dict, kb: dict | None, thu_muc: Path, *, so_video: int | None = None,
-              so_anh: int | None = None) -> list[dict]:
-    """Trả về [{"file": Path, "loai": "video"|"image"}] ưu tiên: video NASA đúng chủ đề, ảnh bài NASA, ảnh NASA/Commons.
-    Xen kẽ video và ảnh để nhịp hình đa dạng. Danh sách rỗng nếu không có gì đúng chủ đề."""
+              so_anh: int | None = None, toi_thieu: int = 3) -> list[dict]:
+    """Thứ tự ưu tiên: (a) ảnh trong chính bài nguồn NASA; (b) video/ảnh NASA mới (<= 14 ngày) khớp tên sự kiện, hoặc hình
+    phần cứng đúng tên; (c) thiếu thì đồ hoạ tự vẽ (thẻ số/thẻ giải thích, xem do_hoa). Không dùng media cũ của sự kiện khác.
+    Trả về [{"file","loai": "video"|"image"|"do_hoa"}]."""
+    from . import do_hoa
     hc = cfg.get("hinh", {})
     so_video = hc.get("video_toi_da_moi_tin", 3) if so_video is None else so_video
     so_anh = hc.get("anh_toi_da_moi_tin", 6) if so_anh is None else so_anh
-    tu = tu_khoa_chu_de(tin, kb)
-    truy_van = list((kb or {}).get("media_queries", [])) + [re.sub(r"\s+", " ", tin["tieu_de"])]
-    truy_van = list(dict.fromkeys(q for q in truy_van if q))[:5]
+    ten, phan_cung = ten_su_kien(tin), ten_phan_cung(tin)
+    truy_van = list(ten)[:4] + list((kb or {}).get("media_queries", [])) + [re.sub(r"\s+", " ", tin["tieu_de"])]
+    truy_van = list(dict.fromkeys(q for q in truy_van if q))[:7]
     videos, anh = [], []
 
-    # 1. video NASA
-    for q in truy_van:
-        if len(videos) >= so_video:
-            break
-        try:
-            ds = nguon_media.tim_nasa(q, "video", 8, cfg)
-        except Exception as e:  # noqa: BLE001
-            log.warning("Tìm video NASA '%s' lỗi: %s", q, e)
-            continue
-        for kq in ds:
-            if len(videos) >= so_video:
-                break
-            if not dung_chu_de(kq, tu) or any(v["id"] == kq["id"] for v in videos):
-                continue
-            try:
-                f = nguon_media.tai(kq, thu_muc, cfg)
-            except Exception as e:  # noqa: BLE001
-                log.warning("Không tải được video %s: %s", kq["id"], e)
-                continue
-            if f:
-                videos.append({"file": f, "loai": "video", "id": kq["id"]})
-
-    # 2. ảnh trong bài của NASA
+    # (a) ảnh trong bài
     for u in tin.get("anh_urls") or []:
         if len(anh) >= so_anh:
             break
@@ -207,32 +247,29 @@ def lay_media(cfg: dict, tin: dict, kb: dict | None, thu_muc: Path, *, so_video:
         if f:
             anh.append({"file": f, "loai": "image", "id": f.name})
 
-    # 3. ảnh NASA images-api rồi Commons PD/CC0
-    for nguon in (("nasa",), ("wikimedia",)):
-        if len(anh) >= so_anh or (len(anh) >= 2 and nguon == ("wikimedia",) and not tin.get("chi_chu")):
-            break
+    # (b) NASA images-api: mới + khớp tên, hoặc phần cứng đúng tên
+    for loai, ds_ra, gioi_han in (("video", videos, so_video), ("image", anh, so_anh)):
         for q in truy_van:
-            if len(anh) >= so_anh:
+            if len(ds_ra) >= gioi_han:
                 break
             try:
-                ds = nguon_media.tim_nasa(q, "image", 8, cfg) if nguon == ("nasa",) else nguon_media.tim_wikimedia(q, 8, cfg)
+                ds = nguon_media.tim_nasa(q, loai, 10, cfg)
             except Exception as e:  # noqa: BLE001
-                log.warning("Tìm ảnh '%s' lỗi: %s", q, e)
+                log.warning("Tìm %s NASA '%s' lỗi: %s", loai, q, e)
                 continue
-            for kq in nguon_media.loc_anh_nho(ds):
-                if len(anh) >= so_anh:
+            for kq in ds:
+                if len(ds_ra) >= gioi_han:
                     break
-                if not dung_chu_de(kq, tu) or any(a["id"] == kq["id"] for a in anh):
+                if any(x["id"] == kq["id"] for x in ds_ra) or not media_hop_le(kq, tin, ten, phan_cung):
                     continue
                 try:
                     f = nguon_media.tai(kq, thu_muc, cfg)
                 except Exception as e:  # noqa: BLE001
-                    log.warning("Không tải được ảnh %s: %s", kq["id"], e)
+                    log.warning("Không tải được %s: %s", kq["id"], e)
                     continue
                 if f:
-                    anh.append({"file": f, "loai": "image", "id": kq["id"]})
+                    ds_ra.append({"file": f, "loai": loai, "id": kq["id"]})
 
-    # xen kẽ: ảnh bài (đẹp nhất, đúng tin) đầu tiên, rồi video/ảnh xen nhau
     ra = []
     if anh:
         ra.append(anh.pop(0))
@@ -241,6 +278,9 @@ def lay_media(cfg: dict, tin: dict, kb: dict | None, thu_muc: Path, *, so_video:
             ra.append(videos.pop(0))
         if anh:
             ra.append(anh.pop(0))
+    # (c) thiếu thì đồ hoạ tự vẽ
+    if len(ra) < toi_thieu:
+        ra += do_hoa.tao_the(tin, kb, thu_muc / "do_hoa", toi_thieu - len(ra), cfg)
     return ra
 
 

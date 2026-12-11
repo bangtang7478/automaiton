@@ -43,42 +43,78 @@ def test_dung_chu_de():
     assert not hinh.dung_chu_de({"tieu_de": "Tropical exoplanet satellite animation", "mo_ta": ""}, tu)
 
 
-def _gia_nasa(monkeypatch, tmp_path, video=True):
+TIN_BAO = dict(tieu_de="Twin Cyclones, Opposite Spin", ngay="2026-12-11T05:00:00Z",
+               van_ban="Kaani, north of the equator, turned counterclockwise, while Bertrand spun clockwise over the Indian Ocean. " * 10)
+
+
+def kq_nasa(id_, tieu_de, ngay, loai="image", mo_ta=""):
+    return {"nguon": "nasa", "id": id_, "tieu_de": tieu_de, "mo_ta": mo_ta, "ngay": ngay, "loai": loai}
+
+
+def test_ten_su_kien_lay_ten_rieng_tu_bai():
+    ten = hinh.ten_su_kien(tin_mau(**TIN_BAO))
+    assert {"kaani", "bertrand"} <= ten and "the" not in ten
+
+
+def test_media_cu_cua_su_kien_khac_bi_loai():
+    t = tin_mau(**TIN_BAO)
+    assert not hinh.media_hop_le(kq_nasa("a", "Winston Over Fiji", "2016-02-29T00:00:00Z", "video", "Tropical cyclone"), t)
+    assert not hinh.media_hop_le(kq_nasa("b", "Tropical cyclone Pam", "2015-03-14T00:00:00Z"), t)
+    # mới nhưng không khớp tên sự kiện
+    assert not hinh.media_hop_le(kq_nasa("c", "Hurricane from orbit", "2026-12-08T00:00:00Z"), t)
+    # khớp tên nhưng cũ hơn 14 ngày
+    assert not hinh.media_hop_le(kq_nasa("d", "Cyclone Kaani earlier pass", "2026-11-20T00:00:00Z"), t)
+
+
+def test_media_ten_khop_va_moi_duoc_nhan():
+    t = tin_mau(**TIN_BAO)
+    assert hinh.media_hop_le(kq_nasa("e", "Cyclone Kaani approaches the Maldives", "2026-12-09T08:30:00Z"), t)
+    assert hinh.media_hop_le(kq_nasa("f", "Bertrand over the Indian Ocean", "2026-12-04T00:00:00Z"), t)
+
+
+def test_ngoai_le_phan_cung_dung_ten_duoc_dung_du_cu():
+    t = tin_mau(tieu_de="Space station tests welding for Moon bases", ngay="2026-12-10T00:00:00Z",
+                van_ban="NASA says the International Space Station is testing welding. " * 20)
+    assert hinh.media_hop_le(kq_nasa("g", "International Space Station (ISS)", "2011-05-01T00:00:00Z"), t)
+    assert not hinh.media_hop_le(kq_nasa("h", "Apollo 11 launch", "1969-07-16T00:00:00Z"), t)
+
+
+def test_bo_clip_co_chu_ten_nguoi_cai_san():
+    t = tin_mau(tieu_de="Space station tests", ngay="2026-12-10T00:00:00Z", van_ban="International Space Station tests. " * 20)
+    assert not hinh.media_hop_le(kq_nasa("i", "International Space Station", "2026-12-09T00:00:00Z", "video", "Interview with a meteorologist"), t)
+    assert not hinh.media_hop_le(kq_nasa("j", "#AskNASA - What is the International Space Station?", "2026-12-09T00:00:00Z", "video"), t)
+
+
+def _gia_mang(monkeypatch, ds_nasa):
     from kenh_chung import nguon_media
 
     def tim(tu_khoa, loai="image", so_luong=10, cfg=None):
-        if loai == "video":
-            return [{"nguon": "nasa", "id": "vid1", "tieu_de": "Tropical cyclone from orbit", "mo_ta": "", "loai": "video"},
-                    {"nguon": "nasa", "id": "vid2", "tieu_de": "Apollo launch", "mo_ta": "", "loai": "video"}] if video else []
-        return [{"nguon": "nasa", "id": "img1", "tieu_de": "Tropical cyclone satellite view", "mo_ta": "", "loai": "image", "rong": 2000, "cao": 1500}]
+        return [dict(k, loai=loai) for k in ds_nasa if k.get("loai", loai) == loai]
 
     def tai(kq, thu_muc, cfg=None):
         p = Path(thu_muc) / (kq["id"] + (".mp4" if kq["loai"] == "video" else ".jpg"))
         p.parent.mkdir(parents=True, exist_ok=True)
-        if kq["loai"] == "image":
-            Image.new("RGB", (1600, 900), "blue").save(p)
-        else:
-            p.write_bytes(b"x")
+        Image.new("RGB", (1600, 900), "blue").save(p) if kq["loai"] == "image" else p.write_bytes(b"x")
         return p
     monkeypatch.setattr(nguon_media, "tim_nasa", tim)
-    monkeypatch.setattr(nguon_media, "tim_wikimedia", lambda *a, **k: [])
     monkeypatch.setattr(nguon_media, "tai", tai)
 
 
-def test_lay_media_uu_tien_video_dung_chu_de_va_xen_anh(cfg, tmp_path, monkeypatch):
-    _gia_nasa(monkeypatch, tmp_path)
-    kb = {"title": "Twin cyclones", "media_queries": ["tropical cyclone"]}
-    ds = hinh.lay_media(cfg, tin_mau(tieu_de="Twin Cyclones, Opposite Spin"), kb, tmp_path / "m")
-    loai = [m["loai"] for m in ds]
-    assert "video" in loai and "image" in loai
-    assert [m["id"] for m in ds if m["loai"] == "video"] == ["vid1"]   # vid2 (Apollo) lạc đề bị loại
+def test_lay_media_chi_nhan_moi_khop_ten_con_lai_la_do_hoa(cfg, tmp_path, monkeypatch):
+    _gia_mang(monkeypatch, [kq_nasa("cu", "Winston Over Fiji", "2016-02-29T00:00:00Z", "video", "cyclone"),
+                            kq_nasa("moi", "Cyclone Kaani seen by satellite", "2026-12-09T00:00:00Z", "image")])
+    kb = {"title": "Twin cyclones", "key_number": "1,200 km apart", "media_queries": ["tropical cyclone"]}
+    ds = hinh.lay_media(cfg, tin_mau(**TIN_BAO), kb, tmp_path / "m")
+    ids = [m.get("id") for m in ds]
+    assert "cu" not in ids and "moi" in ids
+    assert [m["loai"] for m in ds].count("do_hoa") == 2 and len(ds) == 3          # thiếu thì tự vẽ, không lấy media cũ
+    assert all(Path(m["file"]).exists() for m in ds)
 
 
-def test_lay_media_rong_neu_khong_co_hinh_dung_chu_de(cfg, tmp_path, monkeypatch):
-    from kenh_chung import nguon_media
-    monkeypatch.setattr(nguon_media, "tim_nasa", lambda *a, **k: [{"nguon": "nasa", "id": "z", "tieu_de": "Apollo", "mo_ta": "", "loai": "image"}])
-    monkeypatch.setattr(nguon_media, "tim_wikimedia", lambda *a, **k: [])
-    assert hinh.lay_media(cfg, tin_mau(tieu_de="Twin Cyclones, Opposite Spin"), None, tmp_path / "m") == []
+def test_lay_media_khong_co_gi_thi_toan_do_hoa(cfg, tmp_path, monkeypatch):
+    _gia_mang(monkeypatch, [kq_nasa("cu", "Winston Over Fiji", "2016-02-29T00:00:00Z", "video")])
+    ds = hinh.lay_media(cfg, tin_mau(**TIN_BAO), None, tmp_path / "m")
+    assert ds and all(m["loai"] == "do_hoa" for m in ds)
 
 
 def test_anh_nen_thumbnail_uu_tien_anh(tmp_path):
