@@ -1,0 +1,272 @@
+"""Đồ hoạ tĩnh cho video: thẻ tiêu đề, thẻ số liệu, thẻ ý chính, bản đồ. KHÔNG ảnh báo, KHÔNG chữ ghi nguồn."""
+from __future__ import annotations
+
+import hashlib
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from . import ban_do
+
+CHUYEN_MUC = [  # (nhãn hiển thị, từ khoá) — nhãn là chuyên mục, KHÔNG phải tên báo
+    ("THỜI TIẾT", ["thời tiết", "bão", "áp thấp", "mưa", "rét", "nắng nóng", "lũ", "sạt lở", "gió mùa", "không khí lạnh"]),
+    ("KINH TẾ", ["kinh tế", "gdp", "tăng trưởng", "xuất khẩu", "nhập khẩu", "giá vàng", "lãi suất", "doanh nghiệp",
+                 "thị trường", "đầu tư", "ngân sách", "thuế", "tỷ giá", "lạm phát", "trái phiếu"]),
+    ("GIAO THÔNG", ["cao tốc", "sân bay", "đường sắt", "giao thông", "cầu", "metro", "đường bộ"]),
+    ("PHÁP LUẬT", ["luật", "nghị định", "nghị quyết", "thông tư", "quyết định", "văn bản", "lệnh"]),
+    ("GIÁO DỤC", ["giáo dục", "học sinh", "sinh viên", "trường", "thi", "tuyển sinh"]),
+    ("Y TẾ", ["y tế", "bệnh", "sức khỏe", "bảo hiểm", "vắc xin", "thuốc"]),
+    ("ĐỐI NGOẠI", ["thăm", "hội kiến", "hội đàm", "ngoại giao", "đại sứ", "g20", "asean", "apec", "liên hợp quốc",
+                   "tổng thống", "thủ tướng"]),
+    ("THẾ GIỚI", ["mỹ", "trung quốc", "nga", "ukraine", "israel", "châu âu", "thế giới", "quốc tế"]),
+]
+_SO = re.compile(r"(\d[\d.,]*\d|\d)\s*(%|phần trăm|nghìn tỷ đồng|tỷ đồng|triệu đồng|nghìn đồng|đồng|tỷ USD|triệu USD|"
+                 r"tỷ đô la Mỹ|triệu đô la Mỹ|triệu người|nghìn người|người|km|ki lô mét|ha|héc ta|tấn|MW|kWh|"
+                 r"dự án|văn bản|luật|bộ luật|căn|xã|phường|tỉnh|thành phố|trường hợp|tuyến|điểm|lần|năm|ngày|tháng)?",
+                 re.I)
+
+
+def chuyen_muc(tieu_de: str, noi_dung: str = "") -> str:
+    """Chuyên mục theo từ khoá: tiêu đề tính gấp 3 lần nội dung (tránh nhãn sai do từ lẻ trong thân bài)."""
+    diem = {}
+    for ten, ds in CHUYEN_MUC:
+        def dem(vb):
+            v = vb.lower()
+            return sum(1 for t in ds if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", v))
+        diem[ten] = 3 * dem(tieu_de) + dem(noi_dung)
+    ten, d = max(diem.items(), key=lambda kv: kv[1])
+    return ten if d > 0 else "THỜI SỰ"
+
+
+def _f(font: str, pt: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(font, pt)
+
+
+def _ngat(d: ImageDraw.ImageDraw, text: str, f, maxw: int) -> list[str]:
+    dong, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur:
+            cur = t
+        else:
+            dong.append(cur)
+            cur = w
+    if cur:
+        dong.append(cur)
+    return dong
+
+
+def _hat(seed: str) -> int:
+    return int(hashlib.md5(seed.encode()).hexdigest()[:8], 16)
+
+
+def _nen(rong: int, cao: int, mau: dict, seed: str) -> Image.Image:
+    """Nền gradient xanh đậm + hoạ tiết hình học thay đổi theo `seed` (mỗi tin một dáng)."""
+    a, b = tuple(mau["nen"]), tuple(mau["nen2"])
+    h = _hat(seed)
+    ngang = h % 2 == 0
+    yy, xx = np.mgrid[0:cao, 0:rong].astype(np.float32)
+    u, v = (xx / rong, yy / cao) if ngang else (yy / cao, xx / rong)
+    t = (u * 0.7 + v * 0.3)[..., None]
+    arr = np.array(a, np.float32) + (np.array(b, np.float32) - np.array(a, np.float32)) * t
+    im = Image.fromarray(arr.astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(im, "RGBA")
+    nhan = tuple(mau["nhan"])
+    kieu = (h >> 3) % 3
+    if kieu == 0:  # vòng tròn
+        for i in range(3):
+            r = int(min(rong, cao) * (0.35 + 0.18 * i))
+            cx, cy = int(rong * (0.85 - 0.1 * (h % 3))), int(cao * 0.2)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=nhan + (28,), width=3)
+    elif kieu == 1:  # sọc chéo
+        for i in range(-cao, rong, 90):
+            d.line([i, cao, i + cao, 0], fill=nhan + (14,), width=22)
+    else:  # lưới chấm
+        for yy in range(40, cao, 70):
+            for xx in range(40, rong, 70):
+                d.ellipse([xx - 3, yy - 3, xx + 3, yy + 3], fill=nhan + (26,))
+    return im
+
+
+def _chu_bong(d: ImageDraw.ImageDraw, xy, text, f, fill, anchor="la"):
+    x, y = xy
+    d.text((x + 3, y + 4), text, font=f, fill=(0, 0, 0, 120), anchor=anchor)
+    d.text((x, y), text, font=f, fill=fill, anchor=anchor)
+
+
+def the_tieu_de(chuyen_muc_: str, tieu_de: str, rong: int, cao: int, font: str, mau: dict, out: str | Path,
+                seed: str = "") -> Path:
+    """Thẻ chữ: nhãn chuyên mục + tiêu đề lớn."""
+    im = _nen(rong, cao, mau, seed or tieu_de)
+    d = ImageDraw.Draw(im, "RGBA")
+    nhan = tuple(mau["nhan"])
+    le = int(rong * 0.08)
+    pt = int(cao * 0.092) if rong < cao * 1.5 else int(cao * 0.085)
+    f = _f(font, pt)
+    dong = _ngat(d, tieu_de, f, rong - 2 * le - 30)
+    while len(dong) > 6 and pt > 30:
+        pt = int(pt * 0.9)
+        f = _f(font, pt)
+        dong = _ngat(d, tieu_de, f, rong - 2 * le - 30)
+    lh = int(pt * 1.28)
+    kf = _f(font, int(cao * 0.046))
+    kw = d.textlength(chuyen_muc_, font=kf)
+    tong = len(dong) * lh + int(kf.size * 2.6)
+    y0 = (cao - tong) // 2
+    d.rounded_rectangle([le, y0, le + kw + 44, y0 + kf.size + 26], radius=10, fill=nhan + (255,))
+    d.text((le + 22, y0 + 13), chuyen_muc_, font=kf, fill=tuple(mau["nen"]) + (255,))
+    y = y0 + int(kf.size * 2.4)
+    d.rectangle([le - 26, y, le - 14, y + len(dong) * lh - 10], fill=nhan + (255,))
+    for i, t in enumerate(dong):
+        _chu_bong(d, (le, y + i * lh), t, f, (255, 255, 255, 255))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+_QUAL = r"(?:hơn|gần|khoảng|trên|tới|dưới|ít nhất|tối đa)"
+_DUOI_BO = {"của", "đối", "với", "là", "đạt", "lên", "tăng", "giảm", "có", "gồm", "được", "khoảng", "tới", "đến", "về", "cho", "từ",
+            "và", "thì", "ở", "tại", "đã", "sẽ", "mức", "hơn", "gần", "trên", "dưới"}
+
+
+def tim_so_lieu(cau: list[str]) -> tuple[str, str] | None:
+    """Số liệu nổi bật trong các câu (đã kiểm định): (số kèm đơn vị, nhãn). Bỏ năm, ngày, số thứ tự.
+    Ưu tiên số có đơn vị tiền/phần trăm/người và xuất hiện sớm (thường là số của sự việc chính)."""
+    tot = None
+    for ci, c in enumerate(cau):
+        for m in _SO.finditer(c):
+            so, dv = m.group(1), (m.group(2) or "").strip()
+            truoc = c[:m.start()].rstrip()
+            if re.search(r"(ngày|tháng|năm|số|lúc|giờ|khóa|lần thứ|tuyến|Kỳ họp thứ)$", truoc, re.I) or \
+                    re.match(r"^(năm|tháng|ngày)$", dv.lower()):
+                continue
+            if re.search(r"\d$", truoc) or c[m.end():m.end() + 1] in "/-":
+                continue  # ngày tháng, dải số, mã văn bản
+            if not dv and (len(so) <= 2 or re.fullmatch(r"(19|20)\d\d", so)):
+                continue
+            diem = (3 if dv else 0) + (2 if re.search(r"tỷ|triệu|%|phần trăm|người|hộ", dv) else 0) - 0.5 * ci
+            q = re.search(r"(" + _QUAL + r")\s*$", truoc, re.I)
+            hien = f"{q.group(1)} " if q else ""
+            phia_truoc = truoc[:q.start()] if q else truoc
+            tu_nhan = phia_truoc.split()
+            while len(tu_nhan) > 2 and tu_nhan[-1].lower().strip(",.;:") in _DUOI_BO:
+                tu_nhan.pop()
+            nhan = " ".join(tu_nhan[-9:]).strip(" ,.;:")
+            if len(tu_nhan) > 9:
+                nhan = "… " + nhan
+            sau = re.split(r"[,.;:]|\b(?:để|và|so với|trong|theo|nhằm|tại|với|do|của|đã|sẽ|là)\b", c[m.end():])[0].strip()
+            if sau and len(sau.split()) >= 2 and dv not in ("%", "phần trăm"):
+                nhan = " ".join(sau.split()[:7])
+            so_hien = f"{hien}{so} {dv}".replace(" %", "%").strip()
+            if tot is None or diem > tot[0]:
+                tot = (diem, so_hien, nhan)
+    return (tot[1], tot[2]) if tot else None
+
+
+def the_so_lieu(so: str, nhan: str, rong: int, cao: int, font: str, mau: dict, out: str | Path, seed: str = "") -> Path:
+    im = _nen(rong, cao, mau, seed or so)
+    d = ImageDraw.Draw(im, "RGBA")
+    nh = tuple(mau["nhan"])
+    pt = int(cao * 0.22)
+    f = _f(font, pt)
+    while d.textlength(so, font=f) > rong * 0.84 and pt > 40:
+        pt = int(pt * 0.92)
+        f = _f(font, pt)
+    lf = _f(font, int(cao * 0.06))
+    dong = _ngat(d, nhan, lf, int(rong * 0.8))[:3]
+    tong = pt + 30 + len(dong) * int(lf.size * 1.35)
+    y = (cao - tong) // 2 - int(cao * 0.02)
+    _chu_bong(d, (rong // 2, y), so, f, nh + (255,), anchor="ma")
+    d.rounded_rectangle([rong // 2 - 90, y + int(pt * 1.25), rong // 2 + 90, y + int(pt * 1.25) + 8], radius=4, fill=nh + (255,))
+    for i, t in enumerate(dong):
+        d.text((rong // 2, y + int(pt * 1.25) + 34 + i * int(lf.size * 1.35)), t, font=lf, fill=(255, 255, 255, 255), anchor="ma")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def the_y_chinh(chuyen_muc_: str, y: list[str], rong: int, cao: int, font: str, mau: dict, out: str | Path,
+                seed: str = "") -> Path:
+    """Thẻ 2-3 gạch đầu dòng ngắn (rút từ chính các câu của kịch bản)."""
+    im = _nen(rong, cao, mau, seed or "".join(y))
+    d = ImageDraw.Draw(im, "RGBA")
+    nh = tuple(mau["nhan"])
+    le = int(rong * 0.08)
+    pt = int(cao * 0.058)
+    f = _f(font, pt)
+    khoi = []
+    for t in y[:3]:
+        khoi.append(_ngat(d, t, f, rong - 2 * le - 70)[:3])
+    lh = int(pt * 1.3)
+    tong = sum(len(k) * lh + 34 for k in khoi)
+    yy = (cao - tong) // 2
+    for k in khoi:
+        d.ellipse([le, yy + lh // 2 - 11, le + 22, yy + lh // 2 + 11], fill=nh + (255,))
+        for i, t in enumerate(k):
+            _chu_bong(d, (le + 56, yy + i * lh), t, f, (255, 255, 255, 255))
+        yy += len(k) * lh + 34
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def the_chuyen_muc(chuyen_muc_: str, phu: str, rong: int, cao: int, font: str, mau: dict, out: str | Path,
+                   seed: str = "") -> Path:
+    """Thẻ mở đầu cho Short (tiêu đề đã hiện cố định phía trên nên không lặp lại): tên chuyên mục lớn + dòng phụ (ngày)."""
+    im = _nen(rong, cao, mau, seed or chuyen_muc_)
+    d = ImageDraw.Draw(im, "RGBA")
+    nh = tuple(mau["nhan"])
+    f = _f(font, int(cao * 0.15))
+    while d.textlength(chuyen_muc_, font=f) > rong * 0.86:
+        f = _f(font, int(f.size * 0.9))
+    _chu_bong(d, (rong // 2, int(cao * 0.36)), chuyen_muc_, f, nh + (255,), anchor="ma")
+    y = int(cao * 0.36) + int(f.size * 1.3)
+    d.rectangle([rong // 2 - 120, y, rong // 2 + 120, y + 8], fill=(255, 255, 255, 230))
+    pf = _f(font, int(cao * 0.058))
+    d.text((rong // 2, y + 34), phu, font=pf, fill=(255, 255, 255, 255), anchor="ma")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def the_nen_chuong(chuyen_muc_: str, rong: int, cao: int, font: str, mau: dict, out: str | Path, seed: str = "") -> Path:
+    """Nền hoạ tiết + nhãn chuyên mục nhỏ ở góc trên: dùng làm cảnh mở đầu mỗi chương (biển tên chương phủ ở giữa)."""
+    im = _nen(rong, cao, mau, seed or chuyen_muc_)
+    d = ImageDraw.Draw(im, "RGBA")
+    nh = tuple(mau["nhan"])
+    kf = _f(font, int(cao * 0.046))
+    kw = d.textlength(chuyen_muc_, font=kf)
+    x0, y0 = int(rong * 0.08), int(cao * 0.12)
+    d.rounded_rectangle([x0, y0, x0 + kw + 44, y0 + kf.size + 26], radius=10, fill=nh + (255,))
+    d.text((x0 + 22, y0 + 13), chuyen_muc_, font=kf, fill=tuple(mau["nen"]) + (255,))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def the_chuong(tieu_de: str, phu: str, rong: int, cao: int, font: str, mau: dict, out: str | Path) -> Path:
+    """Thẻ mở đầu/ kết bản tin dài."""
+    im = _nen(rong, cao, mau, tieu_de)
+    d = ImageDraw.Draw(im, "RGBA")
+    nh = tuple(mau["nhan"])
+    f = _f(font, int(cao * 0.11))
+    pf = _f(font, int(cao * 0.05))
+    _chu_bong(d, (rong // 2, int(cao * 0.38)), tieu_de, f, (255, 255, 255, 255), anchor="ma")
+    d.rectangle([rong // 2 - 140, int(cao * 0.38) + int(cao * 0.16), rong // 2 + 140, int(cao * 0.38) + int(cao * 0.16) + 8], fill=nh + (255,))
+    d.text((rong // 2, int(cao * 0.38) + int(cao * 0.2)), phu, font=pf, fill=nh + (255,), anchor="ma")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def ban_do_dia_phuong(ten: str, toa_do, rong: int, cao: int, font: str, mau: dict, out: str | Path) -> Path:
+    return ban_do.ve(ten, toa_do, rong, cao, font, {"nen": mau["nen"], "vien": mau["nhan"], "vn": mau["vn"], "nhan": mau["nhan"]}, out)

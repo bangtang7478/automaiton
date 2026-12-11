@@ -1,0 +1,59 @@
+# Kênh Tin Việt: tin tức Việt Nam, tiếng Việt, giọng VieNeu "Minh Đức". Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "tin_viet"
+ten = "Tin Việt Nam"
+ngon_ngu = "vi"
+
+[chung]
+email_lien_he = "lien-he@example.com"   # đặt email thật trong du_lieu/tin_viet/cau_hinh_rieng.toml
+
+[ollama]
+model = "qwen2.5:7b"
+nhiet_do = 0.3
+so_ngu_canh = 8192
+thoi_gian_cho_giay = 1800
+
+[giong]
+lang = "vi"
+voice = "Minh Đức"
+toc_do = 1.0
+khoang_lang_giay = 0.3
+phat_am = {}                     # bổ sung/đè bảng trong kenh_tin_viet/phat_am.py
+
+[mau]
+nhan = [255, 205, 90]
+the_nen = [12, 22, 48]
+the_vien = [255, 205, 90]
+the_chu = [255, 255, 255]
+hop_am = [98.0, 146.83, 196.0, 246.94]
+
+[youtube]
+danh_muc = "25"                  # News & Politics
+ngon_ngu = "vi"
+gio_dang = ["20:00"]             # bản tin dài; Short đăng ngay hoặc 06:30 (xem [tin])
+the_mac_dinh = ["tin tức", "tin tức Việt Nam", "thời sự", "bản tin"]
+
+[lich]
+giu_khoa_uu_tien = true          # săn tin giữ khoá ưu tiên: các kênh dựng nền nhường
+san_tin_bat = true
+san_tin_moi_phut = 30
+san_tin_tu_gio = 6               # 06:00-23:00 giờ VN
+san_tin_den_gio = 23             # chạy 06:00..23:30; lần 23:30 tự bỏ qua trong san_tin (khung 06:00-23:00)
+dung_nen_bat = true
+dung_nen_luc = "18:30"           # dựng bản tin dài 18:30-19:45, đăng 20:00
+dang_bat = true
+
+[tin]
+gio_toi_da = 24                  # chỉ tin <= 24 giờ
+short_toi_da_moi_ngay = 4
+diem_short_toi_thieu = 11.0      # điểm "tin nóng" tối thiểu để làm Short
+gio_gom_dem = "06:30"            # tin trong đêm (23:00-06:00) gom đăng lúc này
+tin_dai_toi_thieu = 3            # ít hơn thì không làm bản tin dài
+tin_dai_toi_da = 5
+dai_toi_thieu_giay = 240
+short_giay_toi_thieu = 45
+short_giay_toi_da = 60
+
+[kich_ban]
+so_lan_viet_lai = 2              # sai thì viết lại tối đa 2 lần rồi bỏ tin

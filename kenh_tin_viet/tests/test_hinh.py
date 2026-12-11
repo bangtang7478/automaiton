@@ -1,0 +1,59 @@
+import json
+from pathlib import Path
+
+from PIL import Image
+
+from kenh_chung import cau_hinh
+from kenh_tin_viet import ban_do, do_hoa, dung
+
+
+def test_du_lieu_ban_do_la_ranh_gioi_viet_nam():
+    d = json.loads(ban_do.DUONG_DU_LIEU.read_text("utf-8"))
+    assert set(d) >= {"VNM", "LAO", "KHM", "CHN"} and len(d["VNM"]) >= 5
+    xs = [p[0] for v in d["VNM"] for p in v]
+    ys = [p[1] for v in d["VNM"] for p in v]
+    assert 102 < min(xs) < 103 and 109 < max(xs) < 110 and 8 < min(ys) < 9 and 23 < max(ys) < 24
+
+
+def test_tim_dia_danh():
+    assert ban_do.tim_dia_danh("Gia Lai đề nghị Trung ương hỗ trợ")[0] == "Gia Lai"
+    assert ban_do.tim_dia_danh("TP. Hồ Chí Minh giảm giá nhà")[0] == "Thành phố Hồ Chí Minh"
+    assert ban_do.tim_dia_danh("Nền kinh tế tăng trưởng") is None
+    ten, (vi, kinh) = ban_do.tim_dia_danh("Cao tốc Cần Thơ - Cà Mau", uu_tien="Cần Thơ")
+    assert ten == "Cần Thơ" and 9 < vi < 11 and 105 < kinh < 106
+
+
+def test_ve_ban_do_dung_kich_thuoc(tmp_path, cfg):
+    p = ban_do.ve("Hà Nội", (21.03, 105.85), 1040, 840, cau_hinh.duong_font(cfg),
+                  {"nen": (10, 18, 36), "vien": (255, 200, 110), "vn": (30, 52, 92), "nhan": (255, 200, 110)}, tmp_path / "b.jpg")
+    assert Image.open(p).size == (1040, 840)
+
+
+def test_tim_so_lieu_va_chuyen_muc():
+    so = do_hoa.tim_so_lieu(["Chiều ngày 11/12, tại Hà Nội.", "Dự án có tổng vốn 1.500 tỷ đồng, hoàn thành năm 2028."])
+    assert so and so[0] == "1.500 tỷ đồng"
+    so = do_hoa.tim_so_lieu(["Đợt mưa lũ đã gây thiệt hại hơn 182 tỷ đồng.", "Có 3.327 hộ dân bị ngập, giao thông thiệt hại 41,5 tỷ đồng."])
+    assert so[0] == "hơn 182 tỷ đồng"                       # số của sự việc chính (xuất hiện sớm) thắng số chi tiết
+    so = do_hoa.tim_so_lieu(["Phân công soạn thảo 103 văn bản quy định chi tiết thi hành 37 luật."])
+    assert so and so[0].startswith("103")
+    assert do_hoa.tim_so_lieu(["Chiều ngày 11 tháng 12 năm 2026 tại Hà Nội."]) is None
+    assert do_hoa.tim_so_lieu(["Quyết định số 2427/QĐ-TTg ngày 11/12/2026."]) is None   # mã văn bản, ngày tháng không phải số liệu
+    assert do_hoa.chuyen_muc("Bão số 9 gây mưa lớn") == "THỜI TIẾT"
+    assert do_hoa.chuyen_muc("Giá vàng và lãi suất tăng") == "KINH TẾ"
+    assert do_hoa.chuyen_muc("Hôm nay cả nhà đi chơi") == "THỜI SỰ"
+
+
+def test_cac_the_dung_khung(tmp_path, cfg):
+    font, mau = cau_hinh.duong_font(cfg), dung.mau_do_hoa(cfg)
+    for khung, (w, h) in dung.CO_HINH.items():
+        a = do_hoa.the_tieu_de("KINH TẾ", "Phê duyệt Chiến lược Ngoại giao văn hóa đến năm 2035, tầm nhìn đến năm 2045", w, h, font, mau, tmp_path / f"{khung}a.jpg")
+        b = do_hoa.the_so_lieu("1.500 tỷ đồng", "vốn đầu tư cho dự án", w, h, font, mau, tmp_path / f"{khung}b.jpg")
+        c = do_hoa.the_y_chinh("PHÁP LUẬT", ["Ý một khá ngắn gọn", "Ý hai cũng ngắn gọn"], w, h, font, mau, tmp_path / f"{khung}c.jpg")
+        d = do_hoa.the_chuyen_muc("THỜI TIẾT", "Tin ngày 11/12/2026", w, h, font, mau, tmp_path / f"{khung}d.jpg")
+        for p in (a, b, c, d):
+            assert Image.open(p).size == (w, h)
+    assert dung.CO_HINH["short"] == (1040, 840) and dung.CO_HINH["dai"] == (1920, 1080)
+
+
+def test_chia_deu():
+    assert dung.chia_deu(9, 4) == [3, 2, 2, 2] and sum(dung.chia_deu(10, 3)) == 10 and dung.chia_deu(2, 5) == [1, 1]

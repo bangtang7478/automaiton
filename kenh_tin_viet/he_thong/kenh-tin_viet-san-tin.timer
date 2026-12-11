@@ -1,0 +1,10 @@
+[Unit]
+Description=Hen gio: Kenh tin_viet: san tin
+
+[Timer]
+OnCalendar=*-*-* 06..23:00,30:00 Asia/Ho_Chi_Minh
+Persistent=false
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
