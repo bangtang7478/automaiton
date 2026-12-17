@@ -1,7 +1,8 @@
 """Hợp đồng gói kênh với kenh_chung: san_tin(cfg), dung_nen(cfg), lam_thu(cfg, thu_muc).
 
-san_tin (mỗi 30 phút): gom bài 24 giờ qua vào kho -> gom cụm -> tin nóng đạt quy tắc nguồn làm Short, đăng ngay (tối đa 3/ngày).
-dung_nen (17:00): chọn 5 tin lớn nhất, viết, dựng bản tổng hợp, hẹn đăng 20:00. Thiếu tin thì làm với ít nhất 2 tin, mỗi tin sâu hơn.
+san_tin (mỗi 30 phút): gom bài 24 giờ qua vào kho -> gom cụm. Sắp tới một khung Short còn trống (`[youtube] gio_short`,
+trước `[tin] short_truoc_gio` giờ) thì lấy tin nóng nhất lúc đó làm Short, hẹn đúng khung. Mọi giờ là giờ New York.
+dung_nen: chọn 5 tin lớn nhất, viết, dựng bản tổng hợp, hẹn đăng 08:15. Thiếu tin thì làm với ít nhất 2 tin, mỗi tin sâu hơn.
 
 Kho (`du_lieu/<ma>/kho.json`): {"bai": [bài thô], "chuyen": [chuyện đã làm: {tieu_de, tom_tat, ngay, short, ban_tin, loi}]}.
 "Chuyện đã làm" giữ 7 ngày để không kể lại, kể cả khi báo khác đăng lại với tiêu đề khác.
@@ -137,14 +138,14 @@ def tao_short(cfg: dict, tin: dict, thu_muc: Path, tt, nhuong=None) -> dict | No
     return kq
 
 
-def _ngay_vn(cfg: dict, bay_gio: datetime | None = None) -> str:
+def _ngay(cfg: dict, bay_gio: datetime | None = None) -> str:
     tz = ZoneInfo(cfg["lich"].get("mui_gio", "Asia/Ho_Chi_Minh"))
     return (bay_gio or datetime.now(tz)).astimezone(tz).strftime("%Y-%m-%d")
 
 
 def so_short_hom_nay(cfg: dict, tt, bay_gio: datetime | None = None) -> int:
     td = tt.lay_tien_do("short_ngay")
-    return td["tap"] if td["meta"].get("ngay") == _ngay_vn(cfg, bay_gio) else 0
+    return td["tap"] if td["meta"].get("ngay") == _ngay(cfg, bay_gio) else 0
 
 
 def _du_o_dia(cfg: dict) -> bool:
@@ -155,10 +156,22 @@ def _du_o_dia(cfg: dict) -> bool:
     return True
 
 
-def lam_short_nong(cfg: dict, tt, kho: dict, ung: list[dict], nhuong=None) -> int:
-    """Làm Short cho chuyện đủ nóng chưa làm. Mỗi lượt săn tối đa 1 Short để rải đều trong ngày."""
+def khung_short(cfg: dict, tt, bay_gio: datetime | None = None) -> datetime | None:
+    """Khung giờ Short kế tiếp còn trống nếu đã tới lúc làm (trước `short_truoc_gio` giờ); None nếu còn sớm.
+    Làm sát giờ để tin còn mới; chừa 40 phút cho viết, dựng và tải lên."""
+    ban = {_luc(h["gio_dang"]) for h in tt.hang_doi() if h["loai"] == "short" and h["gio_dang"] and h["trang_thai"] != "loi"}
+    bay_gio = bay_gio or datetime.now(timezone.utc)
+    gio = youtube.gio_dang_ke_tiep(cfg, cfg["youtube"]["gio_short"], bay_gio, cach_toi_thieu_phut=40, bo_qua=ban)
+    return gio if gio and gio - bay_gio <= timedelta(hours=float(cfg["tin"]["short_truoc_gio"])) else None
+
+
+def lam_short_nong(cfg: dict, tt, kho: dict, ung: list[dict], nhuong=None, bay_gio: datetime | None = None) -> int:
+    """Làm Short cho chuyện đủ nóng chưa làm, hẹn vào khung giờ kế tiếp. Mỗi lượt săn tối đa 1 Short."""
+    gio = khung_short(cfg, tt, bay_gio)
+    if gio is None:
+        return 0
     for t in ung:
-        n = so_short_hom_nay(cfg, tt)
+        n = so_short_hom_nay(cfg, tt, bay_gio)
         if t["diem"] < cfg["tin"]["diem_short"] or n >= cfg["tin"]["so_short_toi_da_ngay"] or not _du_o_dia(cfg):
             return 0
         if t["da"]:
@@ -175,11 +188,11 @@ def lam_short_nong(cfg: dict, tt, kho: dict, ung: list[dict], nhuong=None) -> in
             shutil.rmtree(thu_muc, ignore_errors=True)
             ghi_kho(cfg, kho)
             continue
-        tt.them_hang_doi(kq["video"], None, tieu_de=kq["tieu_de"], mo_ta=kq["mo_ta"], the=kq["the"], thumbnail=kq["thumbnail"], loai="short",
+        tt.them_hang_doi(kq["video"], gio, tieu_de=kq["tieu_de"], mo_ta=kq["mo_ta"], the=kq["the"], thumbnail=kq["thumbnail"], loai="short",
                          meta={"url_tin": t["url"], "thoi_luong": round(kq["thoi_luong"], 1), "diem": t["diem"], "nguon": sorted({x["nguon"] for x in t["cum"]})})
         (thu_muc / "short.wav").unlink(missing_ok=True)
         danh_dau(kho, t, "short")
-        tt.dat_tien_do("short_ngay", n + 1, {"ngay": _ngay_vn(cfg)})
+        tt.dat_tien_do("short_ngay", n + 1, {"ngay": _ngay(cfg, bay_gio)})
         return 1
     return 0
 
@@ -247,7 +260,7 @@ def tao_ban_tin(cfg: dict, ung: list[dict], thu_muc: Path, tt, ngay: datetime, n
 
 
 def dung_nen(cfg: dict) -> None:
-    """Timer "dung-nen" (17:00): bản tổng hợp hẹn đăng 20:00 giờ VN."""
+    """Timer "dung-nen": bản tổng hợp hẹn đăng 08:15 giờ New York."""
     khoa.ha_uu_tien_tien_trinh()
     tt, kho = trang_thai.mo(cfg), doc_kho(cfg)
     cap_nhat_kho(cfg, kho)
@@ -258,7 +271,7 @@ def dung_nen(cfg: dict) -> None:
         return
     if not _du_o_dia(cfg):
         return
-    thu_muc = _ch.duong_dau_ra(cfg) / "ban_tin" / _ngay_vn(cfg).replace("-", "")
+    thu_muc = _ch.duong_dau_ra(cfg) / "ban_tin" / _ngay(cfg).replace("-", "")
     kq = tao_ban_tin(cfg, ung, thu_muc, tt, datetime.now(ZoneInfo(MUI_GIO_MY)), nhuong=khoa.nhuong_uu_tien)
     if not kq:
         log.warning("Không đủ tin qua kiểm định cho bản tổng hợp hôm nay")

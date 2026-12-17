@@ -154,15 +154,32 @@ def kho_mau():
     return {"bai": TIKTOK + GOOGLE + LE, "chuyen": []}
 
 
+GIO = datetime(2026, 12, 17, 19, 0, tzinfo=timezone.utc)          # 14:00 New York
+
+
+def test_short_hen_dung_khung_gio_new_york(cfg, luong):
+    tt = trang_thai.mo(cfg)
+    assert kenh.khung_short(cfg, tt, datetime(2026, 12, 17, 15, 0, tzinfo=timezone.utc)) is None      # 10:00: còn sớm, chưa làm
+    ra = []
+    for phut in (0, 80, 170, 260):
+        g = kenh.khung_short(cfg, tt, GIO + timedelta(minutes=phut))
+        ra.append(g and g.strftime("%d %H:%M"))
+        if g:
+            tt.them_hang_doi("x.mp4", g, loai="short")
+    assert ra == ["17 16:45", "17 18:15", "17 19:45", None]
+    he = kenh.khung_short(cfg, tt, datetime(2027, 7, 1, 18, 0, tzinfo=timezone.utc))
+    assert he.astimezone(timezone.utc).strftime("%H:%M") == "20:45"                                  # mùa hè vẫn 16:45 New York
+
+
 def test_short_moi_luot_mot_cai_khong_ke_lai(cfg, luong):
     goi, _, _ = luong
     tt, kho = trang_thai.mo(cfg), kho_mau()
     for _ in range(4):
-        kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY))
+        kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO)
     assert len(goi) == len(set(goi)) and len(tt.hang_doi()) == len(goi) >= 1
     kho["bai"].append(bai("Wired", "TikTok Hit With Record $2 Billion Fine for Addictive Design", 1))          # báo khác đăng lại, tiêu đề khác
     truoc = len(goi)
-    kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY))
+    kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO)
     assert len(goi) == truoc
 
 
@@ -172,13 +189,13 @@ def test_short_hong_thi_chuyen_tin_ke(cfg, luong):
     tt, kho = trang_thai.mo(cfg), kho_mau()
     dau = kenh.ung_vien(cfg, kho, BAY)[0]["tieu_de"]
     loi.add(dau)
-    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY)) == 1 and goi[0] == dau and len(goi) == 2
+    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO) == 1 and goi[0] == dau and len(goi) == 2
 
 
 def test_toi_da_3_short_moi_ngay(cfg, luong):
     tt, kho = trang_thai.mo(cfg), kho_mau()
-    tt.dat_tien_do("short_ngay", 3, {"ngay": kenh._ngay_vn(cfg)})
-    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY)) == 0
+    tt.dat_tien_do("short_ngay", 3, {"ngay": kenh._ngay(cfg, GIO)})
+    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO) == 0
 
 
 def test_tin_da_lam_short_van_vao_ban_tong_hop_nhung_chi_mot_lan(cfg):
@@ -207,7 +224,7 @@ def test_khong_doc_duoc_hai_bao_thi_bo(cfg, monkeypatch):
     assert not kenh.doc_bai(cfg, t)
 
 
-def test_ban_tong_hop_hen_20h_va_thay_tin_hong(cfg, luong, monkeypatch, tmp_path):
+def test_ban_tong_hop_hen_08h15_new_york_va_thay_tin_hong(cfg, luong, monkeypatch, tmp_path):
     _, _, gia = luong
     monkeypatch.setattr(kenh, "doc_bai", lambda cfg, t: t.setdefault("van_ban", VB) and True)
     monkeypatch.setattr(kenh.khoa, "ha_uu_tien_tien_trinh", lambda: {})
@@ -224,7 +241,7 @@ def test_ban_tong_hop_hen_20h_va_thay_tin_hong(cfg, luong, monkeypatch, tmp_path
     kenh.ghi_kho(cfg, kho)
     kenh.dung_nen(cfg)
     h = trang_thai.mo(cfg).hang_doi()
-    assert len(h) == 1 and h[0]["loai"] == "ban_tin" and h[0]["gio_dang"].endswith("T13:00:00Z")      # 20:00 giờ VN
+    assert len(h) == 1 and h[0]["loai"] == "ban_tin" and h[0]["gio_dang"][10:] in ("T13:15:00Z", "T12:15:00Z")      # 08:15 New York, đông hoặc hè
     assert h[0]["meta"]["so_tin"] == len(viet) - 1 >= 2
     assert sum(1 for c in kenh.doc_kho(cfg)["chuyen"] if c.get("ban_tin")) == len(viet) - 1
 
@@ -241,4 +258,4 @@ def test_dung_that_short_va_ban_tong_hop(cfg, tmp_path, can_kokoro):
 def test_dang_ky_lich():
     assert dang_ky.nap("tin_cong_nghe") is kenh
     dv = lich.sinh_don_vi(cau_hinh.doc("kenh_tin_cong_nghe"))
-    assert any("san-tin.timer" in k for k in dv) and any("17:00" in v for k, v in dv.items() if k.endswith("dung-nen.timer"))
+    assert any("san-tin.timer" in k for k in dv) and any("05:00:00 America/New_York" in v for k, v in dv.items() if k.endswith("dung-nen.timer"))

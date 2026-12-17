@@ -31,17 +31,20 @@ toi_da_tu = 4
 
 [youtube]
 danh_muc = "28"             # Science & Technology
-gio_dang = ["20:00"]        # bản tổng hợp, giờ VN; Short đăng ngay
+mui_gio = "America/New_York"   # giờ người xem, tự đổi mùa hè
+gio_dang = ["08:15"]        # bản tổng hợp (mùa đông = 20:15 VN)
+gio_short = ["16:45", "18:15", "19:45"]   # Short (mùa đông = 04:45, 06:15, 07:45 VN)
 the_mac_dinh = ["tech news", "AI news", "artificial intelligence", "technology news today", "cybersecurity news"]
 
-[lich]
+[lich]                      # các giờ dưới đây cũng là giờ New York
+mui_gio = "America/New_York"
 giu_khoa_uu_tien = true     # săn tin giữ khoá ưu tiên, các kênh dựng nền nhường
 san_tin_bat = true
 san_tin_moi_phut = 30
 san_tin_tu_gio = 0
 san_tin_den_gio = 23
 dung_nen_bat = true
-dung_nen_luc = "17:00"      # dựng bản tổng hợp 17:00 -> đăng 20:00
+dung_nen_luc = "05:00"      # dựng bản tổng hợp rồi tải lên, hẹn 08:15
 dang_bat = true
 dang_moi_phut = 15
 
@@ -52,6 +55,7 @@ gio_giu = 36                # giữ bài thô N giờ để gom với bài của
 ky_tu_toi_thieu = 1500      # tổng văn bản nguồn của một chuyện ngắn hơn thì bỏ
 diem_short = 9              # điểm từ mức này mới làm Short (thường là chuyện 3 báo trở lên cùng đưa)
 so_short_toi_da_ngay = 3
+short_truoc_gio = 3         # bắt đầu làm Short trước khung đăng N giờ, để tin còn mới
 diem_ban_tin = 2
 ban_tin_so_tin = 5
 ban_tin_toi_thieu = 2
