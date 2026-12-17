@@ -49,7 +49,7 @@ Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["f
 - `dang_nhap(cfg)` (cổng tự chọn 8080/8085/8090/8765/9080, in lệnh `ssh -L`); `lay_dich_vu(cfg)` (ném `ChuaDangNhap`).
 - `dang(cfg, video, thumbnail, tieu_de, mo_ta, the, gio_dang: datetime|None=None, *, thu_muc_dang_tay=None, xoa_them=None, kiem_tra_duyet=True) -> {"trang_thai": "da_dang"|"dang_tay", "video_id", "dang_tay_txt"}` — đã duyệt: tải lên (hẹn giờ publishAt nếu có `gio_dang` và `hen_gio`), xoá file cục bộ khi thành công; chưa duyệt: ghi `dang_tay.txt` cạnh video, giữ file. Có thể ném `LoiHanMuc`.
 - `tai_len(cfg, video, thumbnail, tieu_de, mo_ta, the, gio_dang=None, *, rieng_tu=None, danh_muc=None, ngon_ngu=None) -> video_id`
-- `gio_dang_ke_tiep(cfg, gio=None, bay_gio=None, cach_toi_thieu_phut=20, bo_qua=None) -> datetime|None` (giờ VN từ `cfg["youtube"]["gio_dang"]`; rỗng -> None = đăng ngay); `gio_vn(cfg, "YYYY-MM-DD", "HH:MM") -> datetime`; `rfc3339_utc(dt)`.
+- `gio_dang_ke_tiep(cfg, gio=None, bay_gio=None, cach_toi_thieu_phut=20, bo_qua=None) -> datetime|None` (từ `cfg["youtube"]["gio_dang"]` theo `mui_gio`, tự đổi giờ mùa hè; rỗng -> None = đăng ngay); `gio_vn(cfg, "YYYY-MM-DD", "HH:MM") -> datetime`; `rfc3339_utc(dt)`.
 - `da_duoc_duyet(cfg, tu_kiem_tra=True) -> bool`; `kiem_tra_da_duyet(cfg) -> bool|None` (tải thử 3 giây rồi xoá); `ghi_nhan_duyet(cfg, kq)`; `doc_kiem_duyet(cfg) -> dict`.
 - `dang_hang_doi(cfg, tt=None) -> {"da_dang","dang_tay","loi","dung_vi_han_muc"}`; `xac_nhan_dang_tay(cfg, id_hang_doi)`; `dat_thumbnail(yt, video_id, path)`; `xoa_file_cuc_bo(*paths)`; `tieu_de_da_co_tren_kenh(cfg) -> set[str]`; `thu_lai(ham, ten)`.
 
