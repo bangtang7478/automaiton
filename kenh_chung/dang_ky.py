@@ -17,6 +17,7 @@ KENH: dict[str, dict] = {
     "tin_khoa_hoc": {"goi": "kenh_tin_khoa_hoc", "mo_ta": "Tin khoa học (tiếng Anh)"},
     "lich_su": {"goi": "kenh_lich_su", "mo_ta": "Lịch sử thế giới (tiếng Anh)"},
     "tin_viet": {"goi": "kenh_tin_viet", "mo_ta": "Tin Việt (tiếng Việt)"},
+    "tai_chinh": {"goi": "kenh_tai_chinh", "mo_ta": "Tài chính cá nhân (tiếng Anh)"},
 }
 
 

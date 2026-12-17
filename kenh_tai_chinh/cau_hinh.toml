@@ -1,0 +1,11 @@
+# Kênh tài chính cá nhân, tiếng Anh, hình động tiền và con số (không nhân vật).
+[kenh]
+ma = "tai_chinh"
+ten = "Personal finance"       # tên tạm, chờ chốt
+ngon_ngu = "en"
+
+[giong]
+lang = "en"
+voice = "am_michael"
+toc_do = 1.2
+khoang_lang_giay = 0.12
