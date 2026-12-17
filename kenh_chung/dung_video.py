@@ -46,7 +46,8 @@ KHO = {
                 moc_y=50, moc_w=1700, moc_toi_da=6, moc_pt=30),
 }
 ZOOM = 1.08
-CUA_SO_ANH = (1080, 1200, 900)   # Short: cửa sổ ảnh tràn ngang (rộng, cao, tâm y)
+CUA_SO_ANH = (1080, 1560, 780)   # Short: ảnh phủ từ mép trên tới dưới phụ đề (rộng, cao, tâm y)
+CUA_SO_RONG = (1080, 1000, 820)  # ảnh rất rộng (panorama): cửa sổ thấp hơn để còn thấy nội dung
 CAT_PHU = 3.4                    # ảnh giữ lâu hơn mức này thì tự đổi cỡ cảnh
 XFADE = 0.3
 DUOI_VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v"}
@@ -547,12 +548,12 @@ class _Canh:
         self.che_do, self.w0, self.h0, cy = _hinh_hoc(mw, mh, khung)
         ar = mw / mh
         if tran and khung == "short" and self.che_do != "toan" and ar <= 2.4:
-            self.che_do, (self.w0, self.h0, cy) = "lia", CUA_SO_ANH
+            self.che_do, (self.w0, self.h0, cy) = "lia", (CUA_SO_ANH if ar <= 1.9 else CUA_SO_RONG)
         elif tran and khung == "dai" and self.im is not None and 1.25 <= ar <= 2.6:
             self.che_do = "lia"
             self.w0, self.h0, cy = k["W"], k["H"], k["H"] // 2
         self.x0, self.y0 = (self.W - self.w0) // 2, cy - self.h0 // 2
-        self.grad = _gradient(self.W, self.H) if self.che_do == "toan" else None
+        self.grad = _gradient(self.W, self.H) if self.che_do == "toan" or (self.che_do == "lia" and khung == "short") else None
         self.can_nen = self.w0 < self.W or self.h0 < self.H
         self.vien = self.can_nen and khung == "short" and self.che_do != "lia"
         if self.im is not None:
