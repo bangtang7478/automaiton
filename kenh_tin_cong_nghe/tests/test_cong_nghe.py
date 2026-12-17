@@ -80,7 +80,7 @@ def test_kich_ban_dat_ngay(cfg):
 
 
 def test_chi_sua_cau_bi_chep_va_bo_cau_sai_so(cfg):
-    chep = "The company has 60 days to change autoplay and notifications now."
+    chep = "The European Commission fined TikTok 2 billion dollars on Thursday over design."
     kb = kb_tot(what_happened=["The European Commission says the app was built to keep young people hooked.", chep, "It also paid 77 million users."])
     ollama.dat_phan_hoi_gia([kb, {"sentences": ["TikTok now gets 60 days for a redesign of both tools."]}])
     ra = kich_ban.viet_muc(cfg, TIKTOK[0], VB, 125, kich_ban.MO_DAU[0], "short")
@@ -102,7 +102,7 @@ def test_cao_buoc_khong_thanh_ket_toi(cfg):
 
 
 @pytest.mark.parametrize("sua,loi", [
-    ({"hook": ["The company has 60 days to change autoplay and notifications now."]}, "word for word"),
+    ({"hook": ["The European Commission fined TikTok 2 billion dollars on Thursday over design."]}, "word for word"),
     ({"hook": ["This is a game-changing fine for TikTok."]}, "hype"),
     ({"hook": ["TechCrunch has the story of a very large bill."]}, "Do not mention"),
     ({"why_it_matters": ["Users may see more pauses."]}, "word you")])

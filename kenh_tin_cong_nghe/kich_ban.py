@@ -124,7 +124,7 @@ def _prompt(tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: str, loi: st
          f"Today's story headline: {tin['tieu_de']}",
          "IMPORTANT: this story is an allegation, a proposal or an investigation. Nobody has been fined or found guilty. Always say who alleges it or asks for it."
          if chua_phan_xu(tin, van_ban) else "Keep the order of events exactly as in the sources.",
-         "SOURCES (the only allowed facts):\n\"\"\"\n" + van_ban[:8500] + "\n\"\"\"",
+         "SOURCES (the only allowed facts):\n\"\"\"\n" + van_ban[:3800 if loai == "short" else 5200] + "\n\"\"\"",
          "Return JSON exactly in this shape: " + SCHEMA]
     if loi:
         p.append("YOUR PREVIOUS ATTEMPT WAS REJECTED by a fact check. " + loi +
@@ -140,7 +140,7 @@ def ghep_nguon(cac_bai: list[dict]) -> str:
     return "\n\n".join(f"[Source {i}]\n{b['chu'][:h]}" for i, (b, h) in enumerate(zip(cac_bai, han), 1))
 
 
-def cau_chep(kb: dict, van_ban: str, n: int = 9) -> str:
+def cau_chep(kb: dict, van_ban: str, n: int = 11) -> str:
     """Cụm >= `n` từ liền nhau chép nguyên từ bài nguồn ("" nếu không có)."""
     def tu(s):
         return re.findall(r"[a-z0-9']+", s.lower().replace("’", "'"))
@@ -242,9 +242,10 @@ def viet_muc(cfg: dict, tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: 
             log.warning("Kịch bản '%s' lần %d hỏng định dạng: %s", tin["tieu_de"][:50], lan + 1, e)
             loi_txt, cu = f"The JSON was malformed or incomplete ({e}).", None
             continue
-        kb = sua_tung_cau(cfg, kb, van_ban, cho_phep, chua_phan_xu(tin, van_ban))
+        for _ in range(2):                # lượt hai cho câu duy nhất của một mục mà lượt đầu viết lại chưa đạt
+            kb = sua_tung_cau(cfg, kb, van_ban, cho_phep, chua_phan_xu(tin, van_ban))
         n = dem_tu(kb)
-        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.6), int(so_tu * 1.5))
+        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.42), int(so_tu * 1.5))   # mô hình 7B hay viết ngắn; ngắn mà đúng tốt hơn viết lại nhiều lần
         loi = kiem_dinh.kiem_tra_du_kien({"tieu_de": kb["title"], "thumb": kb["thumb_words"].lower(), "kb": cau_cua(kb),
                                           "so": kb["key_number"]}, van_ban, cho_phep)
         if loi:
