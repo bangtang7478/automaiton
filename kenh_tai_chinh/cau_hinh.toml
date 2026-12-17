@@ -9,3 +9,14 @@ lang = "en"
 voice = "am_michael"
 toc_do = 1.2
 khoang_lang_giay = 0.12
+
+[youtube]
+danh_muc = "27"                # Education
+mui_gio = "America/New_York"   # giờ người xem, tự đổi mùa hè
+gio_dang = ["09:00"]           # video dài ghép 5 tin của chiều tối hôm trước
+gio_short = ["16:00", "17:30", "19:00", "20:30", "22:00"]
+
+[lich]                         # chưa có phần tự viết kịch bản nên chưa bật chạy tự động
+san_tin_bat = false
+dung_nen_bat = false
+dang_bat = false
