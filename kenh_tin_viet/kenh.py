@@ -208,13 +208,16 @@ def san_tin(cfg: dict, bay: datetime | None = None, sinh=None) -> dict:
     for u in uvs:  # nạp kho cho bản tin dài (kể cả tin chưa nóng đủ làm Short)
         cu = kho.get(u["id"], {})
         kho[u["id"]] = {"id": u["id"], "chinh": u["chinh"], "cum": list(u["cum"]),
-                        "diem": u["diem"], "short": cu.get("short", False), "ban_tin": cu.get("ban_tin", False)}
+                        "diem": u["diem"], "short": cu.get("short", False), "ban_tin": cu.get("ban_tin", False),
+                        **{k: cu[k] for k in ("kb_short", "dung_hong") if k in cu}}
     ghi_kho(cfg, kho, bay)
     chon, gio_dang = chon_cho_short(cfg, uvs, bay, kho)
     for u in chon:
+        tin_kb = kho[u["id"]].get("kb_short")     # đã viết ở lượt trước nhưng dựng hỏng: không viết lại
         try:
-            with ollama.ollama(cfg):
-                tin_kb = viet_tin(cfg, u, "short", sinh=sinh, nam=bay.year)
+            if not tin_kb:
+                with ollama.ollama(cfg):
+                    tin_kb = viet_tin(cfg, u, "short", sinh=sinh, nam=bay.year)
         except (requests.RequestException, RuntimeError) as e:
             log.error("Ollama hỏng, để tin lại cho lượt sau: %s", e)
             break
@@ -224,8 +227,18 @@ def san_tin(cfg: dict, bay: datetime | None = None, sinh=None) -> dict:
             ghi_kho(cfg, kho, bay)
             continue
         thu = cau_hinh.duong_dau_ra(cfg) / "short" / f"{bay:%Y%m%d_%H%M}_{_slug(tin_kb['tieu_de'])}"
-        kq = lam_short(cfg, tin_kb, thu, gio_dang, bay=bay)
+        kho[u["id"]]["kb_short"] = tin_kb
+        ghi_kho(cfg, kho, bay)
+        try:
+            kq = lam_short(cfg, tin_kb, thu, gio_dang, bay=bay)
+        except Exception:  # noqa: BLE001
+            hong = kho[u["id"]]["dung_hong"] = kho[u["id"]].get("dung_hong", 0) + 1
+            kho[u["id"]]["short"] = hong >= 3     # thử tối đa 3 lượt rồi bỏ
+            log.exception("Dựng Short hỏng (lần %d): %s", hong, tin_kb["tieu_de"])
+            ghi_kho(cfg, kho, bay)
+            continue
         kho[u["id"]]["short"] = True
+        kho[u["id"]].pop("kb_short", None)
         tk["short"].append(str(kq["video"]))
         ghi_kho(cfg, kho, bay)
     return tk
