@@ -211,6 +211,9 @@ def nhan_gon(cau: str, so: str, nhan: str) -> tuple[str, str]:
     Số không có đơn vị thì ghép danh từ đứng sau ("hơn 700" -> "hơn 700 hộ") để không trơ con số."""
     i = cau.find(so)
     sau = cau[i + len(so):] if i >= 0 else ""
+    m = re.match(r", (phường|thị trấn|đặc khu|thành phố|cá nhân|tổ chức)\b", sau)
+    if m:                                  # "5 xã, phường": cắt còn "5 xã" là sai nghĩa
+        return so + m.group(0), ""
     if nhan.lower().startswith(_NEO) or (sau and sau.strip().lower().startswith(nhan.lower())):
         return so, nhan
     if re.search(r"\d$", so):

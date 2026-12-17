@@ -72,7 +72,7 @@ def luu_nguon_noi_bo(cfg: dict, tin: dict) -> Path:
 
 
 _DUOI_YEU = {"của", "vừa", "được", "về", "trong", "và", "với", "để", "cho", "tại", "từ", "là", "có", "đã", "sẽ", "các", "những",
-             "tháng", "năm", "ngày", "số", "thông", "đối", "hoàn", "lên", "tăng", "giảm", "gần", "hơn", "khoảng"}
+             "tháng", "năm", "ngày", "số", "thông", "đối", "hoàn", "lên", "tăng", "giảm", "gần", "hơn", "khoảng", "làm", "tự", "ngay", "ở"}
 
 
 def rut_gon(tieu_de: str, toi_da: int) -> str:
@@ -152,7 +152,7 @@ def chu_do_hoa(tieu_de: str) -> tuple[str, str]:
     if m and len(m.group(0).strip()) >= 2 and not re.fullmatch(r"(19|20)\d\d", m.group(0).strip()):
         dau = re.sub(r"\s+(tới|đến|gần|hơn|khoảng|đạt|vào|là|chi)$", "", tieu_de[:m.start()].strip())
         return m.group(0).strip(), rut_gon(dau, 24)
-    return rut_gon(re.split(r"[:;]", tieu_de)[0], 30), ""
+    return rut_gon(re.split(r"[:;]", tieu_de)[0], 40), ""
 
 
 def tao_thumbnail(cfg: dict, tieu_de: str, seed: str, out: Path, thu_muc_hinh: Path, anh_nen: Path | None = None,
