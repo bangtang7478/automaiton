@@ -107,7 +107,8 @@ def chia_doan_phu_de(text: str, do_dai, maxw: int, so_dong: int = 2) -> list[lis
         tot = None
         for m in range(1, min(n, len(tu) - 1) + 1):
             cuoi = tu[m - 1].lower().strip(",.")
-            phat = (4 if cuoi in _TU_YEU else 0) + (6 if re.search(r"\d$", cuoi) else 0) + abs(m - min(giua, n))
+            phat = (4 if cuoi in _TU_YEU else 0) + (6 if re.search(r"\d$", cuoi) else 0) \
+                + (3 if tu[m - 1][:1].isupper() and tu[m][:1].isupper() else 0) + abs(m - min(giua, n))
             if tot is None or phat < tot[0]:
                 tot = (phat, m)
         return tot[1]

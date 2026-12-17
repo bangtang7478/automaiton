@@ -28,7 +28,7 @@ TU_HINH = [
     ("nha_may", "nhà máy, công nghiệp, sản xuất, factory, manufacturing, industry"),
     ("nha", "nhà ở, căn hộ, nhà, hộ dân, housing, home, homes"),
     ("la_cay", "nông nghiệp, rừng, cây, môi trường, lúa, plant, plants, forest, crop, crops, vegetation, ecosystem"),
-    ("song", "biển, sông, hồ, nước biển, nước sạch, nguồn nước, thuỷ lợi, thủy lợi, ocean, oceans, sea, water, river, lake"),
+    ("song", "biển, sông, hồ nước, nước biển, nước sạch, nguồn nước, thuỷ lợi, thủy lợi, ocean, oceans, sea, water, river, lake"),
     ("nui", "núi, đất, sạt lở, mountain, land, terrain, soil, rock, rocks"),
     ("khien", "an toàn, an ninh, bảo vệ, phòng, quốc phòng, safety, protect, security, defense"),
     ("can_ly", "luật, nghị định, nghị quyết, thông tư, quyết định, xử phạt, toà án, tòa án, law, rule, court"),
