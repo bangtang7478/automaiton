@@ -167,7 +167,7 @@ def _tu_viet_hoa(text: str) -> list[tuple[str, str]]:
             w = m.group(0)
             la_hoa = w[0].isupper()
             viet_tat = len(w) >= 2 and w.isupper() and w.isalpha()
-            bo_so_huu = re.sub(r"['’]s$", "", w)
+            bo_so_huu = re.sub(r"['’]s?$", "", w)
             if la_hoa and (not dau or viet_tat):
                 if bo_so_huu.lower() not in _STOP_HOA:
                     kq.append((_bo_dau(bo_so_huu), cau.strip()[:90]))
@@ -177,7 +177,7 @@ def _tu_viet_hoa(text: str) -> list[tuple[str, str]]:
 
 def _tu_nguon(text: str) -> set[str]:
     return set(re.findall(r"[^\W_][\w'’-]*", _bo_dau(text), re.U)) | \
-        {re.sub(r"['’]s$", "", t) for t in re.findall(r"[^\W_][\w'’-]*", _bo_dau(text), re.U)}
+        {re.sub(r"['’]s?$", "", t) for t in re.findall(r"[^\W_][\w'’-]*", _bo_dau(text), re.U)}
 
 
 def _ten_co_trong_nguon(w: str, tu_nguon: set[str]) -> bool:
