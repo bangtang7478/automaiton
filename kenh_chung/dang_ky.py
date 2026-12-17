@@ -14,6 +14,7 @@ import importlib
 import importlib.util
 
 KENH: dict[str, dict] = {
+    "tin_cong_nghe": {"goi": "kenh_tin_cong_nghe", "mo_ta": "Tin AI và công nghệ (tiếng Anh)"},
     "tin_khoa_hoc": {"goi": "kenh_tin_khoa_hoc", "mo_ta": "Tin khoa học (tiếng Anh)"},
     "lich_su": {"goi": "kenh_lich_su", "mo_ta": "Lịch sử thế giới (tiếng Anh)"},
     "tin_viet": {"goi": "kenh_tin_viet", "mo_ta": "Tin Việt (tiếng Việt)"},
