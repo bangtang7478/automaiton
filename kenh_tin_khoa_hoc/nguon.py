@@ -40,7 +40,7 @@ USGS_DONG_DAT = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/signi
 # Không phải "tin": ảnh/ngày, tin phục vụ, thông báo tuyển dụng...
 _KHONG_PHAI_TIN = re.compile(
     r"^(APOD|Image of the Day|Photo of the Day|NASA Television|NASA Sets Coverage|Replica|Week in Images|"
-    r"Join us|Hubble Friday|Spotlite)|\b(internships?|opportunit(y|ies)|apply now|call for proposals)\b|"
+    r"Join us|Send Your Name|Hubble Friday|Spotlite)|\b(internships?|opportunit(y|ies)|apply now|call for proposals)\b|"
     r"/image-article/|/image-detail/|/blogs?/|/podcasts?/|/multimedia/|/people/|/biograph|/about/", re.I)
 
 
@@ -54,7 +54,23 @@ def sua_feed(noi_dung: bytes) -> bytes:
 
 
 def la_tin(tin: dict) -> bool:
-    return not _KHONG_PHAI_TIN.search(tin["tieu_de"]) and not _KHONG_PHAI_TIN.search(tin["url"])
+    return not _KHONG_PHAI_TIN.search(tin["tieu_de"]) and not _KHONG_PHAI_TIN.search(tin["url"]) and la_tieng_anh(tin["tieu_de"])
+
+
+_TU_TBN = re.compile(r"\b(el|los|las|del|una|con|para|tu|su|sus|por|nombre|nuevo|nueva|espacial|misi[oó]n|sobre|más|y)\b", re.I)
+
+
+def la_tieng_anh(tieu_de: str) -> bool:
+    """False với bài tiếng Tây Ban Nha của NASA (cùng nội dung bài tiếng Anh, nếu nhận sẽ thành tin trùng)."""
+    return not (re.search(r"[ñ¿¡]", tieu_de, re.I) or len(_TU_TBN.findall(tieu_de)) >= 2)
+
+
+_KHONG_PHAI_BAI = re.compile(r"Interview Details|Suggested Anchor Intro|request an interview|Live (shots?|interviews?) (are|is) available", re.I)
+
+
+def bai_dung_duoc(van_ban: str) -> bool:
+    """False với trang mời phỏng vấn (hay nói 'next week' về việc đã qua, ngày đăng lại bị làm mới)."""
+    return not _KHONG_PHAI_BAI.search(van_ban)
 
 
 # ---------------------------------------------------------------- thu thập
@@ -197,7 +213,7 @@ _NONG = [
     ("lần đầu/kỷ lục", r"\b(first[- ]ever|first[- ]time|the first (image|photo|detection|direct)|first images?|record[- ](breaking|high|low|setting)|historic|never before|unprecedented|largest ever|oldest ever)\b", 3),
     ("núi lửa phun", r"\b(volcan\w*)\b.{0,80}\b(erupt\w*|eruption)|\b(erupt\w*|eruption)\b.{0,80}\bvolcan\w*", 4),
     ("bão mạnh", r"\b(category (3|4|5)|super typhoon|major hurricane|intense tropical cyclone|very intense)\b", 3),
-    ("công bố trên Nature/Science", r"\b(published (today )?in (the journal )?(nature|science)\b|journal (nature|science)\b|in nature astronomy|in science advances)", 3),
+    ("công bố trên Nature/Science", r"\b(published\b.{0,40}\bin (the journal )?(nature|science)\b|journal (nature|science)\b|in nature astronomy|in science advances)", 3),
 ]
 
 

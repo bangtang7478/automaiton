@@ -71,6 +71,9 @@ def cap_nhat_kho(cfg: dict, tt, bay_gio: datetime | None = None, tin_moi: list[d
             tt.ghi_tin(t["url"], t["tieu_de"], "bo-qua:bai-ngan")
             log.info("Bỏ (bài quá ngắn, %d ký tự): %s", len(van_ban), t["tieu_de"][:70])
             continue
+        if not nguon.bai_dung_duoc(van_ban):
+            tt.ghi_tin(t["url"], t["tieu_de"], "bo-qua:trang-moi-phong-van")
+            continue
         t["van_ban"] = van_ban[:9000]
         t["anh_urls"] = hinh.anh_bai_viet(html, t["url"], t["ngay"]) if html else []
         t["diem"], t["ly_do"] = nguon.cham_diem(t)
@@ -266,7 +269,7 @@ def lam_thu(cfg: dict, thu_muc: Path) -> Path | None:
             t["van_ban"], html = nguon.lay_van_ban(t, cfg)
         except Exception:  # noqa: BLE001
             continue
-        if len(t["van_ban"]) < cfg["tin"]["ky_tu_toi_thieu"]:
+        if len(t["van_ban"]) < cfg["tin"]["ky_tu_toi_thieu"] or not nguon.bai_dung_duoc(t["van_ban"]):
             continue
         t["anh_urls"] = hinh.anh_bai_viet(html, t["url"], t["ngay"]) if html else []
         t["diem"], t["ly_do"] = nguon.cham_diem(t)

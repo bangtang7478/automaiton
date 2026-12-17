@@ -120,3 +120,10 @@ def test_danh_sach_nguon_co_thay_the_eurekalert():
     assert not any("eurekalert" in u for u in urls)
     assert any("eso.org" in u for u in urls) and any("mit.edu" in u for u in urls)
     assert all(n.get("chi_chu") for n in nguon.NGUON_RSS if "esa.int" in n["rss"])
+
+
+def test_bo_bai_tay_ban_nha_va_trang_moi_phong_van():
+    from kenh_tin_khoa_hoc import nguon as n
+    assert not n.la_tieng_anh("Envía tu nombre con Artemis") and n.la_tieng_anh("Terra's Parting Shot")
+    assert n.la_tieng_anh("NASA Maps Los Angeles Fires")
+    assert not n.bai_dung_duoc("Interview Details: One-on-one, remote interviews are available") and n.bai_dung_duoc("A normal story.")
