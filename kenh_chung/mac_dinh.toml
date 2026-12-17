@@ -29,12 +29,20 @@ khoang_lang_giay = 0.25
 phat_am = {}                   # {"chữ hiển thị" = "chữ đọc"}
 
 [video]
-font = ""                      # để trống = tự tìm DejaVuSans-Bold (có dấu tiếng Việt)
+font = ""                      # để trống = Be Vietnam Pro kèm theo gói (có dấu tiếng Việt)
 fps = 30
 crf = 23
 preset = "veryfast"
 am_luong_nhac_db = -30
 phu_de = true
+
+[phong_cach]
+do_hoa_dong = true             # mỗi câu đọc một cảnh động khớp nội dung; false = thẻ tĩnh kiểu cũ
+chuyen_canh = true             # trượt / phóng / hoà xen kẽ; false = chỉ hoà
+anh_tran = true                # ảnh tràn khung, lia máy, tự xen toàn - cận
+phu_de_sang_tu = true          # phụ đề tô màu từ đang đọc
+tu_kiem = true                 # dựng xong tự soi khung đen, câm tiếng; hỏng thì không đưa vào hàng đợi
+hieu_ung_am = true             # tiếng lướt, đếm số, bật (tự tổng hợp, không bản quyền)
 
 [mau]                          # màu RGB
 nhan = [255, 200, 110]         # màu nhấn
