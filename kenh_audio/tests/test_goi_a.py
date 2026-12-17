@@ -179,11 +179,32 @@ def test_dung_video(cfg, tmp_path, caplog):
     print(f"[dung_video] lần 2 (cache): {lan2:.1f} s")
     assert lan2 < lan1
     assert float(_probe(ra2)["format"]["duration"]) == pytest.approx(150.0, abs=1.5)
-    assert len(list((tmp_path / "du_lieu" / "clip_cache").glob("*.mp4"))) == 5
+    assert len(list((tmp_path / "du_lieu" / "clip_cache").glob("*_than.mp4"))) == 5
+    # nối ảnh bằng hoà hình, không còn chớp đen giữa các ảnh
+    e = subprocess.run(["ffmpeg", "-v", "info", "-i", str(ra), "-vf", "blackdetect=d=0.05:pix_th=0.08", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    assert "black_start" not in e
+
+
+def test_mo_dau_co_ten_truyen(cfg, tmp_path):
+    import cv2
+    anh = [anh_phong_canh.chuan_hoa_anh(_anh_gia(tmp_path / "goc" / f"{i}.jpg", i), tmp_path / f"{i}.jpg") for i in range(2)]
+    audio = tmp_path / "g.m4a"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=14", "-c:a", "aac", str(audio)], check=True)
+    cfg["anh"]["giay_moi_anh"] = 6
+    ds = {}
+    for ten, td in (("co", "Sống lại năm mười tám tuổi"), ("khong", None)):
+        ra = dung_video.dung_video(audio, anh, tmp_path / f"{ten}.mp4", cfg, 14.0, td)
+        cap = cv2.VideoCapture(str(ra))
+        cap.set(cv2.CAP_PROP_POS_MSEC, 3000)
+        ds[ten] = cap.read()[1]
+        assert float(_probe(ra)["format"]["duration"]) == pytest.approx(14.0, abs=1.0)
+    chu = lambda f: int((f[560:960, 100:1500].min(axis=2) > 235).sum())
+    assert chu(ds["co"]) > chu(ds["khong"]) + 5000
 
 
 def test_xep_clip_khong_trung_lien_nhau():
-    for so_anh in (2, 3, 5):
+    for so_anh in (2, 3, 5, 9):
         for _ in range(50):
             tt = dung_video._xep_clip(so_anh, 40)
             assert len(tt) == 40

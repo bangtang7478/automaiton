@@ -138,6 +138,7 @@ crf = 23
 preset = "veryfast"
 nhac_nen_thu_muc = "du_lieu/nhac_nen"   # bỏ file mp3 nhạc không lời có bản quyền vào đây (không bắt buộc)
 am_luong_nhac_db = -24
+mo_dau_tieu_de = true         # vài giây đầu hiện tên kênh và tên truyện trên ảnh
 
 [thumbnail]
 font = "kenh_audio/fonts/BeVietnamPro-ExtraBold.ttf"

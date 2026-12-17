@@ -5,6 +5,7 @@ import asyncio
 import copy
 import hashlib
 import logging
+import os
 import re
 import subprocess
 import tempfile
@@ -96,6 +97,29 @@ def _dat_lai_vieneu() -> None:
     _VIENEU["hong"] = False
 
 
+def go_lien_ket(thu_muc_hub=None) -> int:
+    """Thay liên kết mềm trong bộ nhớ đệm Hugging Face của VieNeu bằng liên kết cứng (không tốn thêm ổ đĩa).
+
+    onnxruntime bản mới từ chối file dữ liệu ngoài nằm sau liên kết mềm ("escapes model directory")."""
+    import shutil
+    if thu_muc_hub is None:
+        from huggingface_hub import constants
+        thu_muc_hub = constants.HF_HUB_CACHE
+    n = 0
+    for mau in ("models--*VieNeu*", "models--*MOSS-Audio*"):
+        for goc in Path(thu_muc_hub).glob(mau):
+            for p in (goc / "snapshots").rglob("*"):
+                if p.is_symlink() and p.exists():
+                    that, tam = p.resolve(), p.with_name(p.name + ".tam")
+                    try:
+                        os.link(that, tam)
+                    except OSError:
+                        shutil.copy2(that, tam)
+                    os.replace(tam, p)
+                    n += 1
+    return n
+
+
 def _lay_vieneu():
     """Khởi tạo lười một đối tượng Vieneu (v3 Turbo, ONNX chạy CPU, 48 kHz)."""
     if _VIENEU["tts"] is None:
@@ -103,7 +127,12 @@ def _lay_vieneu():
 
         # mode="v3turbo": backend="onnx" -> chạy CPU không cần torch. Tham số style đã bị
         # bỏ ở v3 (kiểu đọc nằm trong giọng mẫu), nên chọn giọng "phong cách kể chuyện".
-        _VIENEU["tts"] = Vieneu(mode="v3turbo", backend="onnx")
+        try:
+            _VIENEU["tts"] = Vieneu(mode="v3turbo", backend="onnx")
+        except Exception as e:  # noqa: BLE001
+            if "escapes model directory" not in str(e) or not go_lien_ket():
+                raise
+            _VIENEU["tts"] = Vieneu(mode="v3turbo", backend="onnx")
     return _VIENEU["tts"]
 
 
