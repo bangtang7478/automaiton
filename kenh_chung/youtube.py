@@ -187,6 +187,13 @@ def rfc3339_utc(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def chu_gio(cfg: dict, dt: datetime) -> str:
+    """Giờ để anh đọc: luôn có giờ VN; kênh đăng theo múi giờ khác thì ghi kèm giờ nơi đó."""
+    s = dt.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%d/%m/%Y %H:%M (giờ VN)")
+    tz = cfg["youtube"].get("mui_gio", "Asia/Ho_Chi_Minh")
+    return s if tz == "Asia/Ho_Chi_Minh" else s + f" = {dt.astimezone(ZoneInfo(tz)):%H:%M} {tz.split('/')[-1].replace('_', ' ')}"
+
+
 def gio_vn(cfg: dict, ngay: str, hhmm: str) -> datetime:
     """Ghép ngày "YYYY-MM-DD" + giờ "HH:MM" theo múi giờ cấu hình (mặc định Asia/Ho_Chi_Minh) thành datetime có tz."""
     tz = ZoneInfo(cfg["youtube"].get("mui_gio", "Asia/Ho_Chi_Minh"))
@@ -197,7 +204,7 @@ def gio_vn(cfg: dict, ngay: str, hhmm: str) -> datetime:
 
 def gio_dang_ke_tiep(cfg: dict, gio: list[str] | None = None, bay_gio: datetime | None = None,
                      cach_toi_thieu_phut: int = 20, bo_qua: set[datetime] | None = None) -> datetime | None:
-    """Mốc giờ đăng kế tiếp (giờ VN) trong danh sách "HH:MM" (mặc định cfg["youtube"]["gio_dang"]), cách bây giờ
+    """Mốc giờ đăng kế tiếp (theo cfg["youtube"]["mui_gio"], tự đổi giờ mùa hè) trong danh sách "HH:MM" (mặc định cfg["youtube"]["gio_dang"]), cách bây giờ
     ít nhất `cach_toi_thieu_phut` (YouTube yêu cầu publishAt ở tương lai) và không nằm trong `bo_qua`.
     Danh sách rỗng -> None (đăng ngay)."""
     gio = gio if gio is not None else cfg["youtube"].get("gio_dang", [])
@@ -371,8 +378,7 @@ def xuat_dang_tay(cfg: dict, thu_muc: Path, video: Path, thumbnail: Path | None,
     """Ghi dang_tay.txt (tiêu đề, mô tả, thẻ, giờ đăng, đường dẫn file) để đăng tay trên YouTube Studio."""
     thu_muc.mkdir(parents=True, exist_ok=True)
     p = thu_muc / "dang_tay.txt"
-    gio = gio_dang.astimezone(ZoneInfo(cfg["youtube"].get("mui_gio", "Asia/Ho_Chi_Minh"))).strftime("%d/%m/%Y %H:%M (giờ VN)") \
-        if gio_dang else "ngay khi xong"
+    gio = chu_gio(cfg, gio_dang) if gio_dang else "ngay khi xong"
     p.write_text(
         f"ĐĂNG TAY VÀO YOUTUBE STUDIO (project chưa được duyệt kiểm định nên API chỉ tải lên riêng tư)\n"
         f"Kênh: {cfg['kenh'].get('ten', '')}\n\n"

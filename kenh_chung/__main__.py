@@ -19,6 +19,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import cau_hinh as _ch
 from . import dang_ky, khoa, lich, trang_thai, youtube
@@ -153,7 +154,8 @@ def lenh_hang_doi(ma: str) -> int:
     if not ds:
         print("(hàng đợi trống)")
     for h in ds[:40]:
-        gio = (h["gio_dang"] or "ngay")[:16].replace("T", " ")
+        gio = datetime.strptime(h["gio_dang"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(
+            ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d %H:%M") if h["gio_dang"] else "ngay"     # giờ VN
         extra = f" video_id={h['video_id']}" if h["video_id"] else ""
         loi = f"  LỖI: {h['loi'][:80]}" if h["loi"] else ""
         print(f"#{h['id']:<4} {h['trang_thai']:9s} {gio:16s} {h['tieu_de'][:60]}{extra}{loi}")

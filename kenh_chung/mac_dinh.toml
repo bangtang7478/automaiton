@@ -60,8 +60,8 @@ toi_da_tu = 5
 client_secret = ""             # để trống = du_lieu/<ma>/client_secret.json
 token = ""                     # để trống = du_lieu/<ma>/token.json
 danh_muc = "25"                # 25 News & Politics, 27 Education, 28 Science & Tech, 24 Entertainment
-mui_gio = "Asia/Ho_Chi_Minh"
-gio_dang = []                  # ["08:00"] giờ VN; rỗng = đăng ngay
+mui_gio = "Asia/Ho_Chi_Minh"   # múi giờ của NGƯỜI XEM; kênh tiếng Anh đặt "America/New_York"
+gio_dang = []                  # ["08:00"] tính theo mui_gio ở trên; rỗng = đăng ngay
 hen_gio = true
 xoa_sau_khi_dang = true
 da_qua_kiem_duyet = false      # true = ép coi như đã duyệt
