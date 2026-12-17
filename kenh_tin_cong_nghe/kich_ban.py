@@ -11,6 +11,8 @@ import re
 
 from kenh_chung import kiem_dinh, ollama
 
+from . import loc_tin
+
 log = logging.getLogger("kenh_tin_cong_nghe.kich_ban")
 
 MUC = ("hook", "what_happened", "context", "why_it_matters", "what_next")
@@ -154,6 +156,49 @@ def cau_chep(kb: dict, van_ban: str, n: int = 11) -> str:
     return ""
 
 
+_TIEN_TAT = {"K": "thousand", "M": "million", "B": "billion", "T": "trillion"}
+
+
+def _viet_ro_so(s: str) -> str:
+    """$200M -> $200 million, để bộ dò và giọng đọc đều hiểu."""
+    return re.sub(r"(?<=\d)\s?([KMBT])\b(?!\w)", lambda m: " " + _TIEN_TAT[m[1]], s) if "$" in s or "€" in s else s
+
+
+def _do_du_kien(x, van_ban: str, cho_phep: tuple = ()):
+    """kiem_dinh.kiem_tra_du_kien, bỏ qua các ký hiệu kiểu 3D, 5G, 4K, GPT-5 vốn có sẵn trong nguồn."""
+    ky_hieu = sorted(set(re.findall(r"\b(?:\d+[A-Z]{1,2}|[A-Za-z]+-?\d[\w.]*)\b", van_ban)), key=len, reverse=True)[:200]
+    mau = re.compile(r"\b(" + "|".join(map(re.escape, ky_hieu)) + r")\b") if ky_hieu else None
+
+    def bo(v):
+        if isinstance(v, dict):
+            return {k: bo(y) for k, y in v.items()}
+        if isinstance(v, (list, tuple)):
+            return [bo(y) for y in v]
+        v = _viet_ro_so(str(v))
+        return mau.sub("", v) if mau else v
+    loi = list(kiem_dinh.kiem_tra_du_kien(bo(x), _viet_ro_so(van_ban), cho_phep))
+    chu = " ".join(map(str, x.values())) if isinstance(x, dict) else " ".join(map(str, x))
+    co = {m.lower() for m in loc_tin._LON.findall(van_ban)}      # tên hãng đứng đầu câu, bộ dò chung không thấy
+    return loi + [{"loai": "ten", "gia_tri": m, "cau": chu[:120]} for m in dict.fromkeys(loc_tin._LON.findall(chu)) if m.lower() not in co]
+
+
+def don_tieu_de(kb: dict, van_ban: str, cho_phep: tuple = ()) -> dict:
+    """Tiêu đề, chữ thumbnail và con số: sai thì sửa riêng chỗ đó, không bỏ cả kịch bản đúng."""
+    kb = {**kb, "title": _viet_ro_so(kb["title"]), **{m: [_viet_ro_so(c) for c in kb[m]] for m in MUC}}
+    thuong = set(re.findall(r"\b[a-z]{2,}\b", van_ban)) | set("a an the and or of in on at to for from with by as is are be get gets got hit hits new over under after may could its it dept just".split())
+    tu = kb["title"].split()                       # Viết Hoa Mỗi Chữ -> viết hoa kiểu câu, giữ tên riêng
+    kb["title"] = " ".join([tu[0]] + [w.lower() if re.sub(r"\W", "", w).lower() in thuong and w[:1].isupper() and not w.isupper() else w for w in tu[1:]])
+    if _do_du_kien([kb["title"]], van_ban, cho_phep):
+        c = next((c for c in kb["what_happened"] + kb["hook"] if not _do_du_kien([c], van_ban, cho_phep)), "")
+        if c:
+            kb["title"] = (c if len(c) <= 80 else c[:80].rsplit(" ", 1)[0]).rstrip(".,;:")
+    if kb["thumb_words"] and _do_du_kien([kb["thumb_words"].lower()], van_ban, cho_phep):
+        kb["thumb_words"] = ""
+    if kb["key_number"] and _do_du_kien([kb["key_number"]], van_ban, cho_phep):
+        kb["key_number"] = ""
+    return kb
+
+
 _DANG_CAO_BUOC = re.compile(r"\b(seek(s|ing)?|alleg\w+|accus\w+|proposed|complaint|lawsuit|su(es|ed|ing)|charges that|investigat\w+|suspected)\b", re.I)
 _DA_XONG = re.compile(r"\b(fined|convicted|guilty|ruled|rules|settles|settled|agrees|agreed|sentenced)\b", re.I)
 _KET_TOI = re.compile(r"\b(fines?|fined|penalt\w+|punish\w+|violat\w+|br(oke|eaks?|eaking|oken)|ignor\w+|illegal\w*|unlawful\w*|guilty|abus\w+|stole|lied|misled|cheat\w*|fail(s|ed)|"
@@ -177,7 +222,7 @@ def sua_tung_cau(cfg: dict, kb: dict, van_ban: str, cho_phep: tuple = (), ket_to
     kb = {**kb, **{m: list(kb[m]) for m in MUC}}
     for m in MUC:                         # câu có số hoặc tên không có trong nguồn: bỏ riêng câu đó
         for c in list(kb[m]):
-            if len(kb[m]) > 1 and kiem_dinh.kiem_tra_du_kien([c], van_ban, cho_phep):
+            if len(kb[m]) > 1 and _do_du_kien([c], van_ban, cho_phep):
                 kb[m].remove(c)
     xau = [(m, c) for m in MUC for c in kb[m] if cau_chep({m: [c]}, van_ban) or ket_toi and cau_ket_toi(c)]
     if not xau:
@@ -196,7 +241,7 @@ def sua_tung_cau(cfg: dict, kb: dict, van_ban: str, cho_phep: tuple = (), ket_to
     for (m, c), n in zip(xau, moi):
         n = re.sub(r"^\d+[.)]\s*", "", n)
         i = ra[m].index(c)
-        if len(n.split()) >= 4 and not cau_chep({m: [n]}, van_ban) and not (ket_toi and cau_ket_toi(n)) and not kiem_dinh.kiem_tra_du_kien([n], van_ban, cho_phep):
+        if len(n.split()) >= 4 and not cau_chep({m: [n]}, van_ban) and not (ket_toi and cau_ket_toi(n)) and not _do_du_kien([n], van_ban, cho_phep):
             ra[m][i] = n
         elif len(ra[m]) > 1:
             ra[m].pop(i)
@@ -244,9 +289,10 @@ def viet_muc(cfg: dict, tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: 
             continue
         for _ in range(2):                # lượt hai cho câu duy nhất của một mục mà lượt đầu viết lại chưa đạt
             kb = sua_tung_cau(cfg, kb, van_ban, cho_phep, chua_phan_xu(tin, van_ban))
+        kb = don_tieu_de(kb, van_ban, cho_phep)
         n = dem_tu(kb)
-        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.42), int(so_tu * 1.5))   # mô hình 7B hay viết ngắn; ngắn mà đúng tốt hơn viết lại nhiều lần
-        loi = kiem_dinh.kiem_tra_du_kien({"tieu_de": kb["title"], "thumb": kb["thumb_words"].lower(), "kb": cau_cua(kb),
+        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.38), int(so_tu * 1.5))   # mô hình 7B hay viết ngắn; ngắn mà đúng tốt hơn viết lại nhiều lần
+        loi = _do_du_kien({"tieu_de": kb["title"], "thumb": kb["thumb_words"].lower(), "kb": cau_cua(kb),
                                           "so": kb["key_number"]}, van_ban, cho_phep)
         if loi:
             log.warning("Kịch bản '%s' lần %d sai dữ kiện: %s", tin["tieu_de"][:50], lan + 1, kiem_dinh.tom_tat_loi(loi))
@@ -291,7 +337,7 @@ def viet_khung_ban_tin(cfg: dict, tieu_de: list[str], ngay_chu: str, mo_dau: str
         except (ValueError, AttributeError) as e:
             loi_txt = f"Previous reply was malformed ({e})."
             continue
-        loi = kiem_dinh.kiem_tra_du_kien(md + ket, van_ban, cho_phep)
+        loi = _do_du_kien(md + ket, van_ban, cho_phep)
         if not loi:
             return {"mo_dau": md[:3], "ket": ket[:2]}
         loi_txt = "Rejected by fact check. " + kiem_dinh.tom_tat_loi(loi)

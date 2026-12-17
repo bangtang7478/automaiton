@@ -87,6 +87,17 @@ def test_chi_sua_cau_bi_chep_va_bo_cau_sai_so(cfg):
     assert ra["what_happened"] == [kb["what_happened"][0], "TikTok now gets 60 days for a redesign of both tools."]
 
 
+def test_don_tieu_de_khong_bo_oan(cfg):
+    vb = "Police recovered more than $200 million worth of Nvidia chips. Quest headsets show 3D movies from Peacock. The exploit allowed code execution."
+    kb = kich_ban._chuan(kb_tot(title="Cops Recovered Nvidia Chips Worth $200M", thumb_words="Spy Games", key_number="$200M", hook=["Police found $200M worth of chips."],
+                                what_happened=["Quest headsets get 3D movies."]))
+    kb = kich_ban.don_tieu_de(kb, vb)
+    assert kb["title"] == "Cops recovered Nvidia chips worth $200 million" and kb["hook"] == ["Police found $200 million worth of chips."]
+    assert not kich_ban._do_du_kien([kb["title"], kb["hook"][0], kb["what_happened"][0]], vb)
+    assert kich_ban._do_du_kien(["Police found $300 million worth of chips."], vb) and kich_ban._do_du_kien(["Samsung joined."], vb)
+    assert kich_ban.don_tieu_de({**kb, "title": "Samsung chips recovered"}, vb)["title"] == "Quest headsets get 3D movies"
+
+
 def test_cao_buoc_khong_thanh_ket_toi(cfg):
     tin = {"tieu_de": "FTC seeks $1 billion Google settlement over children's Gemini privacy"}
     vb = "The FTC is seeking a $1 billion settlement with Google over charges that it violated COPPA. The FTC alleges Google ignored warnings. "
