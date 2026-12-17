@@ -170,3 +170,10 @@ def test_bo_anh_toi_va_anh_le_lat(tmp_path):
     le = {"tieu_de": "NASA and Virginia Sign Agreement", "mo_ta": "Officials at Langley, SkyFall", "ngay": "2026-12-15"}
     that = {"tieu_de": "SkyFall rotor in the tunnel", "mo_ta": "", "ngay": "2026-12-15"}
     assert not hinh.media_hop_le(le, t, hinh.ten_chinh(t), set()) and hinh.media_hop_le(that, t, hinh.ten_chinh(t), set())
+
+
+def test_anh_cu_do_ve_tinh_chup_khong_dung_cho_tin_ve_ve_tinh():
+    t = tin_mau(tieu_de="Terra's Parting Shot", ngay="2026-12-17T05:00:00Z", van_ban="Terra has ended. Terra flew for years.")
+    cu = {"tieu_de": "California fire scar", "mo_ta": "Image captured by Terra over Moreno Valley", "ngay": "2013-05-01"}
+    chinh_no = {"tieu_de": "Artist's concept of the Terra spacecraft", "mo_ta": "", "ngay": "1999-12-01"}
+    assert not hinh.media_hop_le(cu, t) and hinh.media_hop_le(chinh_no, t)

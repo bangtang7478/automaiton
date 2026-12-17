@@ -242,6 +242,11 @@ def _ngay(s: str | None):
         return None
 
 
+_VE_TINH_CHUP = re.compile(r"(terra|aqua|landsat|suomi|noaa-|goes-)", re.I)
+_ANH_VE_TINH = re.compile(r"artist'?s? (concept|rendering|impression)|illustration of|(satellite|spacecraft) (is|in|at|on|being|undergo\w*) (the )?"
+                          r"(clean ?room|launch|prepar\w+|test\w*|vandenberg|processing|encapsulat\w+)|(terra|aqua|landsat[ -]?\d) (spacecraft|satellite) (launch|lifts)", re.I)
+
+
 def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: set[str] | None = None,
                  loai: str = "image") -> bool:
     """Quy tắc: (1) bỏ media có chữ/tên người cài sẵn (suy từ mô tả); (2) nhận nếu tên sự kiện khớp VÀ ngày tạo trong
@@ -252,7 +257,12 @@ def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: se
     ten = ten_su_kien(tin) if ten is None else ten
     phan_cung = ten_phan_cung(tin) if phan_cung is None else phan_cung
     low = van.lower()
-    if loai == "image" and phan_cung and any(re.search(r"\b" + re.escape(h), low) for h in phan_cung):
+    for h in phan_cung if loai == "image" else ():
+        if not re.search(r"\b" + re.escape(h), low):
+            continue
+        # vệ tinh chụp Trái Đất: ảnh cũ trong kho hầu hết là cảnh do nó CHỤP (sự kiện khác), chỉ nhận ảnh của chính vệ tinh
+        if _VE_TINH_CHUP.match(h) and not _ANH_VE_TINH.search(van):
+            continue
         return True
     d, dt = _ngay(kq.get("ngay")), _ngay(tin.get("ngay"))
     if not d or not dt or not ten or not any(re.search(r"\b" + re.escape(t), low) for t in ten):
