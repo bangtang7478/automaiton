@@ -428,7 +428,7 @@ class SoLieu(_Co):
             gt = 999
         self.vong = gt / 100 if phan_tram and gt <= 100 else None
         R = 330 if self.khung == "short" else 235
-        maxw = int(R * 1.5) if self.vong is not None else b["maxw"]
+        maxw = int(R * 1.36) if self.vong is not None else b["maxw"]
         for pt in range(330 if self.khung == "short" else 280, 70, -6):
             self.f = _f(self.font, pt)
             if _D.textlength(self.tien + self.so + self.hau, font=self.f) <= maxw:
