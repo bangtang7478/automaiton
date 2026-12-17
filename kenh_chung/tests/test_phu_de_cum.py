@@ -24,3 +24,13 @@ def test_tieng_viet():
     for d in doan:
         assert " ".join(d).split(" ")[-1] not in {"của", "và", "các"}
     assert all(len(d) <= 2 for d in doan)
+
+
+def test_khong_de_duoi_mot_hai_tu_va_khong_tach_so_khoi_don_vi():
+    from kenh_chung.dung_video import chia_doan_phu_de
+    for cau in ("Ba trạm đã vận hành và ghi nhận hơn 800 lượt người đến sử dụng.",
+                "Năm nay, tỉnh đã phê duyệt hỗ trợ cho 1.085 hộ gia đình, cá nhân.",
+                "Hộ tự tìm đất ở để tái định cư xen ghép được hỗ trợ 250 triệu đồng."):
+        doan = [" ".join(d) for d in chia_doan_phu_de(cau, lambda s: len(s) * 33, 900)]
+        assert " ".join(doan) == cau
+        assert all(len(d.split()) >= 3 for d in doan) and not any(d[-1].isdigit() for d in doan), doan

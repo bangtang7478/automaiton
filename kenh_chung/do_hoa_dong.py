@@ -347,10 +347,13 @@ class MoDau(_Co):
         b = self.b
         s = self.spec
         self.chip = _chip(s["nhan"], self.font, 44 if self.khung == "short" else 40, self.nhan, self.toi) if s.get("nhan") else None
-        f, ds, lh = vua_khung(s["chu"], self.font, b["maxw"], b["cao"] - 130, 124 if self.khung == "short" else 112, gian=1.2)
+        co_hinh, doc = bool(s.get("hinh")), self.khung == "short"
+        f, ds, lh = vua_khung(s["chu"], self.font, b["maxw"] if doc or not co_hinh else 1130, b["cao"] - (210 if doc else 130), 124 if doc else 112, gian=1.2)
+        self.hinh = HinhNet(s["hinh"], 250 if doc else 420, (236, 241, 250), self.nhan) if co_hinh else None
         nb = {re.sub(r"\W", "", w).lower() for w in s.get("noi_bat", [])} - {""}
         self.x0 = b["cx"] - b["maxw"] // 2
-        self.y0 = b["cy"] - (len(ds) * lh) // 2
+        self.y0 = b["cy"] - (len(ds) * lh) // 2 + (90 if co_hinh and doc else 0)
+        self.hxy = (self.x0 + 125, self.y0 - 280) if doc else (b["cx"] + b["maxw"] // 2 - 210, b["cy"])
         self.tu, i = [], 0
         for r, dong in enumerate(ds):
             x = self.x0
@@ -370,6 +373,8 @@ class MoDau(_Co):
             p = ra_nhanh((lt + 0.18 - i * 0.055) / 0.42)
             if p > 0.01:
                 dat(fr, lop, x, y + (1 - p) * 70 - len_, min(1.0, p * 1.4) * ra)
+        if self.hinh:
+            self.hinh.ve(fr, self.hxy[0], self.hxy[1] - len_, lt - 0.1, ra)
         if self.chip:
             p = ra_nhanh((lt + 0.2) / 0.5)
             self.chip.ve(fr, ra, dx=int(self.x0 - (1 - p) * 300), dy=int(self.y0 - self.chip.h - 34 - len_))
