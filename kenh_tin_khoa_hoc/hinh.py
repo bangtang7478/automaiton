@@ -213,7 +213,14 @@ def ten_chinh(tin: dict) -> set[str]:
     td = {w.lower() for w in re.findall(r"[A-Za-z][\w-]*", tin["tieu_de"])}
     chung = {"space", "science", "center", "mission", "missions", "research", "telescope", "satellite", "image", "images", "view", "hunt", "world",
              "oceans", "ocean", "star", "first", "initial", "testing", "test", "tunnel", "wind", "completes", "shot", "parting", "distant", "shining"}
-    return {t for t in ten_su_kien(tin) if t in td and t not in chung}
+    chung |= {"university", "observatory", "institute", "laboratory", "langley", "goddard", "house", "flight", "propulsion", "coast", "river", "science"}
+    than = (tin.get("van_ban") or "").lower()
+    # tên không có trong tiêu đề (vd tên cơn bão) vẫn tính nếu cả bài xoay quanh nó: nhắc >= 3 lần
+    goc = tin.get("van_ban") or ""
+
+    def la_tu_thuong(t: str) -> bool:     # tiêu đề viết hoa mọi từ: từ nào thân bài viết thường thì không phải tên riêng
+        return bool(re.search(r"\b" + re.escape(t) + r"\b", goc))
+    return {t for t in ten_su_kien(tin) if t not in chung and "'" not in t and not la_tu_thuong(t) and (t in td or len(re.findall(r"\b" + re.escape(t) + r"\b", than)) >= 3)}
 
 
 def anh_du_sang(duong: Path) -> bool:

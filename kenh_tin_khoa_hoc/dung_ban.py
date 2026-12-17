@@ -71,7 +71,7 @@ def tieu_de_man_hinh(t: str, toi_da: int = 64) -> str:
                  (" from ", " that ", " into ", " off ", " for ", " to ", " in ", " at ", " of ")):
         vt = [i for lt in nhom for i in [t.rfind(lt, 0, toi_da + len(lt))] if 16 <= i <= toi_da]
         if vt:
-            return t[:max(vt)]
+            return re.sub(r" (that|which|who)( \w+){1,3}$", "", t[:max(vt)])     # không để mệnh đề phụ cụt đuôi
     return t[:toi_da].rsplit(" ", 1)[0].rstrip(",:;-")
 
 

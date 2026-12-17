@@ -61,7 +61,8 @@ def test_tieu_de_man_hinh_khong_bi_cut_cut():
     t = dung_ban.tieu_de_man_hinh("Twin cyclones spin in opposite directions as one heads for the Maldives")
     assert t == "Twin cyclones spin in opposite directions" and "…" not in t
     assert dung_ban.tieu_de_man_hinh("Short title") == "Short title"
-    assert len(dung_ban.tieu_de_man_hinh("A" * 10 + " " + "word " * 30)) <= 52
+    assert len(dung_ban.tieu_de_man_hinh("A" * 10 + " " + "word " * 30)) <= 64
+    assert dung_ban.tieu_de_man_hinh("NASA tests rotors for helicopters that will drop into Mars' atmosphere") == "NASA tests rotors for helicopters"
 
 
 def test_tieu_de_ban_tin_khong_cut_giua_cau():

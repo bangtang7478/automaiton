@@ -96,7 +96,7 @@ def _gia_mang(monkeypatch, ds_nasa):
     def tai(kq, thu_muc, cfg=None):
         p = Path(thu_muc) / (kq["id"] + (".mp4" if kq["loai"] == "video" else ".jpg"))
         p.parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (1600, 900), "blue").save(p) if kq["loai"] == "image" else p.write_bytes(b"x")
+        Image.effect_noise((1600, 900), 60).convert("RGB").save(p) if kq["loai"] == "image" else p.write_bytes(b"x")
         return p
     monkeypatch.setattr(nguon_media, "tim_nasa", tim)
     monkeypatch.setattr(nguon_media, "tai", tai)
@@ -158,3 +158,15 @@ def test_ban_do_cap_bao_chi_cho_tin_cap_bao_hai_ban_cau(tmp_path, cfg):
     assert im.size == (1040, 840) and len(set(im.resize((40, 40)).getdata())) > 10
     mp4 = do_hoa.ban_do_cap_bao(bao, tmp_path / "b.mp4", cfg, giay=1, fps=5)
     assert mp4.exists() and mp4.stat().st_size > 1000
+
+
+def test_bo_anh_toi_va_anh_le_lat(tmp_path):
+    Image.new("RGB", (1600, 900), (6, 6, 8)).save(tmp_path / "toi.jpg")
+    Image.effect_noise((1600, 900), 70).convert("RGB").save(tmp_path / "ro.jpg")
+    assert not hinh.anh_du_sang(tmp_path / "toi.jpg") and hinh.anh_du_sang(tmp_path / "ro.jpg")
+    t = tin_mau(tieu_de="NASA's SkyFall Mission Completes Testing", ngay="2026-12-16T18:00:00Z",
+                van_ban="NASA tested SkyFall rotors at Langley in Virginia. The International Space Station was not involved. SkyFall flies to Mars.")
+    assert hinh.ten_chinh(t) == {"skyfall"} and hinh.ten_phan_cung(t) == set()
+    le = {"tieu_de": "NASA and Virginia Sign Agreement", "mo_ta": "Officials at Langley, SkyFall", "ngay": "2026-12-15"}
+    that = {"tieu_de": "SkyFall rotor in the tunnel", "mo_ta": "", "ngay": "2026-12-15"}
+    assert not hinh.media_hop_le(le, t, hinh.ten_chinh(t), set()) and hinh.media_hop_le(that, t, hinh.ten_chinh(t), set())
