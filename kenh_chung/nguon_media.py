@@ -28,7 +28,7 @@ _HOP_LE_PD = re.compile(r"^(public domain|pd[\s-]|pd$|cc0|cc[\s-]zero|no restric
 
 def user_agent(cfg: dict | None = None) -> str:
     email = (cfg or {}).get("chung", {}).get("email_lien_he", "lien-he@example.com")
-    return f"KenhChungBot/1.0 (https://github.com/; {email}) python-requests"
+    return f"KenhChungBot/1.0 (https://github.com/bangtang7478/automaiton; {email}) python-requests"
 
 
 def http_get(url: str, cfg: dict | None = None, *, params: dict | None = None, stream: bool = False,
