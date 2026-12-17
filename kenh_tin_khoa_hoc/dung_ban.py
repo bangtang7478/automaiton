@@ -62,15 +62,16 @@ def canh_xen_ke(cau: list[str], media: list[dict], tieu_de: str, nhan: str, *, m
     return ra
 
 
-def tieu_de_man_hinh(t: str, toi_da: int = 52) -> str:
+def tieu_de_man_hinh(t: str, toi_da: int = 64) -> str:
     """Tiêu đề trên hình (Short): cụm đầu của tiêu đề, cắt ở liên từ để không bị cụt chữ."""
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= toi_da:
         return t
-    for lt in (" as ", " while ", " after ", " before ", " but ", " with ", " and ", ", ", ": "):
-        i = t.find(lt)
-        if 16 <= i <= toi_da:
-            return t[:i]
+    for nhom in ((" as ", " while ", " after ", " before ", " but ", " with ", " and ", ", ", ": "),
+                 (" from ", " that ", " into ", " off ", " for ", " to ", " in ", " at ", " of ")):
+        vt = [i for lt in nhom for i in [t.rfind(lt, 0, toi_da + len(lt))] if 16 <= i <= toi_da]
+        if vt:
+            return t[:max(vt)]
     return t[:toi_da].rsplit(" ", 1)[0].rstrip(",:;-")
 
 
@@ -115,10 +116,18 @@ def lam_short(cfg: dict, tin: dict, kb: dict, media: list[dict], thu_muc: Path, 
             canh[1]["the_so"] = kb["key_number"]
     out = thu_muc / "short.mp4"
     dung_video.dung(canh, wav, tg, out, khung="short", cfg=cfg, tieu_de=tieu_de_man_hinh(kb["title"]), nhuong=nhuong)
-    anh_nen = hinh.anh_nen_thumbnail(media, thu_muc)
-    thumb = thumbnail.tao(anh_nen, kb["thumb_words"] or kb["title"], thu_muc / "thumbnail.jpg", cfg, so_tu_nhan=1)
+    thumb = tao_thumbnail(cfg, media, kb, thu_muc)
     return {"video": out, "thumbnail": thumb, "tieu_de": kb["title"][:100], "mo_ta": mo_ta_short(cfg, tin, kb),
             "the": the_tu_tin(cfg, kb), "thoi_luong": tg[-1]["end"], "so_cau": n_cau_noi_dung + 1}
+
+
+def tao_thumbnail(cfg: dict, media: list[dict], kb: dict, thu_muc: Path) -> Path:
+    """Ảnh thật của tin làm nền; không có ảnh thật thì thumbnail đồ hoạ sáng với hình vẽ nét đúng chủ đề."""
+    nen = hinh.anh_nen_thumbnail(media, thu_muc)
+    if nen is None and dung_dong(cfg):
+        chu = kb.get("thumb_words") or tieu_de_man_hinh(kb["title"], 40)
+        return thumbnail.tao_do_hoa(chu[:1].upper() + chu[1:], bien_tap.chon_hinh(kb["title"]), thu_muc / "thumbnail.jpg", cfg)
+    return thumbnail.tao(nen, kb["thumb_words"] or kb["title"], thu_muc / "thumbnail.jpg", cfg, so_tu_nhan=1)
 
 
 def the_tu_tin(cfg: dict, kb: dict | None, them: list[str] | None = None) -> list[str]:
@@ -216,8 +225,7 @@ def lam_ban_tin(cfg: dict, cac_muc: list[dict], khung_bt: dict, thu_muc: Path, n
     out = thu_muc / "ban_tin.mp4"
     dung_video.dung(canh, wav, tg, out, khung="dai", cfg=cfg, tieu_de=tieu_de, nhuong=nhuong, tien_do=tien_do)
     top = max(cac_muc, key=lambda m: m["tin"].get("diem", 0))  # hoà điểm: tin dẫn đầu (đứng trước)
-    anh_nen = hinh.anh_nen_thumbnail(top["media"], thu_muc)
-    thumb = thumbnail.tao(anh_nen, top["kb"]["thumb_words"] or top["kb"]["title"], thu_muc / "thumbnail.jpg", cfg)
+    thumb = tao_thumbnail(cfg, top["media"], top["kb"], thu_muc)
     them = [m["kb"]["thumb_words"].lower() for m in cac_muc if m["kb"].get("thumb_words")]
     return {"video": out, "thumbnail": thumb, "tieu_de": tieu_de, "mo_ta": mo_ta_ban_tin(cfg, cac_muc, moc, ngay),
             "the": the_tu_tin(cfg, None, them), "thoi_luong": tg[-1]["end"], "moc": moc}
