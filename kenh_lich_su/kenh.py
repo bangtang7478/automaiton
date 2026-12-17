@@ -1,7 +1,7 @@
 """Hợp đồng gói kênh với kenh_chung: dung_nen(cfg), lam_thu(cfg, thu_muc), san_tin(cfg).
 
 Mỗi đêm từ 21:00 (nice 19, nhường hai kênh tin): làm tập kế tiếp cho tới khi có sẵn video cho `lam_truoc_ngay` ngày tới.
-Mỗi tập gồm một video dài đăng 07:00 và một Short cùng nội dung đăng sau đó `short_lech_gio` giờ. Tiến độ nằm trong SQLite
+Mỗi ngày đăng 2 tập lúc 08:30 và 14:30 giờ New York (`[youtube] gio_dang`); không làm Short trừ khi `[tap] co_short` bật. Tiến độ nằm trong SQLite
 (`tien_do` tên "tap"); kịch bản đã viết được giữ lại nên mất điện hoặc dựng hỏng không phải viết lại từ đầu.
 """
 from __future__ import annotations
@@ -33,13 +33,20 @@ def thu_muc_tap(cfg: dict, so: int) -> Path:
     return _ch.duong_dau_ra(cfg) / f"tap_{so:03d}"
 
 
-def so_ngay_co_san(tt, bay: datetime | None = None) -> int:
-    """Số video dài còn chờ đăng."""
-    return sum(1 for h in tt.cho_dang() if h["loai"] == "tap_dai")
+def so_tap_co_san(tt, bay: datetime | None = None) -> int:
+    """Số video dài sẽ công khai từ giờ trở đi, kể cả bản đã tải lên YouTube và đang hẹn giờ."""
+    bay = bay or datetime.now(timezone.utc)
+    return sum(1 for h in tt.hang_doi() if h["loai"] == "tap_dai" and h["trang_thai"] != "loi"
+               and h["gio_dang"] and _iso(h["gio_dang"]) > bay)
+
+
+def so_can_san(cfg: dict) -> int:
+    """Số tập cần có sẵn: số ngày làm trước x số giờ đăng mỗi ngày."""
+    return int(cfg["tap"]["lam_truoc_ngay"]) * len(cfg["youtube"]["gio_dang"])
 
 
 def gio_trong(cfg: dict, tt, bay: datetime | None = None) -> datetime:
-    """Mốc 07:00 kế tiếp chưa có tập nào giữ chỗ."""
+    """Giờ đăng kế tiếp chưa có tập nào giữ chỗ."""
     ban = {_iso(h["gio_dang"]) for h in tt.hang_doi() if h["loai"] == "tap_dai" and h["gio_dang"]}
     g = youtube.gio_dang_ke_tiep(cfg, bay_gio=bay, bo_qua=ban)
     if g is None:
@@ -95,6 +102,8 @@ def xep_hang(cfg: dict, tt, kq: dict, gio: datetime) -> None:
     tt.them_hang_doi(kq["dai"]["video"], gio, tieu_de=mo_ta.tieu_de_dai(cfg, tap), mo_ta=mo_ta.mo_ta_dai(cfg, tap, kb, kq["dai"]["moc"]),
                      the=mo_ta.the(cfg, tap), thumbnail=kq["thumbnail"], loai="tap_dai",
                      meta={"tap": tap["so"], "thoi_luong": round(kq["dai"]["thoi_luong"], 1), "so_anh": kq["so_anh"]})
+    if not kq.get("short"):
+        return
     tt.them_hang_doi(kq["short"]["video"], gio + timedelta(hours=float(cfg["tap"]["short_lech_gio"])), tieu_de=mo_ta.tieu_de_short(tap),
                      mo_ta=mo_ta.mo_ta_short(cfg, tap, kb), the=mo_ta.the(cfg, tap), thumbnail="", loai="short",
                      meta={"tap": tap["so"], "thoi_luong": round(kq["short"]["thoi_luong"], 1)})
@@ -114,8 +123,8 @@ def dung_nen(cfg: dict, bay: datetime | None = None, nhuong=khoa.nhuong_uu_tien)
     tt = trang_thai.mo(cfg)
     c, xong = cfg["tap"], []
     for _ in range(int(c["tap_moi_dem"])):
-        if so_ngay_co_san(tt) >= int(c["lam_truoc_ngay"]):
-            log.info("Đã có sẵn %d tập chờ đăng, nghỉ", so_ngay_co_san(tt))
+        if so_tap_co_san(tt, bay) >= so_can_san(cfg):
+            log.info("Đã có sẵn %d tập chờ đăng, nghỉ", so_tap_co_san(tt, bay))
             break
         trong = shutil.disk_usage(_ch.duong_du_lieu(cfg)).free / 2**30
         if trong < cfg["chung"]["dung_luong_toi_thieu_gb"]:
@@ -128,7 +137,7 @@ def dung_nen(cfg: dict, bay: datetime | None = None, nhuong=khoa.nhuong_uu_tien)
             break
         thu_muc = thu_muc_tap(cfg, so)
         try:
-            kq = lam_tap(cfg, so, thu_muc, nhuong)
+            kq = lam_tap(cfg, so, thu_muc, nhuong, co_short=bool(c.get("co_short")))
         except Exception as e:  # noqa: BLE001
             hong = int(meta.get("hong", 0)) + 1 if meta.get("tap_hong") == so else 1
             log.exception("Tập %d hỏng (lần %d)", so, hong)
@@ -143,7 +152,7 @@ def dung_nen(cfg: dict, bay: datetime | None = None, nhuong=khoa.nhuong_uu_tien)
         tt.dat_tien_do("tap", so, {"bo_qua": meta.get("bo_qua", [])})
         don(thu_muc)
         xong.append(so)
-        log.info("Xong tập %d: %.1f phút, Short %.0f giây", so, kq["dai"]["thoi_luong"] / 60, kq["short"]["thoi_luong"])
+        log.info("Xong tập %d: %.1f phút", so, kq["dai"]["thoi_luong"] / 60)
     return xong
 
 
@@ -152,5 +161,6 @@ def lam_thu(cfg: dict, thu_muc: Path) -> Path | None:
     so = trang_thai.mo(cfg).tap_ke_tiep("tap")
     if not _tap.lay(so):
         return None
+    cfg = {**cfg, "tap": {**cfg["tap"], "co_short": True}}       # bản thử luôn là Short cho nhanh
     kq = lam_tap(cfg, so, Path(thu_muc), co_dai=False)
     return kq["short"]["video"]

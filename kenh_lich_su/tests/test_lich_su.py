@@ -90,6 +90,7 @@ def llm_gia(dem):
 
 
 def test_viet_tap_du_phan_va_moi_cau_dat(cfg, monkeypatch):
+    cfg["tap"]["co_short"] = True
     dem = []
     ollama.dat_phan_hoi_gia([llm_gia(dem)] * 60)
     cfg["kich_ban"].update(tu_mo_dau=40, tu_moi_chuong=50, tu_ket=40)
@@ -240,7 +241,22 @@ def lam_gia(monkeypatch, cfg):
     return lam
 
 
-def test_dung_nen_lam_truoc_hai_ngay_dung_gio(cfg, lam_gia):
+def test_dung_nen_hai_tap_moi_ngay_dung_gio_new_york(cfg, lam_gia):
+    bay = datetime(2026, 12, 17, 21, 0, tzinfo=VN)
+    tt = trang_thai.mo(cfg)
+    assert kenh.dung_nen(cfg, bay, nhuong=lambda: True) == [1, 2, 3]
+    for x in tt.hang_doi():                       # đã tải lên và hẹn giờ vẫn phải tính là có sẵn
+        tt.doi_trang_thai(x["id"], "da_dang", video_id="v")
+    assert kenh.dung_nen(cfg, bay, nhuong=lambda: True) == [4] and kenh.dung_nen(cfg, bay, nhuong=lambda: True) == []
+    h = {x["meta"]["tap"]: x["gio_dang"] for x in tt.hang_doi()}
+    # 14:30 New York ngày 17, rồi 08:30 và 14:30 ngày 18, 08:30 ngày 19
+    assert h == {1: "2026-12-17T19:30:00Z", 2: "2026-12-18T13:30:00Z", 3: "2026-12-18T19:30:00Z", 4: "2026-12-19T13:30:00Z"}
+    assert not any(x["loai"] == "short" for x in tt.hang_doi())
+
+
+def test_bat_short_van_chay(cfg, lam_gia):
+    cfg["youtube"].update(gio_dang=["07:00"], mui_gio="Asia/Ho_Chi_Minh")
+    cfg["tap"].update(co_short=True, tap_moi_dem=2)
     bay = datetime(2026, 12, 17, 21, 0, tzinfo=VN)
     assert kenh.dung_nen(cfg, bay, nhuong=lambda: True) == [1, 2]
     h = {(x["loai"], x["meta"]["tap"]): x["gio_dang"] for x in trang_thai.mo(cfg).hang_doi()}
@@ -254,6 +270,7 @@ def test_tap_hong_ba_dem_thi_bo_qua(cfg, lam_gia):
     bay = datetime(2026, 12, 17, 21, 0, tzinfo=VN)
     tt = trang_thai.mo(cfg)
     assert kenh.dung_nen(cfg, bay, nhuong=lambda: True) == [] and tt.lay_tien_do("tap")["tap"] == 0
+    cfg["tap"]["tap_moi_dem"] = 2
     kenh.dung_nen(cfg, bay, nhuong=lambda: True)
     assert kenh.dung_nen(cfg, bay, nhuong=lambda: True) == [2]
     assert tt.lay_tien_do("tap") == {"tap": 2, "meta": {"bo_qua": [1]}} and lam_gia.goi == [1, 1, 1, 2]

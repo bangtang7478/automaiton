@@ -245,7 +245,7 @@ def viet_tap(cfg: dict, tap: dict, tu_lieu: dict, nhuong=None, file_tam: Path | 
     chuong.append({"ten": "Why It Still Matters", "cau": cau})
     cat_bot(chuong, int(k.get("tu_toi_da", 1230)))
     nghi()
-    return {"chuong": chuong, "short": viet_short(cfg, tap, chuong, ca, he, kenh), "so_tu": sum(dem_tu(c["cau"]) for c in chuong)}
+    return {"chuong": chuong, "short": viet_short(cfg, tap, chuong, ca, he, kenh) if cfg["tap"].get("co_short") else [], "so_tu": sum(dem_tu(c["cau"]) for c in chuong)}
 
 
 def viet_short(cfg: dict, tap: dict, chuong: list[dict], ca: str, he: str = HE_THONG, cho_phep: tuple = ()) -> list[str]:

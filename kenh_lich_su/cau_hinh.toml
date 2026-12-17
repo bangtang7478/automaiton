@@ -31,7 +31,8 @@ toi_da_tu = 6
 
 [youtube]
 danh_muc = "27"             # Education
-gio_dang = ["07:00"]        # video dài, giờ VN (= 19:00 New York); Short lệch [tap] short_lech_gio
+mui_gio = "America/New_York"   # giờ người xem; mùa đông 08:30 = 20:30 VN, 14:30 = 02:30 VN hôm sau
+gio_dang = ["08:30", "14:30"]  # 2 tập mỗi ngày
 the_mac_dinh = ["history", "world history", "history documentary", "ancient history", "history explained"]
 
 [lich]
@@ -43,10 +44,11 @@ dang_bat = true
 
 # ---- riêng của kênh ----
 [tap]
-lam_truoc_ngay = 2          # luôn có sẵn video cho N ngày tới; đủ rồi thì đêm đó nghỉ
-tap_moi_dem = 2             # tối đa N tập mỗi đêm
+lam_truoc_ngay = 2          # luôn có sẵn video cho N ngày tới (N x số giờ đăng); đủ rồi thì đêm đó nghỉ
+tap_moi_dem = 3             # tối đa N tập mỗi đêm (mỗi ngày đăng 2, dư 1 để dồn sẵn)
+co_short = false            # kênh này không đăng Short; true thì làm Short cùng tập
 hong_toi_da = 3             # một tập hỏng N đêm thì bỏ qua, ghi lại trong trạng thái
-short_lech_gio = 12         # Short đăng sau video dài N giờ (19:00 giờ VN)
+short_lech_gio = 12         # chỉ dùng khi co_short = true: Short đăng sau video dài N giờ
 
 [kich_ban]
 so_chuong = 5               # số chương thân bài (chưa tính mở đầu và kết)
