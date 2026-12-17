@@ -161,9 +161,14 @@ def tim_nguon(ma: str) -> dict:
     raise KeyError(ma)
 
 
+_CO_GIO = re.compile(r"\d{1,2}/\d{1,2}/20\d\d\s+\d{1,2}:\d\d\s*$")
+
+
 def _la_menu(txt: str) -> bool:
     """Văn bản thực ra là menu/danh sách liên kết: quá nửa số dòng là dòng cụt."""
     dong = [d.strip() for d in txt.splitlines() if d.strip()]
+    if len(dong) >= 4 and sum(bool(_CO_GIO.search(d)) for d in dong) > 0.4 * len(dong):
+        return True                      # danh sách tin liên quan: mỗi dòng một tiêu đề kèm ngày giờ
     return len(dong) >= 12 and sum(len(d) < 40 for d in dong) > 0.6 * len(dong)
 
 
@@ -184,9 +189,9 @@ def boc_bai(html: str) -> str:
                 return txt
         return ""
     than = lay('//*[@data-role="content"]') or lay('//*[contains(concat(" ",@class," ")," detail-content ")]')
-    if not than:
-        return ""
     sapo = lay('//*[@data-role="sapo"]') or lay('//*[contains(concat(" ",@class," ")," detail-sapo ")]')
+    if not than:
+        return sapo                     # tin vắn chỉ có đoạn mở đầu
     return (sapo + "\n" + than).strip() if sapo and sapo[:60] not in than else than
 
 

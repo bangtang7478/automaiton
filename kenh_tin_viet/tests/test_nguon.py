@@ -70,3 +70,8 @@ def test_boc_bai_lay_than_bai_khong_lay_menu():
     assert "50.000 USD" in txt and "7,5" in txt and "Tỉnh 3" not in txt
     assert nguon._la_menu("\n".join(f"- Tỉnh {i}" for i in range(30))) and not nguon._la_menu(txt)
     assert nguon.boc_bai("<html><body><p>abc</p></body></html>") == ""
+
+
+def test_danh_sach_tin_lien_quan_khong_phai_bai():
+    ds = "\n".join(f"Lãnh đạo dự hội nghị triển khai nhiệm vụ của ngành số {i} 16/12/2026 15:1{i}" for i in range(8))
+    assert nguon._la_menu(ds)

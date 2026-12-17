@@ -105,7 +105,7 @@ def viet_tin(cfg: dict, uv: dict, kieu: str, sinh=None, nam: int | None = None) 
     except Exception as e:  # noqa: BLE001
         log.warning("Không tải được bài %s: %s", chinh["url"], e)
         return None
-    if len(van_ban) < 400:
+    if len(van_ban) < 700:     # ngắn hơn thì không đủ dữ kiện cho 110 từ, mô hình dễ bịa
         log.info("Bài quá ngắn (%d ký tự), bỏ: %s", len(van_ban), chinh["tieu_de"])
         return None
     try:
