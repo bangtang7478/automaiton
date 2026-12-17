@@ -37,7 +37,7 @@ TU_HINH = [
     ("dia_cau", "du lịch, du khách, thế giới, quốc tế, toàn cầu, quốc gia, world, global, earth, international, countries"),
     ("loi_noi", "phát biểu, cho biết, đề nghị, yêu cầu, nhấn mạnh, kêu gọi, said, says, explained, according"),
     ("lich", "ngày, tháng, năm, dự kiến, kế hoạch, lịch, week, month, year, schedule, planned, next"),
-    ("kinh_lup", "nghiên cứu, phát hiện, kiểm tra, điều tra, study, research, researchers, scientists, discovered, found"),
+    ("kinh_lup", "findings, published, paper, journal, nghiên cứu, phát hiện, kiểm tra, điều tra, study, research, researchers, scientists, discovered, found"),
     ("tru_so", "chính phủ, thủ tướng, quốc hội, bộ, uỷ ban, ủy ban, trung ương, government, agency, nasa, center"),
     ("nhom_nguoi", "người dân, nhân dân, người, lao động, cán bộ, team, crew, people, astronauts"),
 ]
