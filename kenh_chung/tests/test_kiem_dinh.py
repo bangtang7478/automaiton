@@ -53,3 +53,8 @@ def test_dau_cau_khong_bi_tinh_la_ten():
 def test_cho_phep_va_cau_truc():
     assert kt({"tieu_de": "Kênh Thử 2026", "cau": ["Hello."]}, "hello", cho_phep=["Kênh", "Thử", "2026"]) == []
     assert kt(["He said 77."], "no numbers here")[0]["gia_tri"] == "77"
+
+
+def test_so_huu_cach_ket_thuc_bang_s():
+    from kenh_chung import kiem_dinh
+    assert kiem_dinh.kiem_tra_du_kien(["Today we look at helicopters for Mars."], "Helicopters will drop into Mars' atmosphere today.") == []
