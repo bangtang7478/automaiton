@@ -65,6 +65,27 @@ def test_tim_wikimedia_loc_giay_phep(monkeypatch, cfg):
     assert [k["tieu_de"] for k in kq] == ["Moon.jpg"] and kq[0]["url_tai"] == "http://u/t.jpg"
 
 
+def test_commons_qua_tai_thi_hoi_lai(monkeypatch, cfg):
+    tra = [{"error": {"code": "cirrussearch-too-busy-error"}}, {"query": {"pages": {}}}]
+    monkeypatch.setattr(nm, "http_get", lambda *a, **k: Gia(tra.pop(0)))
+    monkeypatch.setattr(nm.time, "sleep", lambda s: None)
+    assert nm.tim_wikimedia("moon", 5, cfg) == [] and not tra
+
+
+def test_bao_tang_chi_lay_cc0(monkeypatch, cfg):
+    def gia(url, cfg=None, **k):
+        if "/search" in url:
+            return Gia({"objectIDs": [1, 2]})
+        if "/objects/" in url:
+            return Gia({"title": "Scribe", "isPublicDomain": url.endswith("1"), "primaryImage": "http://u/1.jpg", "tags": [{"term": "Men"}]})
+        im = {"print": {"url": "http://u/c.jpg", "width": "2048", "height": "1478"}}
+        return Gia({"data": [{"id": 5, "title": "Goat", "share_license_status": "CC0", "images": im}, {"id": 6, "title": "X", "share_license_status": "Copyrighted", "images": im}]})
+    monkeypatch.setattr(nm, "http_get", gia)
+    assert [k["id"] for k in nm.tim_met("a", 5, cfg)] == ["1"]
+    c = nm.tim_cleveland("a", 5, cfg)
+    assert [k["id"] for k in c] == ["5"] and c[0]["rong"] == 2048
+
+
 def test_nasa_chon_ban(monkeypatch, cfg):
     def gia(url, cfg=None, **k):
         if "/search" in url:

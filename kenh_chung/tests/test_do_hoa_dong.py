@@ -46,7 +46,8 @@ def test_dung_canh_dong_moi_loai(tmp_path, cfg, khung):
     cv2.imwrite(str(bd), np.full((1200, 1200, 3), 60, np.uint8))
     cau = ["Mở đầu tin hôm nay.", "Con số là 45 phần trăm.", "Sự việc ở Gia Lai.", "Câu cuối cùng của tin."]
     ds = [{"loai": "mo_dau", "nhan": "A", "chu": "Tiêu đề 45 phần trăm"}, {"loai": "so_lieu", "so": "45%", "nhan": "Tỷ lệ"},
-          {"loai": "ban_do", "anh": str(bd), "diem": [300, 400], "ten": "Gia Lai"}, {"loai": "cau_lon", "hinh": "nui"}]
+          {"loai": "ban_do", "anh": str(bd), "diem": [300, 400], "ten": "Gia Lai"}, {"loai": "cau_lon", "hinh": "nui"},
+          {"loai": "moc_nam", "nam": "1274 BC", "cac": ["1300 BC", "1274 BC", "1258 BC"], "vi_tri": 1}]
     cfg["video"]["fps"] = 10
     ra = dv.dung([{"dong": d, "cau": [c]} for d, c in zip(ds, cau)], None, dv.uoc_luong_thoi_gian(cau, "vi"), tmp_path / "v.mp4",
                  khung=khung, cfg=cfg, tieu_de="Tiêu đề")

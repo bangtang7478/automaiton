@@ -113,13 +113,31 @@ def giay_phep_cong_cong(meta: dict) -> bool:
         and bool(ten)
 
 
+def _hoi_commons(cfg: dict | None, params: dict, so_lan: int = 4) -> dict:
+    """Trang kết quả của API Commons. Máy chủ tìm kiếm quá tải vẫn trả mã 200 kèm "error": chờ rồi hỏi lại."""
+    for lan in range(1, so_lan + 1):
+        d = http_get(COMMONS_API, cfg, params=params).json()
+        if "error" not in d:
+            return (d.get("query") or {}).get("pages") or {}
+        if lan < so_lan:
+            time.sleep(6 * lan)
+    raise RuntimeError(f"Commons báo lỗi: {d['error'].get('code')}")
+
+
+def _ban_thu_nho(url: str, rong: int) -> str:
+    """Wikimedia siết tải ảnh gốc nhưng thoáng với các cỡ thu nhỏ chuẩn: ảnh rộng hơn 1280px thì xin bản 1280px."""
+    url = url.split("?")[0]
+    if rong <= 1280 or "/commons/" not in url:
+        return url
+    return url.replace("/commons/", "/commons/thumb/", 1) + "/1280px-" + url.rsplit("/", 1)[1]
+
+
 def tim_wikimedia(tu_khoa: str, so_luong: int = 10, cfg: dict | None = None, rong_thumb: int = 1920) -> list[dict]:
     """Tìm ảnh trên Wikimedia Commons, chỉ giữ giấy phép PD/CC0."""
-    r = http_get(COMMONS_API, cfg, params={
-        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{tu_khoa} filetype:bitmap",
+    trang = _hoi_commons(cfg, {
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{tu_khoa} filetype:bitmap haslicense:unrestricted",
         "gsrnamespace": 6, "gsrlimit": min(50, max(so_luong * 3, 10)), "prop": "imageinfo",
         "iiprop": "url|size|mime|extmetadata", "iiurlwidth": rong_thumb})
-    trang = (r.json().get("query") or {}).get("pages") or {}
     kq = []
     for p in sorted(trang.values(), key=lambda x: x.get("index", 0)):
         ii = (p.get("imageinfo") or [{}])[0]
@@ -130,11 +148,48 @@ def tim_wikimedia(tu_khoa: str, so_luong: int = 10, cfg: dict | None = None, ron
         kq.append({"nguon": "wikimedia", "id": p.get("title", ""), "tieu_de": p.get("title", "").removeprefix("File:"),
                    "mo_ta": re.sub(r"<[^>]+>", "", str((meta.get("ImageDescription") or {}).get("value", "")))[:500],
                    "tac_gia": re.sub(r"<[^>]+>", "", str((meta.get("Artist") or {}).get("value", ""))),
-                   "loai": "image", "url_tai": ii.get("thumburl") if w > rong_thumb else ii.get("url"),
+                   "loai": "image", "url_tai": ii.get("thumburl") if w > rong_thumb else _ban_thu_nho(ii.get("url") or "", w),
                    "url_goc": ii.get("url"), "rong": w, "cao": h, "trang": ii.get("descriptionurl", ""),
                    "giay_phep": str((meta.get("LicenseShortName") or {}).get("value", ""))})
         if len(kq) >= so_luong:
             break
+    return kq
+
+
+# ---------------------------------------------------------------- bảo tàng mở (CC0)
+MET_API = "https://collectionapi.metmuseum.org/public/collection"
+CLEVELAND_API = "https://openaccess-api.clevelandart.org/api/artworks/"
+
+
+def tim_met(tu_khoa: str, so_luong: int = 6, cfg: dict | None = None) -> list[dict]:
+    """Hiện vật phạm vi công cộng (CC0) của The Metropolitan Museum of Art; mỗi kết quả tốn thêm một lượt gọi."""
+    ma = http_get(f"{MET_API}/v1.1/search", cfg, params={"hasImages": "true", "isPublicDomain": "true", "q": tu_khoa, "limit": so_luong}).json()
+    kq = []
+    for i in (ma.get("objectIDs") or [])[:so_luong]:
+        d = http_get(f"{MET_API}/v1/objects/{i}", cfg).json()
+        if not (d.get("isPublicDomain") and d.get("primaryImage")):
+            continue
+        the = ", ".join(str(t.get("term", "")) for t in d.get("tags") or [])
+        kq.append({"nguon": "met", "id": str(i), "tieu_de": d.get("title", ""),
+                   "mo_ta": " ".join(str(d.get(x) or "") for x in ("objectName", "culture", "period", "dynasty", "reign", "country")) + " " + the,
+                   "tac_gia": d.get("artistDisplayName", ""), "ngay": d.get("objectDate", ""), "loai": "image", "url_tai": d["primaryImage"],
+                   "rong": None, "cao": None, "trang": d.get("objectURL", ""), "giay_phep": "CC0 (The Met Open Access)"})
+    return kq
+
+
+def tim_cleveland(tu_khoa: str, so_luong: int = 6, cfg: dict | None = None) -> list[dict]:
+    """Hiện vật CC0 của Cleveland Museum of Art."""
+    d = http_get(CLEVELAND_API, cfg, params={"q": tu_khoa, "cc0": 1, "has_image": 1, "limit": so_luong,
+                                             "fields": "id,title,images,type,culture,creation_date,share_license_status,tombstone,url"}).json()
+    kq = []
+    for x in d.get("data") or []:
+        im = (x.get("images") or {}).get("print") or (x.get("images") or {}).get("web") or {}
+        if x.get("share_license_status") != "CC0" or not im.get("url"):
+            continue
+        kq.append({"nguon": "cleveland", "id": str(x["id"]), "tieu_de": x.get("title", ""),
+                   "mo_ta": f"{x.get('type', '')} {' '.join(x.get('culture') or [])}", "ngay": x.get("creation_date", ""), "tac_gia": "",
+                   "loai": "image", "url_tai": im["url"], "rong": int(im.get("width") or 0) or None, "cao": int(im.get("height") or 0) or None,
+                   "trang": x.get("url", ""), "giay_phep": "CC0 (Cleveland Museum of Art)"})
     return kq
 
 
@@ -160,7 +215,7 @@ def _ten_file(kq: dict, duoi: str) -> str:
     return f"{kq['nguon']}_{an_toan}{'' if an_toan.lower().endswith(duoi) else duoi}"
 
 
-def tai(kq: dict, thu_muc: str | Path, cfg: dict | None = None) -> Path | None:
+def tai(kq: dict, thu_muc: str | Path, cfg: dict | None = None, so_lan: int = 5) -> Path | None:
     """Tải 1 kết quả về `thu_muc`, ghi nguồn vào du_lieu/<ma>/nguon_noi_bo/<tên>.json. Trả về đường dẫn,
     hoặc None nếu ảnh quá nhỏ (< 800px cạnh dài). Cần cfg để ghi nguồn nội bộ."""
     if kq["nguon"] == "nasa" and not kq.get("url_tai"):
@@ -175,7 +230,7 @@ def tai(kq: dict, thu_muc: str | Path, cfg: dict | None = None) -> Path | None:
     dich = thu_muc / _ten_file(kq, duoi)
     if not dich.exists():
         tam = dich.with_suffix(dich.suffix + ".part")
-        with http_get(url, cfg, stream=True, timeout=120) as r, open(tam, "wb") as f:
+        with http_get(url, cfg, stream=True, timeout=120, so_lan=so_lan) as r, open(tam, "wb") as f:
             for c in r.iter_content(1 << 20):
                 f.write(c)
         tam.replace(dich)
