@@ -71,3 +71,14 @@ def test_tieu_de_ban_tin_khong_cut_giua_cau():
 
 def test_the_khong_chua_dau_phay(cfg):
     assert all("," not in t for t in dung_ban.the_tu_tin(cfg, {"media_queries": ["a, b"]}, ["1,000 volunteer authors"]))
+
+
+def test_canh_xen_ke_hinh_that_va_so(tmp_path):
+    m = [{"file": tmp_path / f"{i}.jpg", "loai": "image"} for i in range(2)] + [{"file": tmp_path / "the.jpg", "loai": "do_hoa"}]
+    cau = ["A quiet start.", "It is 1,200 miles wide.", "Winds stay calm.", "It moves slowly.", "More to come.", "Last one here."]
+    ch = dung_ban.canh_xen_ke(cau, m, "Title here", "X")
+    assert [c["cau"][0] for c in ch] == cau and "media" in ch[0]
+    assert ch[1]["dong"]["loai"] == "so_lieu" and ch[1]["dong"]["so"] == "1,200 miles"
+    dung = [c["media"] for c in ch if "media" in c]
+    assert all("the.jpg" not in x for x in dung) and max(dung.count(x) for x in dung) <= 2
+    assert dung_ban.canh_xen_ke(cau, [m[2]], "Title here", "X")[0]["dong"]["loai"] == "mo_dau"

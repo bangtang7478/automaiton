@@ -6,7 +6,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from kenh_chung import dung_video, giong_doc, khoa, thumbnail
+from kenh_chung import bien_tap, dung_video, giong_doc, khoa, thumbnail
 
 from . import hinh, kich_ban
 
@@ -33,6 +33,33 @@ def _chia_canh(cau: list[str], media: list[dict], toi_da_tu: int, bat_dau_media:
     if cur:
         nhom.append(cur)
     return [{"media": str(media[(bat_dau_media + i) % len(media)]["file"]), "cau": g} for i, g in enumerate(nhom)]
+
+
+def dung_dong(cfg: dict) -> bool:
+    return bool(cfg.get("phong_cach", {}).get("do_hoa_dong", True))
+
+
+def canh_xen_ke(cau: list[str], media: list[dict], tieu_de: str, nhan: str, *, mo_bang_tieu_de: bool = False,
+                lap_toi_da: int = 2) -> list[dict]:
+    """Mỗi câu một cảnh: hình/clip thật của tin xen với cảnh động (số của chính câu đó, câu lớn kèm hình vẽ nét).
+
+    Hình thật được ưu tiên, mỗi hình dùng tối đa `lap_toi_da` lần và không lặp liền nhau. Thẻ tĩnh tự vẽ ("do_hoa") không
+    dùng nữa vì cảnh động thay thế. Không có hình thật thì mở đầu bằng tiêu đề lớn."""
+    that = [m for m in media if m.get("loai") != "do_hoa"]
+    dong = bien_tap.ke_hoach(cau, tieu_de, nhan, tim_so=bien_tap.tim_so_en, mo_dau=mo_bang_tieu_de or not that)
+    dung, ra, truoc = [0] * len(that), [], None
+    for i, (c, cd) in enumerate(zip(cau, dong)):
+        loai = cd["dong"]["loai"]
+        con = [j for j in range(len(that)) if dung[j] < lap_toi_da and j != truoc]
+        if loai == "mo_dau" or not con or (loai == "so_lieu" and i > 0 and truoc is not None):
+            ra.append(cd)
+            truoc = None
+            continue
+        j = min(con, key=lambda x: (dung[x], x))
+        dung[j] += 1
+        truoc = j
+        ra.append({"media": str(that[j]["file"]), "cau": [c]})
+    return ra
 
 
 def tieu_de_man_hinh(t: str, toi_da: int = 52) -> str:
@@ -79,10 +106,13 @@ def lam_short(cfg: dict, tin: dict, kb: dict, media: list[dict], thu_muc: Path, 
             nhuong()
     # cảnh: ~2 câu/cảnh
     n_cau_noi_dung = len(cau) - 1
-    canh = _chia_canh(cau[:-1], media, 30)
-    canh[-1]["cau"].append(cau[-1])  # câu mời xem nằm trong cảnh cuối
-    if kb.get("key_number") and len(canh) >= 2:
-        canh[1]["the_so"] = kb["key_number"]
+    if dung_dong(cfg):
+        canh = canh_xen_ke(cau, media, tieu_de_man_hinh(kb["title"]), "SCIENCE NEWS")
+    else:
+        canh = _chia_canh(cau[:-1], media, 30)
+        canh[-1]["cau"].append(cau[-1])  # câu mời xem nằm trong cảnh cuối
+        if kb.get("key_number") and len(canh) >= 2:
+            canh[1]["the_so"] = kb["key_number"]
     out = thu_muc / "short.mp4"
     dung_video.dung(canh, wav, tg, out, khung="short", cfg=cfg, tieu_de=tieu_de_man_hinh(kb["title"]), nhuong=nhuong)
     anh_nen = hinh.anh_nen_thumbnail(media, thu_muc)
@@ -145,22 +175,33 @@ def lam_ban_tin(cfg: dict, cac_muc: list[dict], khung_bt: dict, thu_muc: Path, n
     thu_muc.mkdir(parents=True, exist_ok=True)
     canh, cau_dau_chuong = [], []  # chỉ số câu đầu mỗi chương
     media_dau = cac_muc[0]["media"]
-    canh += _chia_canh(khung_bt["mo_dau"], media_dau, 60)
+    dong = dung_dong(cfg)
+    if dong:
+        canh += canh_xen_ke(khung_bt["mo_dau"], [m["media"][0] for m in cac_muc if m["media"]], f"Science news, {ngay_chu(ngay)}",
+                            "DAILY ROUNDUP", mo_bang_tieu_de=True)
+    else:
+        canh += _chia_canh(khung_bt["mo_dau"], media_dau, 60)
     so_cau = len(khung_bt["mo_dau"])
     gioi_han = cfg["hinh"].get("giay_moi_canh", 14)
     toi_da_tu = int(gioi_han * 2.6)
     for i, m in enumerate(cac_muc, 1):
         cau = kich_ban.cau_cua(m["kb"])
-        cs = _chia_canh(cau, m["media"], toi_da_tu, bat_dau_media=0)
+        if dong:
+            cs = canh_xen_ke(cau, m["media"], tieu_de_man_hinh(m["kb"]["title"], 70), f"STORY {i}", mo_bang_tieu_de=True, lap_toi_da=3)
+        else:
+            cs = _chia_canh(cau, m["media"], toi_da_tu, bat_dau_media=0)
         cs[0]["tieu_de_chuong"] = f"{i}. {m['kb'].get('thumb_words') or tieu_de_man_hinh(m['kb']['title'], 40)}"
         # thẻ số không đè lên bản đồ định vị (bản đồ đã tự có nhãn)
-        ung = [c for c in cs[1:] if "ban_do" not in c["media"]]
+        ung = [] if dong else [c for c in cs[1:] if "ban_do" not in c["media"]]
         if m["kb"].get("key_number") and ung:
             ung[0]["the_so"] = m["kb"]["key_number"]
         cau_dau_chuong.append(so_cau)
         so_cau += len(cau)
         canh += cs
-    canh += _chia_canh(khung_bt["ket"], cac_muc[-1]["media"], 60, bat_dau_media=1)
+    if dong:
+        canh.append({"dong": {"loai": "cau_lon", "hinh": "dia_cau"}, "cau": list(khung_bt["ket"])})
+    else:
+        canh += _chia_canh(khung_bt["ket"], cac_muc[-1]["media"], 60, bat_dau_media=1)
     cau_tat_ca = dung_video.gom_cau(canh)
     g = cfg["giong"]
     wav = thu_muc / "ban_tin.wav"
