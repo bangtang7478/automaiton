@@ -145,6 +145,62 @@ def _font(duong: str, pt: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(duong, pt)
 
 
+def tim_chat(cau: str) -> str | None:
+    """Địa phương viết ĐÚNG dấu, đúng hoa thường và đứng riêng trong câu. Bỏ khi dính từ viết hoa khác
+    ("Thái Bình Dương", "Nguyễn Văn Vinh", "Báo Hà Nội Mới") để bản đồ không chỉ nhầm chỗ."""
+    tot = None
+    for ten in sorted([*DIA_DANH, *BIEN_THE], key=len, reverse=True):
+        for m in re.finditer(r"(?<!\w)" + re.escape(ten) + r"(?!\w)", cau):
+            truoc, sau = re.search(r"(\w+)\s+$", cau[:m.start()]), re.match(r"\s+(\w+)", cau[m.end():])
+            if truoc and truoc[1][0].isupper() and truoc[1] not in ("TP", "Tỉnh", "Tại", "Ở", "UBND", "Phố"):
+                continue
+            if sau and sau[1][0].isupper():
+                continue
+            if tot is None or (m.start(), -len(ten)) < tot[0]:
+                tot = ((m.start(), -len(ten)), BIEN_THE.get(ten, ten))
+    return tot[1] if tot else None
+
+
+def ve_nen(rong: int, cao: int, font: str, mau: dict, out: str | Path, k: float = 2.0) -> tuple[Path, callable]:
+    """Bản đồ lớn (gấp `k` lần khung) không ghim, cho cú máy phóng của `do_hoa_dong`. Trả về (ảnh, hàm (vĩ, kinh) -> điểm).
+    Vẽ cả Hoàng Sa, Trường Sa như bản đồ tĩnh."""
+    nen, vien_vn, nen_vn = tuple(mau["nen"]), tuple(mau["vien"]), tuple(mau["vn"])
+    W, H = int(rong * k), int(cao * k)
+    lon0, lat0, lon1, lat1 = KHUNG
+    c = math.cos(math.radians(15))
+    doc = rong < cao
+    ty = min(W * (0.87 if doc else 0.985) / ((lon1 - lon0) * c), H * (0.62 if doc else 0.79) / (lat1 - lat0))
+    tam_y = H * (0.43 if doc else 0.425)
+
+    def px(lat, lon):
+        return (W * 0.5 + (lon - (lon0 + lon1) / 2) * ty * c, tam_y - (lat - (lat0 + lat1) / 2) * ty)
+    im = Image.new("RGB", (W, H), tuple(int(x * 0.9) for x in nen))
+    d = ImageDraw.Draw(im, "RGBA")
+    for lat in range(0, 40, 2):
+        d.line([(0, px(lat, 0)[1]), (W, px(lat, 0)[1])], fill=(255, 255, 255, 13), width=2)
+    for lon in range(80, 140, 2):
+        d.line([(px(0, lon)[0], 0), (px(0, lon)[0], H)], fill=(255, 255, 255, 13), width=2)
+    dl = du_lieu()
+    for ma in ("LAO", "KHM", "CHN", "THA", "MMR"):
+        for v in dl.get(ma, []):
+            d.polygon([px(y, x) for x, y in v], fill=(255, 255, 255, 20), outline=(255, 255, 255, 46))
+    for v in dl.get("VNM", []):
+        pts = [px(y, x) for x, y in v]
+        d.polygon(pts, fill=nen_vn + (255,))
+        d.line(pts + [pts[0]], fill=vien_vn + (255,), width=4, joint="curve")
+    fq = _font(font, int(min(W, H) * 0.028))
+    for ten_qd, dao, (la0, lo0) in QUAN_DAO:
+        for la, lo in dao:
+            x, y = px(la, lo)
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=nen_vn + (255,), outline=vien_vn + (255,), width=4)
+        x, y = px(la0, lo0)
+        d.text((min(x, W * 0.985 - d.textlength(ten_qd, font=fq)), y - fq.size // 2), ten_qd, font=fq, fill=vien_vn + (255,))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, compress_level=1)
+    return out, px
+
+
 def ve(ten: str, toa_do: tuple[float, float], rong: int, cao: int, font: str, mau: dict,
        out: str | Path) -> Path:
     """Vẽ bản đồ Việt Nam, tô đậm nước ta, đánh dấu vị trí `toa_do` (vĩ, kinh) và ghi tên địa phương."""

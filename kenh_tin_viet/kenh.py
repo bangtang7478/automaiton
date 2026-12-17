@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import requests
+
 from kenh_chung import cau_hinh, khoa, nguon_media, ollama, thumbnail, trang_thai, youtube
 
 from . import dung, do_hoa, kich_ban, loc_tin, mo_ta, nguon
@@ -207,21 +209,25 @@ def san_tin(cfg: dict, bay: datetime | None = None, sinh=None) -> dict:
         cu = kho.get(u["id"], {})
         kho[u["id"]] = {"id": u["id"], "chinh": u["chinh"], "cum": list(u["cum"]),
                         "diem": u["diem"], "short": cu.get("short", False), "ban_tin": cu.get("ban_tin", False)}
-    ghi_kho(cfg, kho)
+    ghi_kho(cfg, kho, bay)
     chon, gio_dang = chon_cho_short(cfg, uvs, bay, kho)
     for u in chon:
-        with ollama.ollama(cfg):
-            tin_kb = viet_tin(cfg, u, "short", sinh=sinh, nam=bay.year)
+        try:
+            with ollama.ollama(cfg):
+                tin_kb = viet_tin(cfg, u, "short", sinh=sinh, nam=bay.year)
+        except (requests.RequestException, RuntimeError) as e:
+            log.error("Ollama hỏng, để tin lại cho lượt sau: %s", e)
+            break
         if not tin_kb:
             kho[u["id"]]["short"] = True  # đã thử và bỏ: không thử lại
             tk["bo"].append(u["chinh"]["tieu_de"])
-            ghi_kho(cfg, kho)
+            ghi_kho(cfg, kho, bay)
             continue
         thu = cau_hinh.duong_dau_ra(cfg) / "short" / f"{bay:%Y%m%d_%H%M}_{_slug(tin_kb['tieu_de'])}"
         kq = lam_short(cfg, tin_kb, thu, gio_dang, bay=bay)
         kho[u["id"]]["short"] = True
         tk["short"].append(str(kq["video"]))
-        ghi_kho(cfg, kho)
+        ghi_kho(cfg, kho, bay)
     return tk
 
 
@@ -284,7 +290,7 @@ def dung_nen(cfg: dict, bay: datetime | None = None, sinh=None, nhuong=khoa.nhuo
         kho[tin["id"]]["ban_tin"] = True
         for x in tin["chinh_cum"]:
             tt.ghi_tin(x["url"], x["tieu_de"], "ban_tin")
-    ghi_kho(cfg, kho)
+    ghi_kho(cfg, kho, bay)
     hid = tt.them_hang_doi(kq["video"], gio, tieu_de=tieu_de_ban_tin(bay, kb_ds), mo_ta=md, the=cfg["youtube"].get("the_mac_dinh", []), thumbnail=tn,
         loai="ban_tin_dai", meta={"so_tin": len(kb_ds), "thoi_luong": kq["thoi_luong"], "ngay_vn": bay.strftime("%Y-%m-%d")})
     return {"video": kq["video"], "hang_doi_id": hid, "thoi_luong": kq["thoi_luong"], "so_tin": len(kb_ds)}

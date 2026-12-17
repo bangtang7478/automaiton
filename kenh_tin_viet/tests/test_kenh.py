@@ -36,7 +36,7 @@ def gia(monkeypatch):
 
     def dung_fake(canh, audio, tg, out, **kw):
         assert sum(len(c["cau"]) for c in canh) == len(tg)
-        assert all(Path(c["media"]).exists() for c in canh)
+        assert all(("dong" in c or Path(c["media"]).exists()) for c in canh)
         assert not any("nguon" in c for c in canh)  # không chữ nguồn trên hình
         Path(out).write_bytes(b"mp4:" + kw["khung"].encode())
         hop.setdefault("goi_dung", []).append((kw["khung"], canh))

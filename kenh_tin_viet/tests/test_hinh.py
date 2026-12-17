@@ -87,3 +87,32 @@ def test_anh_commons_chi_nhan_dung_dia_danh():
     assert dung.dung_dia_danh("Gia Lai, Việt Nam 02.jpg", "Gia Lai")
     assert not dung.dung_dia_danh("Biển Hồ - Pleiku, Gia Lai, Việt Nam (cropped).jpg", "Gia Lai")   # nêu thêm địa điểm khác
     assert not dung.dung_dia_danh("Hà Nội street.jpg", "Gia Lai")
+
+
+def test_tim_chat_khong_nham_ten_rieng():
+    assert ban_do.tim_chat("Dự án tại tỉnh Gia Lai khởi công") == "Gia Lai"
+    assert ban_do.tim_chat("Mưa lớn ở TP.HCM chiều nay") in ("TP.HCM", "Thành phố Hồ Chí Minh")
+    assert ban_do.tim_chat("Khu vực châu Á - Thái Bình Dương") is None
+    assert ban_do.tim_chat("Ông Nguyễn Quang Vinh cho biết") is None
+    assert ban_do.tim_chat("Đó là niềm vinh dự lớn") is None
+
+
+def test_ve_nen_ban_do_du_hai_quan_dao_trong_khung(tmp_path, cfg):
+    from kenh_chung import cau_hinh
+    mau = {"nen": (12, 22, 48), "vien": (255, 205, 90), "vn": (34, 58, 104)}
+    for rong, cao in ((1080, 1920), (1920, 1080)):
+        p, px = ban_do.ve_nen(rong, cao, cau_hinh.duong_font(cfg), mau, tmp_path / f"{rong}.png", k=1.0)
+        W, H = Image.open(p).size
+        for _, dao, _ in ban_do.QUAN_DAO:
+            for la, lo in dao:
+                x, y = px(la, lo)
+                assert 0 < x < W and 0 < y < H
+
+
+def test_canh_dong_khop_tung_cau(tmp_path, cfg):
+    tin = {"id": "x", "tieu_de": "Gia Lai hỗ trợ 500 tỷ đồng cho vùng lũ",
+           "cau": ["Theo Báo Chính phủ, tỉnh hỗ trợ người dân vùng lũ.", "Tổng kinh phí là 500 tỷ đồng.",
+                   "Nhiều xã ở Gia Lai bị ngập sâu trong ba ngày qua.", "Mưa lớn còn kéo dài."]}
+    ch = dung.canh_dong(tin, "short", tmp_path / "h", cfg)
+    assert [c["dong"]["loai"] for c in ch] == ["mo_dau", "so_lieu", "ban_do", "cau_lon"]
+    assert [c["cau"][0] for c in ch] == tin["cau"]

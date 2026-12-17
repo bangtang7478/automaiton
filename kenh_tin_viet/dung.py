@@ -8,7 +8,7 @@ import os
 import re
 from pathlib import Path
 
-from kenh_chung import cau_hinh, dung_video, giong_doc, nguon_media
+from kenh_chung import bien_tap, cau_hinh, dung_video, giong_doc, nguon_media
 
 from . import ban_do, do_hoa, phat_am
 from .loc_tin import bo_dau
@@ -126,8 +126,42 @@ def ke_hoach(tin: dict, khung: str, thu_muc: Path, cfg: dict, dung_commons: bool
     return [{"kieu": k, "anh": the[k]} for k in thu_tu]
 
 
+def _dong(cfg: dict) -> bool:
+    return bool(cfg.get("phong_cach", {}).get("do_hoa_dong", True))
+
+
+def canh_dong(tin: dict, khung: str, thu_muc: Path, cfg: dict, nhan: str | None = None) -> list[dict]:
+    """Mỗi câu một cảnh động khớp nội dung: số liệu của chính câu đó, địa phương nêu trong câu, hoặc câu lớn kèm hình vẽ nét."""
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    muc = do_hoa.chuyen_muc(tin["tieu_de"], " ".join(tin["cau"]))
+    b = dung_video.KHO[khung]
+    nho: dict = {}
+
+    def so(c):
+        r = do_hoa.tim_so_lieu([c])
+        return (r[0], "" if r[1] == "Số liệu nổi bật" else r[1]) if r else None
+
+    def ban(c):
+        ten = ban_do.tim_chat(c)
+        if not ten or ten not in ban_do.DIA_DANH:
+            return None
+        if "px" not in nho:
+            m = mau_do_hoa(cfg)
+            nho["anh"], nho["px"] = ban_do.ve_nen(b["W"], b["H"], cau_hinh.duong_font(cfg),
+                                                  {"nen": m["nen"], "vien": m["nhan"], "vn": m["vn"]}, thu_muc.parent / f"ban_do_{khung}.png")
+        return {"anh": str(nho["anh"]), "diem": list(nho["px"](*ban_do.DIA_DANH[ten])), "ten": ten}
+    return bien_tap.ke_hoach(tin["cau"], tin["tieu_de"], nhan or muc, tim_so=so, tim_ban_do=ban)
+
+
 def canh_tu_tin(tin: dict, khung: str, thu_muc: Path, cfg: dict, tieu_de_chuong: str | None = None) -> list[dict]:
     """Các cảnh dựng cho một tin; cảnh đầu có `tieu_de_chuong` (bản dài)."""
+    if _dong(cfg):
+        so_tin = re.match(r"Tin \d+", tieu_de_chuong or "")
+        muc = do_hoa.chuyen_muc(tin["tieu_de"], " ".join(tin["cau"]))
+        canh = canh_dong(tin, khung, thu_muc, cfg, f"{so_tin.group(0).upper()} · {muc}" if so_tin else None)
+        if tieu_de_chuong:
+            canh[0]["tieu_de_chuong"] = tieu_de_chuong
+        return canh
     kh = ke_hoach(tin, khung, thu_muc, cfg, chuong=bool(tieu_de_chuong))
     nhom = chia_deu(len(tin["cau"]), len(kh))
     canh, i = [], 0
@@ -200,6 +234,10 @@ def dung_ban_tin(cfg: dict, tin_ds: list[dict], thu_muc: Path, out_mp4: Path, nh
     canh = [{"media": str(do_hoa.the_chuong("BẢN TIN TỐI", ngay_chu.upper() or ten_kenh.upper(), rong, cao, font, mau,
                                           thu_muc / "hinh" / "mo_dau.jpg")),
              "cau": mo}]   # thẻ mở đầu đã có chữ, không thêm biển chương để khỏi đè chữ
+    if _dong(cfg):
+        canh = [{"dong": {"loai": "mo_dau", "nhan": ten_kenh.upper(), "chu": f"Bản tin tối {ngay_chu}".strip(),
+                          "noi_bat": ngay_chu.split()[1:2]}, "cau": mo[:1]},
+                {"dong": {"loai": "so_lieu", "so": f"{n} tin", "nhan": "Đáng chú ý trong ngày"}, "cau": mo[1:]}]
     chuong_dau = [0]  # chỉ số câu đầu của mỗi chương
     nhan_chuong = ["Mở đầu"]
     dem = len(mo)
@@ -209,8 +247,11 @@ def dung_ban_tin(cfg: dict, tin_ds: list[dict], thu_muc: Path, out_mp4: Path, nh
         chuong_dau.append(dem)
         nhan_chuong.append(tin["tieu_de"])
         dem += sum(len(c["cau"]) for c in cs)
-    canh.append({"media": str(do_hoa.the_chuong("CẢM ƠN QUÝ VỊ", "ĐÃ THEO DÕI", rong, cao, font, mau, thu_muc / "hinh" / "ket.jpg")),
-                 "cau": ket})
+    if _dong(cfg):
+        canh.append({"dong": {"loai": "cau_lon", "hinh": "loi_noi"}, "cau": ket})
+    else:
+        canh.append({"media": str(do_hoa.the_chuong("CẢM ƠN QUÝ VỊ", "ĐÃ THEO DÕI", rong, cao, font, mau, thu_muc / "hinh" / "ket.jpg")),
+                     "cau": ket})
     chuong_dau.append(dem)
     nhan_chuong.append("Kết bản tin")
     cau = [c for cn in canh for c in cn["cau"]]
