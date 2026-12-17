@@ -233,7 +233,8 @@ def lam_gia(monkeypatch, cfg):
         for x in ("dai.mp4", "short.mp4", "thumbnail.jpg"):
             (thu_muc / x).write_bytes(b"x")
         return {"tap": tap.lay(so), "kb": kb_gia(), "so_anh": 3, "thumbnail": thu_muc / "thumbnail.jpg",
-                "dai": {"video": thu_muc / "dai.mp4", "thoi_luong": 650, "moc": [(0, "A")]}, "short": {"video": thu_muc / "short.mp4", "thoi_luong": 40}}
+                "dai": {"video": thu_muc / "dai.mp4", "thoi_luong": 650, "moc": [(0, "A")]},
+                **({"short": {"video": thu_muc / "short.mp4", "thoi_luong": 40}} if k.get("co_short", True) else {})}
     lam.hong, lam.goi = set(), goi
     monkeypatch.setattr(kenh, "lam_tap", lam)
     monkeypatch.setattr(kenh.khoa, "ha_uu_tien_tien_trinh", lambda: {})
