@@ -299,12 +299,13 @@ class PhuDeSang:
 
 def _lop_phu_de_sang(text: str, font_p: str, k: dict, t0: float, t1: float, accent) -> list:
     """Như `_lop_phu_de` nhưng mỗi đoạn biết thời điểm của từng từ."""
-    from .do_hoa_dong import thoi_gian_tu
+    from .do_hoa_dong import can_dong, thoi_gian_tu
     f = _font(font_p, k["sub_pt"])
     doan = chia_doan_phu_de(text, lambda s: _TMP.textlength(s, font=f), k["sub_maxw"])
     tu = thoi_gian_tu(text, t0, t1)
     kq, i = [], 0
     for c in doan:
+        c = can_dong(" ".join(c), f, k["sub_maxw"])      # hai dòng dài gần bằng nhau
         n = sum(len(x.split()) for x in c)
         nhom = tu[i:i + n]
         i += n
