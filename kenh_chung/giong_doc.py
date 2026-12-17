@@ -112,12 +112,41 @@ class _EN:
         return _resample(np.asarray(a, dtype=np.float32).reshape(-1), sr)
 
 
+def go_lien_ket(thu_muc_hub=None) -> int:
+    """Thay liên kết mềm trong bộ nhớ đệm Hugging Face của VieNeu bằng liên kết cứng (không tốn thêm ổ đĩa).
+
+    onnxruntime bản mới từ chối file dữ liệu ngoài nằm sau liên kết mềm ("escapes model directory")."""
+    import shutil
+    if thu_muc_hub is None:
+        from huggingface_hub import constants
+        thu_muc_hub = constants.HF_HUB_CACHE
+    n = 0
+    for mau in ("models--*VieNeu*", "models--*MOSS-Audio*"):
+        for goc in Path(thu_muc_hub).glob(mau):
+            for p in (goc / "snapshots").rglob("*"):
+                if p.is_symlink() and p.exists():
+                    that, tam = p.resolve(), p.with_name(p.name + ".tam")
+                    try:
+                        os.link(that, tam)
+                    except OSError:
+                        shutil.copy2(that, tam)
+                    os.replace(tam, p)
+                    n += 1
+    return n
+
+
 class _VI:
     ten = "vieneu"
 
     def __init__(self):
         from vieneu import Vieneu
-        self.t = Vieneu()
+        try:
+            self.t = Vieneu()
+        except Exception as e:  # noqa: BLE001
+            if "escapes model directory" not in str(e) or not go_lien_ket():
+                raise
+            log.warning("Đã sửa liên kết trong bộ nhớ đệm model VieNeu, nạp lại")
+            self.t = Vieneu()
 
     def danh_sach(self) -> list[str]:
         return [n for _, n in self.t.list_preset_voices()]
