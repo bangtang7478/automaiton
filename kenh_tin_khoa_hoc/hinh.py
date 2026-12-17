@@ -150,7 +150,7 @@ def tai_anh_bai(cfg: dict, url_anh: str, thu_muc: Path, url_bai: str) -> Path | 
             for c in r.iter_content(1 << 20):
                 f.write(c)
         with Image.open(dich) as im:
-            if max(im.size) < nguon_media.CANH_DAI_TOI_THIEU or min(im.size) < 400:
+            if max(im.size) < 500 or min(im.size) < 400:     # ảnh của chính bài: nhỏ hơn mức chung vẫn đáng dùng
                 dich.unlink(missing_ok=True)
                 return None
             rong, cao = im.size
@@ -231,7 +231,8 @@ def anh_du_sang(duong: Path) -> bool:
     if im is None:
         return False
     nho = cv2.resize(im, (160, 120), interpolation=cv2.INTER_AREA)
-    return bool(nho.std() > 14 and (nho > 38).mean() > 0.12 and (nho < 244).mean() > 0.15)
+    giua = nho[30:90, 40:120]            # ảnh thiên văn: nền đen là bình thường, miễn chủ thể ở giữa đủ sáng
+    return bool(nho.std() > 14 and ((nho > 38).mean() > 0.12 or (giua > 38).mean() > 0.12) and (nho < 244).mean() > 0.15)
 
 
 def _ngay(s: str | None):
@@ -242,9 +243,10 @@ def _ngay(s: str | None):
         return None
 
 
-_VE_TINH_CHUP = re.compile(r"(terra|aqua|landsat|suomi|noaa-|goes-)", re.I)
+_VE_TINH_CHUP = re.compile(r"(terra|aqua|landsat|suomi|noaa-|goes-|hubble|webb|chandra|roman)", re.I)
 _ANH_VE_TINH = re.compile(r"artist'?s? (concept|rendering|impression)|illustration of|(satellite|spacecraft) (is|in|at|on|being|undergo\w*) (the )?"
-                          r"(clean ?room|launch|prepar\w+|test\w*|vandenberg|processing|encapsulat\w+)|(terra|aqua|landsat[ -]?\d) (spacecraft|satellite) (launch|lifts)", re.I)
+                          r"(clean ?room|launch|prepar\w+|test\w*|vandenberg|processing|encapsulat\w+)|(terra|aqua|landsat[ -]?\d) (spacecraft|satellite) (launch|lifts)|"
+                          r"(hubble|webb|chandra|roman)( space telescope)?( \w+){0,3} (in orbit|above earth|over earth|deployed|drifts|floats|servicing)|servicing mission", re.I)
 
 
 def media_hop_le(kq: dict, tin: dict, ten: set[str] | None = None, phan_cung: set[str] | None = None,

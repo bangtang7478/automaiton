@@ -177,3 +177,7 @@ def test_anh_cu_do_ve_tinh_chup_khong_dung_cho_tin_ve_ve_tinh():
     cu = {"tieu_de": "California fire scar", "mo_ta": "Image captured by Terra over Moreno Valley", "ngay": "2013-05-01"}
     chinh_no = {"tieu_de": "Artist's concept of the Terra spacecraft", "mo_ta": "", "ngay": "1999-12-01"}
     assert not hinh.media_hop_le(cu, t) and hinh.media_hop_le(chinh_no, t)
+
+    h = tin_mau(tieu_de="NASA's Hubble Catches an Exploding Star", ngay="2026-12-16T18:00:00Z", van_ban="Hubble saw it. Hubble came back.")
+    assert not hinh.media_hop_le({"tieu_de": "Hubble's Best Image of Mars", "mo_ta": "March 1997", "ngay": "1997-03-10"}, h)
+    assert hinh.media_hop_le({"tieu_de": "Hubble Space Telescope in orbit", "mo_ta": "", "ngay": "2009-05-19"}, h)
