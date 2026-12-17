@@ -236,6 +236,11 @@ def dung_video(audio: Path, anh: list[Path], ra: Path, cfg, thoi_luong: float, t
     # 2) xếp thứ tự clip cho đủ thời lượng + ghép concat copy + mux audio
     so_clip = max(1, math.ceil(thoi_luong / giay))
     thu_tu = _xep_clip(len(clip_file), so_clip)
+    if tieu_de and len(anh) > 1:
+        from .thumbnail import chon_anh_bia
+        dep = anh.index(Path(chon_anh_bia(anh)))     # ảnh đẹp nhất (cũng là ảnh thumbnail) mở đầu video
+        dau0 = thu_tu[0]
+        thu_tu = [dep if i == dau0 else dau0 if i == dep else i for i in thu_tu]
     _, c = _so_khung(v, giay)
     giao = {}
     for x, y in zip(thu_tu, thu_tu[1:]):
