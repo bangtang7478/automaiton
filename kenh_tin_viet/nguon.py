@@ -161,6 +161,44 @@ def tim_nguon(ma: str) -> dict:
     raise KeyError(ma)
 
 
+def _la_menu(txt: str) -> bool:
+    """Văn bản thực ra là menu/danh sách liên kết: quá nửa số dòng là dòng cụt."""
+    dong = [d.strip() for d in txt.splitlines() if d.strip()]
+    return len(dong) >= 12 and sum(len(d) < 40 for d in dong) > 0.6 * len(dong)
+
+
+def boc_bai(html: str) -> str:
+    """Sapo + thân bài lấy đúng khung nội dung mà các báo (Báo Chính phủ, VTV, Tuổi Trẻ...) đánh dấu; rỗng nếu không có khung."""
+    from lxml import html as lx
+    goc = lx.fromstring(html)
+
+    def lay(q):
+        for e in goc.xpath(q):
+            for rac in e.xpath(".//script|.//style|.//figcaption|.//*[contains(@class,'VCSortableInPreviewMode')]"):
+                rac.drop_tree()
+            ca = " ".join(e.text_content().split())
+            txt = "\n".join(d for d in (" ".join(p.text_content().split()) for p in e.xpath(".//p")) if d)
+            if len(txt) < 0.7 * len(ca):     # có bài để chữ trần trong khung, không bọc thẻ <p>
+                txt = ca
+            if len(txt) > 60:
+                return txt
+        return ""
+    than = lay('//*[@data-role="content"]') or lay('//*[contains(concat(" ",@class," ")," detail-content ")]')
+    if not than:
+        return ""
+    sapo = lay('//*[@data-role="sapo"]') or lay('//*[contains(concat(" ",@class," ")," detail-sapo ")]')
+    return (sapo + "\n" + than).strip() if sapo and sapo[:60] not in than else than
+
+
 def noi_dung_bai(url: str, cfg: dict | None = None) -> str:
-    """Văn bản bài báo (trafilatura qua kenh_chung.rss); lỗi thì ném ngoại lệ để bên gọi bỏ tin."""
-    return _rss.noi_dung_bai(url, cfg)
+    """Văn bản bài báo; lỗi thì ném ngoại lệ để bên gọi bỏ tin.
+
+    Ưu tiên khung nội dung của báo. trafilatura từng lấy nhầm menu tỉnh thành ở bài ngắn của Báo Chính phủ, nên kết quả
+    trông như menu thì bị loại, không đưa vào viết kịch bản."""
+    r = requests.get(url, headers=_ua(cfg), timeout=30)
+    r.raise_for_status()
+    r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else "utf-8"
+    txt = boc_bai(r.text) or _rss.noi_dung_bai(url, cfg, html_san=r.text)
+    if _la_menu(txt):
+        raise ValueError("không bóc được thân bài (chỉ thấy menu)")
+    return txt[:12000]

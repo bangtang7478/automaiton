@@ -167,6 +167,11 @@ def tin_chinh(cum: list[dict]) -> dict:
     return sorted(cum, key=lambda t: (t["loai"] != "co_quan", t["ngay"]))[0]
 
 
+# Tin lễ tân: đúng nhưng ít giá trị với người xem Short (điện mừng, tiếp khách, dự hội nghị...)
+_LE_TAN = re.compile(r"^(Điện mừng|Điện chia buồn|Chúc mừng)|(?<!\w)(điện mừng|tiếp (Tổng Giám đốc|Đại sứ|Chủ tịch|Bộ trưởng|đoàn)|"
+                     r"dự (hội nghị|lễ|phiên)|thăm và chúc|trao quà|gặp mặt)(?!\w)", re.I)
+
+
 def cham_diem(cum: list[dict], bay_gio: datetime | None = None) -> float:
     bay_gio = bay_gio or datetime.now(timezone.utc)
     chinh = tin_chinh(cum)
@@ -183,6 +188,8 @@ def cham_diem(cum: list[dict], bay_gio: datetime | None = None) -> float:
     tuoi_h = (bay_gio - datetime.strptime(max(t["ngay"] for t in cum), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
               ).total_seconds() / 3600
     d += max(0.0, 2.0 - tuoi_h / 6)
+    if _LE_TAN.search(chinh["tieu_de"]):
+        d -= 6.0
     return round(d, 2)
 
 

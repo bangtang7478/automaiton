@@ -62,3 +62,10 @@ def test_diem_tin_nong_cao_hon_tin_thuong():
     nong = tg("baochinhphu", tieu_de="Bão số 9 đổ bộ miền Trung, hàng nghìn hộ dân phải sơ tán khẩn cấp")
     thuong = tg("vtv", tieu_de="Khai mạc triển lãm ảnh về di sản văn hóa ở Hà Nội", nguon_ten="VTV", doc="VTV")
     assert loc_tin.cham_diem([nong], BAY) >= 11 > loc_tin.cham_diem([thuong], BAY)   # ngưỡng Short trong cau_hinh.toml
+
+
+def test_tin_le_tan_diem_thap_hon():
+    bay = datetime(2026, 12, 17, 6, tzinfo=timezone.utc)
+    t = lambda td: [{"tieu_de": td, "tom_tat": "", "loai": "co_quan", "ma_nguon": "x", "ngay": "2026-12-17T05:00:00Z", "url": "u"}]
+    from kenh_tin_viet import loc_tin as lt
+    assert lt.cham_diem(t("Điện mừng kỷ niệm Quốc khánh Vương quốc Bhutan"), bay) < 0 < lt.cham_diem(t("Nghệ An hỗ trợ tái định cư"), bay)

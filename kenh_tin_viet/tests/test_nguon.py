@@ -60,3 +60,13 @@ def test_nguon_vov_vnexpress_tat_va_ghi_chu():
     co_quan = {n["ma"] for n in nguon.NGUON if n["loai"] == "co_quan"}
     assert co_quan == {"baochinhphu", "vietnamplus", "vtv", "nhandan", "vov"}
     assert {n["ma"] for n in nguon.NGUON if n["loai"] == "bao_lon"} == {"tuoitre", "thanhnien", "dantri", "vnexpress"}
+
+
+def test_boc_bai_lay_than_bai_khong_lay_menu():
+    menu = "".join(f"<li>- Tỉnh {i}</li>" for i in range(40))
+    html = (f"<html><body><ul>{menu}</ul><h2 data-role='sapo'>(Chinhphu.vn) - Việt Nam viện trợ khẩn cấp 50.000 USD cho người dân vùng động đất ở Panama.</h2>"
+            "<div data-role='content'><p>Trận động đất có độ lớn 7,5 xảy ra vào trưa 9/10 theo giờ địa phương.</p></div></body></html>")
+    txt = nguon.boc_bai(html)
+    assert "50.000 USD" in txt and "7,5" in txt and "Tỉnh 3" not in txt
+    assert nguon._la_menu("\n".join(f"- Tỉnh {i}" for i in range(30))) and not nguon._la_menu(txt)
+    assert nguon.boc_bai("<html><body><p>abc</p></body></html>") == ""
