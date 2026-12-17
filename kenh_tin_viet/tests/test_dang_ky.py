@@ -15,7 +15,7 @@ def test_cau_hinh_theo_yeu_cau():
     assert cfg["lich"]["giu_khoa_uu_tien"] is True
     assert cfg["tin"]["gio_toi_da"] == 24 and cfg["tin"]["short_toi_da_moi_ngay"] == 4
     assert cfg["tin"]["gio_gom_dem"] == "06:30" and cfg["tin"]["tin_dai_toi_thieu"] == 3
-    assert cfg["youtube"]["gio_dang"] == ["20:00"]
+    assert cfg["youtube"]["gio_dang"] == ["19:00"]
     assert cfg["kich_ban"]["so_lan_viet_lai"] == 2
 
 
@@ -23,7 +23,7 @@ def test_lich_systemd():
     cfg = dang_ky.doc_cau_hinh("tin_viet")
     san = lich.on_calendar(cfg, "san-tin")[0]
     assert "06..23:00,30:00" in san and "Asia/Ho_Chi_Minh" in san
-    assert lich.on_calendar(cfg, "dung-nen") == ["OnCalendar=*-*-* 18:30:00 Asia/Ho_Chi_Minh"]
+    assert lich.on_calendar(cfg, "dung-nen") == ["OnCalendar=*-*-* 17:15:00 Asia/Ho_Chi_Minh"]
     don_vi = lich.sinh_don_vi(cfg, repo="/srv/kenh", python="/srv/kenh/.venv/bin/python")
     assert {"kenh-tin_viet-san-tin.timer", "kenh-tin_viet-dung-nen.service", "kenh-tin_viet-dang.timer"} <= set(don_vi)
     assert "Nice=19" in don_vi["kenh-tin_viet-dung-nen.service"]

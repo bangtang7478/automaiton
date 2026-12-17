@@ -4,7 +4,7 @@ Luồng:
 - san_tin (mỗi 30 phút 06:00-23:00, giữ khoá ưu tiên): đọc feed -> lọc -> gom cụm -> quy tắc nguồn -> chống trùng ->
   nạp kho ứng viên; tin nóng thì viết kịch bản (Ollama + kiểm định) và dựng Short (tối đa 4/ngày). Tin xuất hiện trong
   đêm (23:00-06:00) được gom ở lần chạy đầu tiên lúc 06:00 và hẹn đăng 06:30.
-- dung_nen (18:30): chọn 3-5 tin trong 24 giờ qua từ kho, dựng bản tin ngang có chương, hẹn đăng 20:00; < 3 tin thì bỏ.
+- dung_nen (17:15): chọn 3-5 tin trong 24 giờ qua từ kho, dựng bản tin ngang có chương, hẹn đăng 19:00; < 3 tin thì bỏ.
 """
 from __future__ import annotations
 
@@ -279,7 +279,7 @@ def chon_cho_ban_tin(cfg: dict, kho: dict, bay: datetime) -> list[dict]:
 
 
 def dung_nen(cfg: dict, bay: datetime | None = None, sinh=None, nhuong=khoa.nhuong_uu_tien) -> dict | None:
-    """Dựng bản tin dài (18:30 -> 19:45), hẹn đăng 20:00. Ít hơn `tin_dai_toi_thieu` tin thì không làm."""
+    """Dựng bản tin dài (17:15 -> 18:30), hẹn đăng 19:00. Ít hơn `tin_dai_toi_thieu` tin thì không làm."""
     bay = (bay or bay_gio(cfg)).astimezone(TZ)
     t = cfg["tin"]
     tt = trang_thai.mo(cfg)
@@ -291,14 +291,15 @@ def dung_nen(cfg: dict, bay: datetime | None = None, sinh=None, nhuong=khoa.nhuo
     if len(ung) < t["tin_dai_toi_thieu"]:
         log.info("Chỉ có %d tin (< %d), không làm bản tin dài", len(ung), t["tin_dai_toi_thieu"])
         return None
-    han_chot = bay.replace(hour=19, minute=45, second=0, microsecond=0)  # sau mốc này chỉ dựng với tin đã viết
+    h, m = _hm(t["han_chot_viet"])
+    han_chot = bay.replace(hour=h, minute=m, second=0, microsecond=0)  # sau mốc này chỉ dựng với tin đã viết
     kb_ds = []
     for u in ung:
         if len(kb_ds) >= t["tin_dai_toi_da"]:
             break
         nhuong()
         if bay_gio(cfg) > han_chot and len(kb_ds) >= t["tin_dai_toi_thieu"]:
-            log.warning("Quá 19:45, dừng viết thêm tin, dựng với số tin đã có")
+            log.warning("Quá %s, dừng viết thêm tin, dựng với số tin đã có", t["han_chot_viet"])
             break
         with ollama.ollama(cfg):
             tin_kb = viet_tin(cfg, u, "dai", sinh=sinh, nam=bay.year)

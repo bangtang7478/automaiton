@@ -2,7 +2,7 @@
 Description=Hen gio: Kenh tin_viet: dung video nen
 
 [Timer]
-OnCalendar=*-*-* 18:30:00 Asia/Ho_Chi_Minh
+OnCalendar=*-*-* 17:15:00 Asia/Ho_Chi_Minh
 Persistent=true
 AccuracySec=30s
 

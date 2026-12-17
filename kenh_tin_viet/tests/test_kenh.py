@@ -45,8 +45,8 @@ def gia(monkeypatch):
     monkeypatch.setattr(dung.dung_video, "dung", dung_fake)
     monkeypatch.setattr(dung, "anh_dia_danh", lambda *a, **k: None)
     hop["sinh"] = lambda p, h: van_ban_llm(cau_dai())
-    hop["gio"] = [bay(18, 40)]
-    monkeypatch.setattr(kenh, "bay_gio", lambda cfg=None: hop["gio"][0])   # đồng hồ giả (mốc 19:45 không phụ thuộc giờ máy)
+    hop["gio"] = [bay(17, 30)]
+    monkeypatch.setattr(kenh, "bay_gio", lambda cfg=None: hop["gio"][0])   # đồng hồ giả (hạn viết 18:15 không phụ thuộc giờ máy)
     return hop
 
 
@@ -137,13 +137,13 @@ def test_dung_nen_it_hon_3_tin_khong_lam(cfg, gia):
     assert trang_thai.mo(cfg).hang_doi() == []
 
 
-def test_dung_nen_ban_tin_dai_hen_20h(cfg, gia):
+def test_dung_nen_ban_tin_dai_hen_19h(cfg, gia):
     nap_tin(gia, 4, (9, 0))
     kenh.san_tin(cfg, bay(9, 0), sinh=lambda p, h: "(hỏng)")                   # nạp kho, không làm Short
     kq = kenh.dung_nen(cfg, bay(18, 30), sinh=gia["sinh"], nhuong=lambda: True)
     assert kq and kq["so_tin"] == 4
     h = [x for x in trang_thai.mo(cfg).hang_doi() if x["loai"] == "ban_tin_dai"][0]
-    assert h["gio_dang"] == "2026-12-11T13:00:00Z"                              # 20:00 giờ VN
+    assert h["gio_dang"] == "2026-12-11T12:00:00Z"                              # 19:00 giờ VN
     assert "Mục lục:" in h["mo_ta"] and "00:00 Mở đầu" in h["mo_ta"] and "http" not in h["mo_ta"]
     khung, canh = gia["goi_dung"][-1]
     assert khung == "dai" and sum("tieu_de_chuong" in c for c in canh) == 4  # mỗi tin một biển chương (thẻ mở đầu tự có chữ)
@@ -167,9 +167,9 @@ def test_lam_thu_khong_ghi_hang_doi(cfg, gia, tmp_path, monkeypatch):
     assert p and p.exists() and trang_thai.mo(cfg).hang_doi() == []
 
 
-def test_qua_19h45_dung_viet_them_nhung_van_dung_voi_tin_da_co(cfg, gia):
+def test_qua_han_viet_dung_viet_them_nhung_van_dung_voi_tin_da_co(cfg, gia):
     nap_tin(gia, 5, (9, 0))
     kenh.san_tin(cfg, bay(9, 0), sinh=lambda p, h: "(hỏng)")
-    gia["gio"][0] = bay(19, 50)                      # đã quá hạn viết
+    gia["gio"][0] = bay(18, 20)                      # đã quá hạn viết
     kq = kenh.dung_nen(cfg, bay(18, 30), sinh=gia["sinh"], nhuong=lambda: True)
     assert kq and kq["so_tin"] == 3                  # đủ tối thiểu 3 thì dựng ngay, không viết thêm tin thứ 4, 5
