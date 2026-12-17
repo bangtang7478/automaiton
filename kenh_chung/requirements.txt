@@ -6,6 +6,7 @@ Pillow>=10.0
 opencv-python-headless>=4.9
 kokoro-onnx>=0.4
 vieneu>=3.8
+tokenizers<1                  # bản 1.0 bỏ hàm mà VieNeu đang dùng
 feedparser>=6.0
 trafilatura>=1.12
 google-api-python-client>=2.100
