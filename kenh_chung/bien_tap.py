@@ -19,7 +19,7 @@ TU_HINH = [
     ("nguyen_tu", "hạt nhân, nguyên tử, atom, particle, molecule, chemical, physics, material, materials"),
     ("may_bay", "sân bay, hàng không, máy bay, chuyến bay, airport, aircraft, flight, airplane"),
     ("tau", "cảng, tàu, hàng hải, ngư dân, port, ship, vessel"),
-    ("duong", "cao tốc, quốc lộ, đường bộ, giao thông, đường sắt, cầu, metro, tuyến đường, highway, road"),
+    ("duong", "cao tốc, quốc lộ, đường bộ, giao thông, đường sắt, cầu vượt, cây cầu, xây cầu, dự án cầu, metro, tuyến đường, highway, road"),
     ("y_te", "y tế, bệnh, sức khoẻ, sức khỏe, vắc xin, thuốc, health, medical, disease"),
     ("truong", "học sinh, sinh viên, giáo dục, trường, đào tạo, tuyển sinh, student, students, education, university"),
     ("tien", "tỷ đồng, triệu đồng, đồng, lương, giá, vay, ngân hàng, lãi suất, thuế, ngân sách, usd, cost, budget, funding"),
