@@ -173,7 +173,8 @@ _PHAN_CUNG = re.compile(
     r"Ingenuity|Dragonfly|Artemis II|Astrobee|Canadarm2|OSIRIS-APEX|Terra|Aqua|Landsat \d|Roman Space Telescope)\b", re.I)
 # buổi lễ, chân dung, họp báo: đúng ngày, đúng nơi nhưng không minh hoạ cho nội dung khoa học
 _LE_LAT = re.compile(r"\b(sign(s|ed|ing)? (an? |the )?(agreement|memorandum|certificate)|agreement|ceremony|ribbon|award(s|ed)?|administrator|director|"
-                     r"poses?|portrait|visit(s|ed|ing)?|tour(s|ed)?|handshake|certificate|employees?|students?|guests?|senator|congress\w*|briefing|panel)\b", re.I)
+                     r"poses?|portrait|visit(s|ed|ing)?|tour(s|ed)?|handshake|certificate|employees?|students?|guests?|senator|congress\w*|briefing|panel|"
+                     r"team members?|members of|crowd|gather(s|ed)?|celebrat\w+|cheer\w*|look on|watch(es|ing)? (the|from))\b", re.I)
 _CO_CHU_SAN = re.compile(r"\b(interview|sound ?bites?|b-?roll|talks?|explains?|says|meteorologist|scientist|astronaut .{0,20}(says|answers)|"
                          r"reel|ask ?nasa|host|presenter|speaks?|photograph(s|er)?|credits?)\b", re.I)
 _TU_KHONG_PHAI_TEN = {"The", "A", "An", "In", "On", "At", "NASA", "NOAA", "USGS", "December", "November", "January", "February",
