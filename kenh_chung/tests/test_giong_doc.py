@@ -60,3 +60,14 @@ def test_doc_vi_thuc(tmp_path):
     except Exception as e:  # model VieNeu chưa có / không có mạng
         pytest.skip(f"VieNeu không dùng được: {e!r}"[:200])
     assert len(tg) == 2 and tg[1]["end"] > tg[1]["start"] > tg[0]["end"]
+
+
+def test_go_lien_ket_mem_thanh_file_that(tmp_path):
+    from kenh_chung import giong_doc
+    (tmp_path / "blobs").mkdir()
+    (tmp_path / "blobs" / "a").write_text("x")
+    d = tmp_path / "models--x--VieNeu-TTS" / "snapshots" / "1"
+    d.mkdir(parents=True)
+    (d / "m.data").symlink_to(tmp_path / "blobs" / "a")
+    assert giong_doc.go_lien_ket(tmp_path) == 1 and giong_doc.go_lien_ket(tmp_path) == 0
+    assert not (d / "m.data").is_symlink() and (d / "m.data").read_text() == "x"
