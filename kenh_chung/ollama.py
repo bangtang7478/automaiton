@@ -99,7 +99,7 @@ def ollama(cfg: dict):
 
 
 def sinh(cfg: dict, prompt: str, he_thong: str | None = None, *, json_mode: bool = False,
-         nhiet_do: float | None = None, toi_da_token: int | None = None) -> str | dict:
+         nhiet_do: float | None = None, toi_da_token: int | None = None, luoc_do: dict | None = None) -> str | dict:
     """Gọi /api/generate. `json_mode=True` thì trả về dict đã parse (ném ValueError nếu không phải JSON).
     Phải gọi trong `with ollama(cfg):`."""
     if che_do_gia():
@@ -113,7 +113,7 @@ def sinh(cfg: dict, prompt: str, he_thong: str | None = None, *, json_mode: bool
     if he_thong:
         body["system"] = he_thong
     if json_mode:
-        body["format"] = "json"
+        body["format"] = luoc_do or "json"            # lược đồ JSON buộc mô hình trả đủ trường, đủ số phần tử
     for lan in range(3):
         try:
             r = requests.post(oc["url"].rstrip("/") + "/api/generate", json=body, timeout=oc.get("thoi_gian_cho_giay", 900))

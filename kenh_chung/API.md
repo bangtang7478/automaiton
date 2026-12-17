@@ -31,7 +31,7 @@ Cảnh: `{"media": ảnh|clip(.mp4/.mov/.webm...), "cau": [str,...] (bắt buộ
 - `gom_cau(canh) -> list[str]`; `uoc_luong_thoi_gian(cau, lang) -> list[dict]` (không cần giọng); `la_clip(path)`.
 Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["font"]`; `cfg["video"]["fps"|"crf"|"preset"|"phu_de"|"am_luong_nhac_db"]`.
 
-- Cảnh đồ hoạ động: thay `media` bằng `"dong": {"loai": "mo_dau"|"so_lieu"|"ban_do"|"cau_lon", ...}` (trường của từng loại xem đầu `do_hoa_dong.py`). Cấu hình `[phong_cach]` bật/tắt từng kiểu.
+- Cảnh đồ hoạ động: thay `media` bằng `"dong": {"loai": "mo_dau"|"so_lieu"|"ban_do"|"cau_lon"|"moc_nam", ...}` (trường của từng loại xem đầu `do_hoa_dong.py`). Cấu hình `[phong_cach]` bật/tắt từng kiểu.
 
 ## bien_tap (chọn hình theo lời)
 - `ke_hoach(cau, tieu_de, nhan, *, tim_so=None, tim_ban_do=None, nen=None, mo_dau=True) -> list[cảnh]` — mỗi câu một cảnh động; `tim_so(cau) -> (số, nhãn)|None`, `tim_ban_do(cau) -> {"anh","diem","ten"}|None`.
@@ -49,7 +49,7 @@ Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["f
 - `dang_nhap(cfg)` (cổng tự chọn 8080/8085/8090/8765/9080, in lệnh `ssh -L`); `lay_dich_vu(cfg)` (ném `ChuaDangNhap`).
 - `dang(cfg, video, thumbnail, tieu_de, mo_ta, the, gio_dang: datetime|None=None, *, thu_muc_dang_tay=None, xoa_them=None, kiem_tra_duyet=True) -> {"trang_thai": "da_dang"|"dang_tay", "video_id", "dang_tay_txt"}` — đã duyệt: tải lên (hẹn giờ publishAt nếu có `gio_dang` và `hen_gio`), xoá file cục bộ khi thành công; chưa duyệt: ghi `dang_tay.txt` cạnh video, giữ file. Có thể ném `LoiHanMuc`.
 - `tai_len(cfg, video, thumbnail, tieu_de, mo_ta, the, gio_dang=None, *, rieng_tu=None, danh_muc=None, ngon_ngu=None) -> video_id`
-- `gio_dang_ke_tiep(cfg, gio=None, bay_gio=None, cach_toi_thieu_phut=20, bo_qua=None) -> datetime|None` (giờ VN từ `cfg["youtube"]["gio_dang"]`; rỗng -> None = đăng ngay); `gio_vn(cfg, "YYYY-MM-DD", "HH:MM") -> datetime`; `rfc3339_utc(dt)`.
+- `gio_dang_ke_tiep(cfg, gio=None, bay_gio=None, cach_toi_thieu_phut=20, bo_qua=None) -> datetime|None` (từ `cfg["youtube"]["gio_dang"]` theo `mui_gio`, tự đổi giờ mùa hè; rỗng -> None = đăng ngay); `gio_vn(cfg, "YYYY-MM-DD", "HH:MM") -> datetime`; `rfc3339_utc(dt)`.
 - `da_duoc_duyet(cfg, tu_kiem_tra=True) -> bool`; `kiem_tra_da_duyet(cfg) -> bool|None` (tải thử 3 giây rồi xoá); `ghi_nhan_duyet(cfg, kq)`; `doc_kiem_duyet(cfg) -> dict`.
 - `dang_hang_doi(cfg, tt=None) -> {"da_dang","dang_tay","loi","dung_vi_han_muc"}`; `xac_nhan_dang_tay(cfg, id_hang_doi)`; `dat_thumbnail(yt, video_id, path)`; `xoa_file_cuc_bo(*paths)`; `tieu_de_da_co_tren_kenh(cfg) -> set[str]`; `thu_lai(ham, ten)`.
 
@@ -67,7 +67,7 @@ Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["f
 
 ## ollama
 - `with ollama.ollama(cfg) as url:` bật `ollama serve` nếu chưa chạy, tắt khi thoát (nếu `tu_bat_tat`); tự `pull` model nếu thiếu.
-- `sinh(cfg, prompt, he_thong=None, *, json_mode=False, nhiet_do=None, toi_da_token=None) -> str|dict`; `sinh_json(cfg, prompt, he_thong=None, *, so_lan_thu=3, **kw) -> dict`; `parse_json(txt)`.
+- `sinh(cfg, prompt, he_thong=None, *, json_mode=False, nhiet_do=None, toi_da_token=None, luoc_do=None) -> str|dict` (`luoc_do`: lược đồ JSON buộc đủ trường/số phần tử); `sinh_json(cfg, prompt, he_thong=None, *, so_lan_thu=3, **kw) -> dict`; `parse_json(txt)`.
 - Giả lập: `KENH_LLM_GIA=1` (không cần Ollama). Trả về hàng đợi từ `ollama.dat_phan_hoi_gia([dict|str|hàm])`, hoặc `KENH_LLM_GIA_TRA`, hoặc mặc định `{"gia": True}` / `"(văn bản giả)"`.
 
 ## kiem_dinh
@@ -76,6 +76,7 @@ Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["f
 ## nguon_media (chỉ PD/CC0; nguồn lưu `du_lieu/<ma>/nguon_noi_bo/`)
 - `tim_nasa(tu_khoa, loai="image"|"video", so_luong=10, cfg=None) -> list[dict]`; `chon_ban_nasa(kq, cfg)` (video: ~large > ~orig > ~medium; ảnh: ~orig > ~large > ~medium; bỏ bản quá nặng).
 - `tim_wikimedia(tu_khoa, so_luong=10, cfg=None, rong_thumb=1920) -> list[dict]` (loại giấy phép khác PD/CC0).
+- `tim_met(tu_khoa, so_luong=6, cfg=None)`, `tim_cleveland(...)` -> như trên: hiện vật CC0 của The Met và Cleveland Museum of Art.
 - `loc_anh_nho(ds, toi_thieu=800)`; `tai(kq, thu_muc, cfg) -> Path|None` (None nếu ảnh < 800px cạnh dài); `tim_va_tai(cfg, tu_khoa, thu_muc, so_luong=3, loai="image", nguon=("nasa","wikimedia")) -> list[Path]`; `http_get(url, cfg, ...)` (User-Agent có `chung.email_lien_he`, tôn trọng 429 Retry-After).
 
 ## rss

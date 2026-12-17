@@ -194,3 +194,11 @@ def test_xac_nhan_dang_tay(cfg, file_video):
     tt.doi_trang_thai(i, "dang_tay")
     youtube.xac_nhan_dang_tay(cfg, i, tt)
     assert not v.exists() and tt.hang_doi()[0]["video_id"] == "dang-tay"
+
+
+def test_gio_new_york_tu_doi_mua(cfg):
+    cfg["youtube"].update(mui_gio="America/New_York", gio_dang=["08:30", "14:30"])
+    dong = youtube.gio_dang_ke_tiep(cfg, bay_gio=datetime(2026, 12, 18, 15, 0, tzinfo=VN))
+    he = youtube.gio_dang_ke_tiep(cfg, bay_gio=datetime(2027, 7, 1, 15, 0, tzinfo=VN))
+    assert youtube.rfc3339_utc(dong) == "2026-12-18T13:30:00.000Z" and youtube.rfc3339_utc(he) == "2027-07-01T12:30:00.000Z"
+    assert youtube.chu_gio(cfg, dong) == "18/12/2026 20:30 (giờ VN) = 08:30 New York"

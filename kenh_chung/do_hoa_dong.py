@@ -6,6 +6,7 @@ Cảnh trong `dung_video.dung` có thêm khoá "dong" (dict) thì được vẽ 
     {"loai": "so_lieu",  "so": "hơn 182 tỷ đồng", "nhan": "Tổng mức đầu tư"}
     {"loai": "ban_do",   "anh": "ban_do.png", "diem": [x, y], "ten": "Gia Lai", "zoom": 2.4}
     {"loai": "cau_lon",  "hinh": "tai_lieu"}        # cả câu đọc hiện lớn, sáng dần theo giọng, kèm hình vẽ nét
+    {"loai": "moc_nam",  "nam": "1274 BC", "cac": ["1650 BC", "1274 BC", "1258 BC"], "vi_tri": 1}   # năm lớn + thước các mốc của video
     + tuỳ chọn "nen": "dong_muc" | "luoi" | "cot" | "cheo" | "sao"
 
 Các cảnh động liền nhau dùng chung một nền trôi liên tục, chỉ nội dung thay đổi, nên không có vết cắt.
@@ -20,7 +21,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-LOAI = ("mo_dau", "so_lieu", "ban_do", "cau_lon")
+LOAI = ("mo_dau", "so_lieu", "ban_do", "cau_lon", "moc_nam")
 BO_CUC = {
     "short": dict(W=1080, H=1920, cx=540, cy=800, maxw=900, cao=820),
     "dai": dict(W=1920, H=1080, cx=960, cy=440, maxw=1500, cao=640),
@@ -598,7 +599,57 @@ class CauLon(_Co):
                 dat(fr, sang, x, yy - 4 * math.sin(math.pi * s), s * vao * ra)
 
 
-LOP_CANH = {"mo_dau": MoDau, "so_lieu": SoLieu, "ban_do": BanDo, "cau_lon": CauLon}
+class MocNam(_Co):
+    """Năm hiện lớn, con trỏ trượt trên thước mốc từ mốc trước tới mốc này. Các mốc cách đều (thứ tự, không phải tỉ lệ thời gian)."""
+
+    def chuan_bi(self):
+        b, s = self.b, self.spec
+        m = re.match(r"([\d,]+(?:st|nd|rd|th)?)\s*(.*)$", str(s["nam"]))
+        so, sau = (m.group(1), m.group(2)) if m else (str(s["nam"]), "")
+        for pt in range(330 if self.khung == "short" else 300, 90, -6):
+            f = _f(self.font, pt)
+            if _D.textlength(so, font=f) <= b["maxw"]:
+                break
+        self.pt, self.l_so = pt, lop_chu(so, f, self.nhan)
+        self.l_sau = lop_chu(sau, _f(self.font, 92), self.chu) if sau else None
+        self.cac = [str(x) for x in s.get("cac") or [s["nam"]]]
+        self.vt = max(0, min(int(s.get("vi_tri", 0)), len(self.cac) - 1))
+        fn = _f(self.font, 34)
+        self.l_truoc = lop_chu(self.cac[self.vt - 1], fn, (176, 190, 205)) if self.vt else None
+        n = max(len(self.cac), 2)
+        self.x = [b["cx"] - b["maxw"] / 2 + b["maxw"] * i / (n - 1) for i in range(n)]
+        cao = int(pt * 1.1) + (130 if sau else 20) + 120
+        self.y = b["cy"] - cao // 2
+        self.yt = self.y + int(pt * 1.1) + (130 if sau else 20) + 60
+
+    def su_kien(self):
+        return [(self.t0 + 0.1, "luot"), (self.t0 + 0.75, "bat")]
+
+    def ve(self, fr, lt, ra):
+        b, dy = self.b, (1 - ra) * 90
+        p = ra_nhanh((lt + 0.05) / 0.5)
+        dat(fr, self.l_so, b["cx"] - (self.l_so.w - 20) / 2 + (1 - p) * 160, self.y - self.pt * 0.14 - dy, min(1.0, p * 1.3) * ra)
+        if self.l_sau:
+            q = ra_nhanh((lt - 0.15) / 0.45)
+            dat(fr, self.l_sau, b["cx"] - (self.l_sau.w - 20) / 2 + (1 - q) * 100, self.y + self.pt * 1.1 - dy, q * ra)
+        if ra < 0.5:
+            return
+        y = int(self.yt - dy)
+        mo = tuple(int(c * 0.45 + 70) for c in self.toi[::-1])
+        cv2.line(fr, (int(self.x[0]), y), (int(self.x[-1]), y), mo, 4, cv2.LINE_AA)
+        dau = self.x[self.vt - 1] if self.vt else self.x[0]
+        x = dau + (self.x[self.vt] - dau) * vao_ra((lt - 0.1) / 0.8)
+        cv2.line(fr, (int(self.x[0]), y), (int(x), y), self.nhan[::-1], 7, cv2.LINE_AA)
+        for i, xi in enumerate(self.x[:len(self.cac)]):
+            cv2.circle(fr, (int(xi), y), 9, self.nhan[::-1] if xi <= x + 1 else mo, -1, cv2.LINE_AA)
+        cv2.circle(fr, (int(x * 16), y * 16), 19 * 16, (255, 255, 255), -1, cv2.LINE_AA, 4)
+        cv2.circle(fr, (int(x * 16), y * 16), 12 * 16, self.nhan[::-1], -1, cv2.LINE_AA, 4)
+        if self.l_truoc:
+            tx = kep(self.x[self.vt - 1] - self.l_truoc.w / 2, 30, b["W"] - self.l_truoc.w - 30)
+            dat(fr, self.l_truoc, tx + 10, y + 28, ra)
+
+
+LOP_CANH = {"moc_nam": MocNam, "mo_dau": MoDau, "so_lieu": SoLieu, "ban_do": BanDo, "cau_lon": CauLon}
 
 
 def tao_canh(spec: dict, t0: float, t1: float, khung: str, cfg: dict, tg: list[dict], kho_nen: dict, font_p: str):
