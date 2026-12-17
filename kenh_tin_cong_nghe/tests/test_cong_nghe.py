@@ -280,4 +280,4 @@ def test_dung_that_short_va_ban_tong_hop(cfg, tmp_path, can_kokoro):
 def test_dang_ky_lich():
     assert dang_ky.nap("tin_cong_nghe") is kenh
     dv = lich.sinh_don_vi(cau_hinh.doc("kenh_tin_cong_nghe"))
-    assert any("san-tin.timer" in k for k in dv) and any("05:00:00 America/New_York" in v for k, v in dv.items() if k.endswith("dung-nen.timer"))
+    assert any("san-tin.timer" in k for k in dv) and any("03:00:00 America/New_York" in v for k, v in dv.items() if k.endswith("dung-nen.timer"))

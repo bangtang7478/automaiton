@@ -44,7 +44,7 @@ san_tin_moi_phut = 30
 san_tin_tu_gio = 0
 san_tin_den_gio = 23
 dung_nen_bat = true
-dung_nen_luc = "05:00"      # dựng bản tổng hợp rồi tải lên, hẹn 08:15
+dung_nen_luc = "03:00"      # cần 1-2 giờ; xong trước khi Tin Việt dựng (17:15 giờ VN), hẹn 08:15
 dang_bat = true
 dang_moi_phut = 15
 
