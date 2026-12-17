@@ -53,3 +53,24 @@ def test_that_goi_http(cfg, monkeypatch):
     assert ollama.sinh(cfg, "p", "sys", json_mode=True) == {"x": 1}
     assert gui["url"].endswith("/api/generate") and gui["body"]["format"] == "json" and gui["body"]["system"] == "sys"
     assert gui["body"]["stream"] is False
+
+
+def test_thu_lai_khi_ollama_loi_500(cfg, monkeypatch):
+    import requests
+    from kenh_chung import ollama
+    monkeypatch.setenv("KENH_LLM_GIA", "0")
+    monkeypatch.setattr(ollama.time, "sleep", lambda s: None)
+    goi = []
+
+    class R:
+        def __init__(self, ma):
+            self.status_code = ma
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise requests.HTTPError("lỗi", response=self)
+
+        def json(self):
+            return {"response": "xong"}
+    monkeypatch.setattr(ollama.requests, "post", lambda *a, **k: goi.append(1) or R(500 if len(goi) < 2 else 200))
+    assert ollama.sinh(cfg, "x") == "xong" and len(goi) == 2
