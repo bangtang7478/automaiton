@@ -105,7 +105,7 @@ def ke_hoach(cau: list[str], tieu_de: str, nhan: str, *, tim_so: Callable | None
         truoc = [x["dong"]["loai"] for x in canh[-2:]]
         d = None
         if i == 0 and mo_dau:
-            d = {"loai": "mo_dau", "nhan": nhan, "chu": tieu_de, "noi_bat": tu_noi_bat(tieu_de)}
+            d = {"loai": "mo_dau", "nhan": nhan, "chu": tieu_de, "noi_bat": tu_noi_bat(tieu_de), "hinh": hinh_chinh}
         if d is None and tim_ban_do and len(c.split()) >= 7:
             b = tim_ban_do(c)
             if b and b["ten"] not in da_dia:

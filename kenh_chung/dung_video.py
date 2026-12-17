@@ -21,6 +21,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -96,6 +97,20 @@ def chia_doan_phu_de(text: str, do_dai, maxw: int, so_dong: int = 2) -> list[lis
         tam = _ngat_dong_ham(chuoi, do_dai, maxw)
         return len(tam) <= so_dong
 
+    def diem_cat(tu: list[str]) -> int:
+        """Chỗ cắt một cụm quá dài: gần giữa nhất mà phần đầu vừa khung; tránh từ yếu và tránh tách số khỏi đơn vị."""
+        n = len(tu)
+        while n > 1 and not vua(" ".join(tu[:n])):
+            n -= 1
+        giua = (len(tu) + 1) // 2 if vua(" ".join(tu[(len(tu) + 1) // 2:])) else n
+        tot = None
+        for m in range(1, min(n, len(tu) - 1) + 1):
+            cuoi = tu[m - 1].lower().strip(",.")
+            phat = (4 if cuoi in _TU_YEU else 0) + (6 if re.search(r"\d$", cuoi) else 0) + abs(m - min(giua, n))
+            if tot is None or phat < tot[0]:
+                tot = (phat, m)
+        return tot[1]
+
     # 1) gom cụm theo dấu câu, tham lam
     doan_chu: list[str] = []
     cur = ""
@@ -104,20 +119,16 @@ def chia_doan_phu_de(text: str, do_dai, maxw: int, so_dong: int = 2) -> list[lis
         if vua(thu):
             cur = thu
             continue
+        if cur and len(cum.split()) < 3:     # đuôi một hai từ: gộp vào đoạn trước rồi chia lại cho cân
+            cum, cur = thu, ""
         if cur:
             doan_chu.append(cur)
         cur = cum
-        # cụm quá dài: ngắt theo từ, tránh kết thúc ở từ yếu
         while not vua(cur):
             tu = cur.split(" ")
-            n = len(tu)
-            while n > 1 and not vua(" ".join(tu[:n])):
-                n -= 1
-            m = n
-            while m > max(1, n - 4) and tu[m - 1].lower().strip(",.") in _TU_YEU:
-                m -= 1
-            if m <= 1:
-                m = n
+            if len(tu) < 2:
+                break
+            m = diem_cat(tu)
             doan_chu.append(" ".join(tu[:m]))
             cur = " ".join(tu[m:])
     if cur:
