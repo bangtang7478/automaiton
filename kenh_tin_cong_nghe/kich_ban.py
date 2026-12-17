@@ -68,13 +68,13 @@ def _chuan(kb: dict) -> dict:
     """Chuẩn hoá kết quả LLM: mỗi mục là list[str] không rỗng; ném ValueError nếu thiếu."""
     if not isinstance(kb, dict):
         raise ValueError("không phải dict")
-    ra = {"title": str(kb.get("title", "")).strip().strip('"'), "thumb_words": str(kb.get("thumb_words", "")).strip(),
+    ra = {"title": str(kb.get("title", "")).strip().strip('"'), "thumb_words": "" if "," in str(kb.get("thumb_words", "")) else " ".join(str(kb.get("thumb_words", "")).split()[:5]),      # liệt kê từ khoá thì bỏ, dùng tiêu đề
           "key_number": str(kb.get("key_number", "") or "").strip()}
     for m in MUC:
         v = kb.get(m) or []
         if isinstance(v, str):
             v = re.split(r"(?<=[.!?])\s+", v)
-        v = [re.sub(r"\s+", " ", str(c)).strip() for c in v if str(c).strip()]
+        v = [re.sub(r"\s+", " ", x).strip() for c in v for x in re.split(r"(?<=[.!?])(?<![A-Z]\.)\s+(?=[A-Z])", str(c)) if x.strip()]   # mỗi phần tử đúng một câu
         ra[m] = v
     if not ra["title"]:
         raise ValueError("thiếu title")
@@ -122,6 +122,8 @@ def _prompt(tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: str, loi: st
          ", ".join(f"{k} {v}" for k, v in ke_hoach_cau(so_tu).items()) + f". Total about {so_tu} words.",
          "Do NOT end with a goodbye or a call to action; the channel adds that itself.",
          f"Today's story headline: {tin['tieu_de']}",
+         "IMPORTANT: this story is an allegation, a proposal or an investigation. Nobody has been fined or found guilty. Always say who alleges it or asks for it."
+         if chua_phan_xu(tin, van_ban) else "Keep the order of events exactly as in the sources.",
          "SOURCES (the only allowed facts):\n\"\"\"\n" + van_ban[:8500] + "\n\"\"\"",
          "Return JSON exactly in this shape: " + SCHEMA]
     if loi:
@@ -152,6 +154,55 @@ def cau_chep(kb: dict, van_ban: str, n: int = 9) -> str:
     return ""
 
 
+_DANG_CAO_BUOC = re.compile(r"\b(seek(s|ing)?|alleg\w+|accus\w+|proposed|complaint|lawsuit|su(es|ed|ing)|charges that|investigat\w+|suspected)\b", re.I)
+_DA_XONG = re.compile(r"\b(fined|convicted|guilty|ruled|rules|settles|settled|agrees|agreed|sentenced)\b", re.I)
+_KET_TOI = re.compile(r"\b(fines?|fined|penalt\w+|punish\w+|violat\w+|br(oke|eaks?|eaking|oken)|ignor\w+|illegal\w*|unlawful\w*|guilty|abus\w+|stole|lied|misled|cheat\w*|fail(s|ed)|"
+                      r"expos(ed|ing)|harm(s|ed|ing)?|smuggl\w+|secretly|without (telling|asking|notifying|consent|parents))\b", re.I)
+_GAN_NGUOI_NOI = re.compile(r"\b(reportedly|alleg\w+|accus\w+|claims?|claimed|says|said|propos\w+|would|could|may|might|if|lawsuit|complaint|according|ask(s|ed|ing)?|seek(s|ing)?|wants?|demand\w*|suspect\w*)\b", re.I)
+
+
+def chua_phan_xu(tin: dict, van_ban: str) -> bool:
+    """Chuyện còn là cáo buộc, đề nghị hoặc điều tra, chưa có kết luận."""
+    return bool(_DANG_CAO_BUOC.search(tin["tieu_de"] + " " + van_ban[:700])) and not _DA_XONG.search(tin["tieu_de"])
+
+
+def cau_ket_toi(c: str) -> bool:
+    """Câu nói như thể đã có kết luận (bị phạt, vi phạm...) mà không nêu ai cáo buộc."""
+    return bool(_KET_TOI.search(c)) and not _GAN_NGUOI_NOI.search(c)
+
+
+def sua_tung_cau(cfg: dict, kb: dict, van_ban: str, cho_phep: tuple = (), ket_toi: bool = False) -> dict:
+    """Câu nào chép nguyên cụm dài từ bài nguồn, hoặc kết tội khi mới là cáo buộc (`ket_toi`), thì chỉ viết lại câu đó (nhanh hơn viết lại cả bài nhiều lần).
+    Viết lại vẫn chép hoặc sai dữ kiện thì bỏ câu, miễn là mục đó còn câu khác."""
+    kb = {**kb, **{m: list(kb[m]) for m in MUC}}
+    for m in MUC:                         # câu có số hoặc tên không có trong nguồn: bỏ riêng câu đó
+        for c in list(kb[m]):
+            if len(kb[m]) > 1 and kiem_dinh.kiem_tra_du_kien([c], van_ban, cho_phep):
+                kb[m].remove(c)
+    xau = [(m, c) for m in MUC for c in kb[m] if cau_chep({m: [c]}, van_ban) or ket_toi and cau_ket_toi(c)]
+    if not xau:
+        return kb
+    try:
+        r = ollama.sinh_json(cfg, "Rewrite each numbered sentence for a spoken tech news video. Keep every fact, number, name and the same level of certainty, "
+                             "but change the sentence structure and wording completely, so that no run of 6 words stays the same. At most 22 words each.\n" +
+                             "\n".join(f"{i}. {c}" + (" [This is only an allegation or a proposal, nothing is decided. Say who alleges or asks for it.]" if ket_toi and cau_ket_toi(c) else "")
+                                       for i, (_, c) in enumerate(xau, 1)) +
+                             '\nReturn JSON: {"sentences": ["<one rewritten sentence per input, same order>"]}', HE_THONG, toi_da_token=60 * len(xau) + 60)
+        moi = [str(x).strip() for x in (r.get("sentences") or [])]
+    except (ValueError, AttributeError):
+        moi = []
+    moi += [""] * (len(xau) - len(moi))
+    ra = {**kb, **{m: list(kb[m]) for m in MUC}}
+    for (m, c), n in zip(xau, moi):
+        n = re.sub(r"^\d+[.)]\s*", "", n)
+        i = ra[m].index(c)
+        if len(n.split()) >= 4 and not cau_chep({m: [n]}, van_ban) and not (ket_toi and cau_ket_toi(n)) and not kiem_dinh.kiem_tra_du_kien([n], van_ban, cho_phep):
+            ra[m][i] = n
+        elif len(ra[m]) > 1:
+            ra[m].pop(i)
+    return ra
+
+
 _CHUA_CHAC = re.compile(r"\b(reportedly|alleged(ly)?|accus(ed|es|ing)|rumou?rs?|sources? (say|said)|according to people|is said to|proposed|plans? to|lawsuit|claims?)\b", re.I)
 _RAO = re.compile(r"\b(reportedly|reports?|alleg\w+|accus\w+|rumou?r\w*|claims?|claimed|says?|said|propos\w+|plans?|planned|could|may|might|would|if|lawsuit|according)\b", re.I)
 _THOI_PHONG = re.compile(r"\b(revolutionary|game.?chang\w+|groundbreaking|unprecedented|mind.?blowing|stunning|insane)\b", re.I)
@@ -165,6 +216,10 @@ def loi_van(kb: dict, tin: dict, van_ban: str) -> str:
         return f'The script copied this phrase word for word: "{c}". Say it in your own words.'
     if _CHUA_CHAC.search(tin["tieu_de"]) and not _RAO.search(" ".join(kb["hook"] + kb["what_happened"]) + " " + kb["title"]):
         return "The sources present this as a claim or a plan, but the script states it as a settled fact. Keep words such as reportedly, alleges, plans or says."
+    if chua_phan_xu(tin, van_ban):
+        for c in cau_cua(kb) + [kb["title"]]:
+            if cau_ket_toi(c):
+                return f'Nothing has been decided in this story. The sentence "{c}" states an allegation or a proposed penalty as a fact. Say who alleges it or asks for it.'
     if m := _THOI_PHONG.search(chu):
         return f"Remove the hype word '{m[0]}'."
     if m := _NHAC_NGUON.search(chu):
@@ -187,6 +242,7 @@ def viet_muc(cfg: dict, tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: 
             log.warning("Kịch bản '%s' lần %d hỏng định dạng: %s", tin["tieu_de"][:50], lan + 1, e)
             loi_txt, cu = f"The JSON was malformed or incomplete ({e}).", None
             continue
+        kb = sua_tung_cau(cfg, kb, van_ban, cho_phep, chua_phan_xu(tin, van_ban))
         n = dem_tu(kb)
         lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.6), int(so_tu * 1.5))
         loi = kiem_dinh.kiem_tra_du_kien({"tieu_de": kb["title"], "thumb": kb["thumb_words"].lower(), "kb": cau_cua(kb),

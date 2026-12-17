@@ -93,7 +93,7 @@ def kiem_feed(cfg: dict) -> list[dict]:
 
 # ---------------------------------------------------------------- văn bản
 _RAC = re.compile(r"(sign up|subscribe|newsletter|read more|related (stories|articles)|image credit|photo by|getty images|affiliate|cookies?|advertisement|all rights reserved|"
-                  r"click here|follow us|follow me|join our|early bird|register now|tickets?|techcrunch event|disrupt 20\d\d|contact this reporter|comments? section|share this)", re.I)
+                  r"click here|register and ask|ask us anything|candid insights|(has|have) (contacted|reached out to) .{0,60}(to ask|for comment)|follow us|follow me|join our|early bird|register now|tickets?|techcrunch event|disrupt 20\d\d|contact this reporter|comments? section|share this)", re.I)
 
 
 def lay_van_ban(tin: dict, cfg: dict) -> str:
@@ -102,7 +102,7 @@ def lay_van_ban(tin: dict, cfg: dict) -> str:
     r.raise_for_status()
     html = r.content.decode("utf-8", "replace") if b"utf-8" in r.content[:4000].lower() else r.text
     vb = rss.noi_dung_bai(tin["url"], cfg, html_san=html)
-    return "\n".join(d for d in vb.split("\n") if not (_RAC.search(d) and len(d) < 260)).strip()
+    return "\n".join(d for d in vb.split("\n") if not (_RAC.search(d) and len(d) < 260) and not d.startswith("- ")).strip()    # dòng "- " là menu hoặc danh sách tin khác
 
 
 def van_ban_cum(cum: list[dict], chinh: dict, cfg: dict) -> list[dict]:

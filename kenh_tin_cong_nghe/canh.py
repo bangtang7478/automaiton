@@ -188,8 +188,8 @@ class TacDong(_CauGo):
         b, doc = self.b, self.khung == "short"
         self.chip = dh._chip(self.spec.get("nhan", "WHAT IT MEANS FOR YOU"), self.font, 46 if doc else 42, self.nhan, self.toi)
         self.x0 = b["cx"] - b["maxw"] // 2
-        self.y0 = b["cy"] - (330 if doc else 220)
-        self.h = 700 if doc else 480
+        self.y0 = b["cy"] - (130 if doc else 220)          # bản dọc: chừa chỗ cho tiêu đề cố định phía trên
+        self.h = 620 if doc else 480
         self.hinh = dh.HinhNet(self.spec.get("hinh", "nhom_nguoi"), 230 if doc else 340, (236, 241, 250), self.nhan)
         self.hxy = (b["cx"] + b["maxw"] // 2 - (130 if doc else 180), self.y0 - (150 if doc else 0) + (0 if doc else self.h // 2 + 40))
         self._xep(self.x0 + 54, self.y0 + 20, b["maxw"] - 54 - (0 if doc else 430), self.h, 88 if doc else 78, giua_doc=False)

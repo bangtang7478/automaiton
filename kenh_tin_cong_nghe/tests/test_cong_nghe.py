@@ -79,6 +79,28 @@ def test_kich_ban_dat_ngay(cfg):
     assert kb and [c for m in kich_ban.MUC for c in kb[m]][-1].startswith("Until then")
 
 
+def test_chi_sua_cau_bi_chep_va_bo_cau_sai_so(cfg):
+    chep = "The company has 60 days to change autoplay and notifications now."
+    kb = kb_tot(what_happened=["The European Commission says the app was built to keep young people hooked.", chep, "It also paid 77 million users."])
+    ollama.dat_phan_hoi_gia([kb, {"sentences": ["TikTok now gets 60 days for a redesign of both tools."]}])
+    ra = kich_ban.viet_muc(cfg, TIKTOK[0], VB, 125, kich_ban.MO_DAU[0], "short")
+    assert ra["what_happened"] == [kb["what_happened"][0], "TikTok now gets 60 days for a redesign of both tools."]
+
+
+def test_cao_buoc_khong_thanh_ket_toi(cfg):
+    tin = {"tieu_de": "FTC seeks $1 billion Google settlement over children's Gemini privacy"}
+    vb = "The FTC is seeking a $1 billion settlement with Google over charges that it violated COPPA. The FTC alleges Google ignored warnings. "
+    assert kich_ban.chua_phan_xu(tin, vb) and not kich_ban.chua_phan_xu({"tieu_de": "TikTok fined $2B by EU"}, VB)
+    for xau in ("Google's chatbot got a big fine.", "Google ignored this and faced a huge penalty.", "It was on by default, breaking COPPA rules."):
+        assert kich_ban.cau_ket_toi(xau)
+    for tot in ("The FTC alleges Google ignored warnings.", "The FTC wants a 1 billion dollar penalty.", "Parents would get a switch."):
+        assert not kich_ban.cau_ket_toi(tot)
+    kb = kich_ban._chuan(kb_tot(context=["COPPA says parents must agree. Google ignored this."], thumb_words="Google, FTC, children"))
+    assert kb["context"] == ["COPPA says parents must agree.", "Google ignored this."] and kb["thumb_words"] == ""
+    ollama.dat_phan_hoi_gia([{"sentences": ["The FTC alleges that Google ignored this."]}])
+    assert kich_ban.sua_tung_cau(cfg, {**kb_tot(), "hook": ["Google ignored this."]}, vb, (), True)["hook"] == ["The FTC alleges that Google ignored this."]
+
+
 @pytest.mark.parametrize("sua,loi", [
     ({"hook": ["The company has 60 days to change autoplay and notifications now."]}, "word for word"),
     ({"hook": ["This is a game-changing fine for TikTok."]}, "hype"),
