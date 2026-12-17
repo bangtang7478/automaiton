@@ -31,6 +31,16 @@ Cảnh: `{"media": ảnh|clip(.mp4/.mov/.webm...), "cau": [str,...] (bắt buộ
 - `gom_cau(canh) -> list[str]`; `uoc_luong_thoi_gian(cau, lang) -> list[dict]` (không cần giọng); `la_clip(path)`.
 Màu theo `cfg["mau"]`; font DejaVuSans-Bold (có dấu) hoặc `cfg["video"]["font"]`; `cfg["video"]["fps"|"crf"|"preset"|"phu_de"|"am_luong_nhac_db"]`.
 
+- Cảnh đồ hoạ động: thay `media` bằng `"dong": {"loai": "mo_dau"|"so_lieu"|"ban_do"|"cau_lon", ...}` (trường của từng loại xem đầu `do_hoa_dong.py`). Cấu hình `[phong_cach]` bật/tắt từng kiểu.
+
+## bien_tap (chọn hình theo lời)
+- `ke_hoach(cau, tieu_de, nhan, *, tim_so=None, tim_ban_do=None, nen=None, mo_dau=True) -> list[cảnh]` — mỗi câu một cảnh động; `tim_so(cau) -> (số, nhãn)|None`, `tim_ban_do(cau) -> {"anh","diem","ten"}|None`.
+- `chon_hinh(cau, da_dung=())` (hình vẽ nét khớp từ khoá, EN + VI); `tim_so_en(cau)`; thêm hình mới: khai nét trong `do_hoa_dong.HINH` và từ khoá trong `bien_tap.TU_HINH`.
+
+## am_thanh, kiem_hinh
+- `am_thanh.tao_nen(tong, su_kien, out_wav, goc=98.0, nhac=True, db_nhac=-8, sfx=True)` — nhạc nền + hiệu ứng tự tổng hợp; `dung` tự gọi.
+- `kiem_hinh.kiem_video(mp4, toi_thieu=0, toi_da=0) -> {"loi","canh_bao","thoi_luong","lufs","dinh_db"}`; `dung` tự gọi khi `[phong_cach] tu_kiem`.
+
 ## thumbnail
 - `tao(anh_nen: Path|None, chu: str, out_jpg, cfg=None, *, mau_nhan=None, so_tu_nhan=1) -> Path` — 1280x720 JPEG < 2 MB, chữ in hoa tối đa 5 từ (dư bị cắt), `so_tu_nhan` từ cuối tô màu nhấn.
 - `rut_gon_chu(chu, toi_da=5)`.

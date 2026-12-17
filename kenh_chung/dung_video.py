@@ -10,6 +10,9 @@ Khổ `short` 1080x1920 (dọc) và `dai` 1920x1080 (ngang). Mỗi cảnh là di
      "moc_thoi_gian": [{"moc":"1914","nhan":"Chiến tranh bùng nổ"}, ...],   # (tuỳ chọn) đồ hoạ mốc thời gian
      "bat_dau": 0.0}                         # (tuỳ chọn) giây bắt đầu trong clip
 
+Cảnh đồ hoạ động: thay "media" bằng "dong" (xem `do_hoa_dong`). Mục [phong_cach] trong cấu hình bật/tắt chuyển cảnh,
+phụ đề sáng theo từ, ảnh tràn khung lia máy và hiệu ứng âm thanh.
+
 KHÔNG vẽ chữ ghi nguồn lên hình (khoá "nguon" nếu có bị bỏ qua).
 Dựng bằng OpenCV (uint8) + ffmpeg pipe; xuất mp4 h264 yuv420p AAC.
 """
@@ -33,15 +36,17 @@ log = logging.getLogger("kenh_chung.dung_video")
 
 KHO = {
     "short": dict(W=1080, H=1920, box=(1040, 840), box_cy=830, tieu_de_y=150, tieu_de_maxw=940,
-                  sub_cy=1580, sub_pt=58, sub_maxw=930, the_cy=1362, the_pt=64, the_maxw=780,
-                  lt_x=50, lt_y=1190, lt_pt=46, chuong_cy=470, chuong_pt=54, chuong_maxw=880,
-                  moc_y=1215, moc_w=980, moc_toi_da=4, moc_pt=34),
+                  sub_cy=1425, sub_pt=58, sub_maxw=900, the_cy=1225, the_pt=64, the_maxw=780,
+                  lt_x=50, lt_y=1090, lt_pt=46, chuong_cy=470, chuong_pt=54, chuong_maxw=880,
+                  moc_y=980, moc_w=980, moc_toi_da=4, moc_pt=34),
     "dai": dict(W=1920, H=1080, box=(1920, 1080), box_cy=540, tieu_de_y=0, tieu_de_maxw=1500,
                 sub_cy=960, sub_pt=46, sub_maxw=1500, the_cy=330, the_pt=84, the_maxw=900,
                 lt_x=90, lt_y=700, lt_pt=46, chuong_cy=540, chuong_pt=72, chuong_maxw=1500,
                 moc_y=50, moc_w=1700, moc_toi_da=6, moc_pt=30),
 }
 ZOOM = 1.08
+CUA_SO_ANH = (1080, 1200, 900)   # Short: cửa sổ ảnh tràn ngang (rộng, cao, tâm y)
+CAT_PHU = 3.4                    # ảnh giữ lâu hơn mức này thì tự đổi cỡ cảnh
 XFADE = 0.3
 DUOI_VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v"}
 
@@ -181,11 +186,11 @@ class Lop:
 def _lop_tieu_de(text: str, font_p: str, accent, k: dict) -> Lop:
     W = k["W"]
     maxw = k["tieu_de_maxw"]
-    for sz in range(88, 40, -4):
+    for sz in range(66, 38, -2):
         f = _font(font_p, sz)
         dong = _ngat_dong(_TMP, text, f, maxw)
         lh = int(sz * 1.22)
-        if len(dong) * lh <= 235:
+        if len(dong) * lh <= 175:
             break
     bh = len(dong) * lh + 36
     img = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
@@ -244,6 +249,56 @@ def _lop_phu_de(text: str, font_p: str, k: dict, t0: float, t1: float) -> list[t
             y += lh
         kq.append((t, t + dur, Lop(img, 0, k["sub_cy"] - bh // 2)))
         t += dur
+    return kq
+
+
+class PhuDeSang:
+    """Một đoạn phụ đề (<= 2 dòng): từ đang đọc tô màu nhấn. Lớp chữ chỉ tạo khi đổi từ nên tốn ít bộ nhớ."""
+
+    def __init__(self, dong: list[str], font_p: str, k: dict, moc: list[float], accent):
+        self.dong, self.font_p, self.k, self.moc, self.accent = dong, font_p, k, moc, tuple(accent)
+        self.i, self.lop = -1, None
+
+    def _tao(self, i: int) -> Lop:
+        k, f = self.k, _font(self.font_p, self.k["sub_pt"])
+        lh = int(k["sub_pt"] * 1.3)
+        rong = max(_TMP.textlength(x, font=f) for x in self.dong)
+        w, bh = int(rong) + 68, len(self.dong) * lh + 36
+        img = Image.new("RGBA", (w, bh), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((0, 0, w - 1, bh - 1), radius=18, fill=(6, 10, 20, 196))
+        y, n = 10, 0
+        for x in self.dong:
+            xx = (w - d.textlength(x, font=f)) / 2
+            for tu in x.split():
+                d.text((xx, y), tu, font=f, fill=(self.accent if n == i else (255, 255, 255)) + (255,))
+                xx += d.textlength(tu + " ", font=f)
+                n += 1
+            y += lh
+        return Lop(img, (k["W"] - w) // 2, k["sub_cy"] - bh // 2)
+
+    def ve(self, fr, t: float) -> None:
+        i = 0
+        while i < len(self.moc) - 1 and t >= self.moc[i + 1]:
+            i += 1
+        if i != self.i:
+            self.lop, self.i = self._tao(i), i
+        self.lop.ve(fr)
+
+
+def _lop_phu_de_sang(text: str, font_p: str, k: dict, t0: float, t1: float, accent) -> list:
+    """Như `_lop_phu_de` nhưng mỗi đoạn biết thời điểm của từng từ."""
+    from .do_hoa_dong import thoi_gian_tu
+    f = _font(font_p, k["sub_pt"])
+    doan = chia_doan_phu_de(text, lambda s: _TMP.textlength(s, font=f), k["sub_maxw"])
+    tu = thoi_gian_tu(text, t0, t1)
+    kq, i = [], 0
+    for c in doan:
+        n = sum(len(x.split()) for x in c)
+        nhom = tu[i:i + n]
+        i += n
+        if nhom:
+            kq.append((nhom[0][1], nhom[-1][2], PhuDeSang(c, font_p, k, [x[1] for x in nhom], accent)))
     return kq
 
 
@@ -462,7 +517,9 @@ def _hinh_hoc(mw: int, mh: int, khung: str) -> tuple[str, int, int, int]:
 
 
 class _Canh:
-    def __init__(self, spec: dict, t0: float, t1: float, idx: int, khung: str):
+    phu_de = tieu_de = True
+
+    def __init__(self, spec: dict, t0: float, t1: float, idx: int, khung: str, tran: bool = False):
         self.t0, self.t1, self.idx, self.khung = t0, t1, idx, khung
         k = KHO[khung]
         self.W, self.H = k["W"], k["H"]
@@ -476,10 +533,16 @@ class _Canh:
             self.im = _doc_anh(media)
             mh, mw = self.im.shape[:2]
         self.che_do, self.w0, self.h0, cy = _hinh_hoc(mw, mh, khung)
+        ar = mw / mh
+        if tran and khung == "short" and self.che_do != "toan" and ar <= 2.4:
+            self.che_do, (self.w0, self.h0, cy) = "lia", CUA_SO_ANH
+        elif tran and khung == "dai" and self.im is not None and 1.25 <= ar <= 2.6:
+            self.che_do = "lia"
+            self.w0, self.h0, cy = k["W"], k["H"], k["H"] // 2
         self.x0, self.y0 = (self.W - self.w0) // 2, cy - self.h0 // 2
         self.grad = _gradient(self.W, self.H) if self.che_do == "toan" else None
         self.can_nen = self.w0 < self.W or self.h0 < self.H
-        self.vien = self.can_nen and khung == "short"
+        self.vien = self.can_nen and khung == "short" and self.che_do != "lia"
         if self.im is not None:
             self._chuan_bi_anh(mw, mh)
         else:
@@ -500,6 +563,14 @@ class _Canh:
     def _chuan_bi_anh(self, mw: int, mh: int) -> None:
         im = self.im
         self.bg = self._lam_nen(im) if self.can_nen else None
+        if self.che_do == "lia":
+            # giữ nguyên bề ngang ảnh để lia máy; độ phân giải đủ cho cỡ cảnh cận 1.35x (không phóng quá cỡ gốc 1.6x)
+            can = max(self.w0 / mw, self.h0 / mh)
+            sc = can * min(1.35, max(1.0, 1.6 / can))
+            self.src = cv2.resize(im, (max(self.w0, round(mw * sc)), max(self.h0, round(mh * sc))),
+                                  interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+            self.im = None
+            return
         goc = self._cat_theo_ty_le(im, self.w0, self.h0) if self.che_do != "vua" else im
         iw = goc.shape[1]
         he_so = self.w0 * ZOOM / iw
@@ -517,6 +588,8 @@ class _Canh:
         if self.clip is not None:
             return self._khung_clip(t)
         out = self.bg.copy() if self.bg is not None else np.empty((H, W, 3), np.uint8)
+        if self.che_do == "lia":
+            return self._khung_lia(out, t)
         d = max(self.t1 - self.t0, 0.1)
         p = min(1.0, max(0.0, (t - self.t0) / d))
         s = 1.0 + (ZOOM - 1.0) * (p if self.zoom_in else 1 - p)
@@ -527,6 +600,27 @@ class _Canh:
         roi = out[self.y0:self.y0 + self.h0, self.x0:self.x0 + self.w0]
         roi[:] = cv2.warpAffine(self.src, M, (self.w0, self.h0), flags=cv2.INTER_LINEAR,
                                 borderMode=cv2.BORDER_REPLICATE)
+        return self._hoan_thien(out)
+
+    def _khung_lia(self, out: np.ndarray, t: float) -> np.ndarray:
+        """Ảnh tràn khung, máy lia/đẩy chậm; cảnh dài tự cắt xen toàn - cận để hình không đứng lâu."""
+        d = max(self.t1 - self.t0, 0.1)
+        n = max(1, round(d / CAT_PHU))
+        lt = min(max(t - self.t0, 0.0), d - 1e-3)
+        i = min(n - 1, int(lt / d * n))
+        u = lt / d * n - i
+        u = 0.5 * u + 0.5 * u * u * (3 - 2 * u)
+        sh, sw = self.src.shape[:2]
+        k0 = max(self.w0 / sw, self.h0 / sh)
+        can = (i + self.idx) % 2 == 1 and n > 1
+        k = k0 * ((1.30 + 0.05 * u) if can else (1.0 + 0.045 * (u if self.zoom_in else 1 - u)))
+        le = max(0.0, sw - self.w0 / k)
+        a, b = ((0.12, 0.62) if (i + self.idx) % 4 < 2 else (0.88, 0.38)) if not can else ((0.62, 0.5) if i % 4 < 2 else (0.38, 0.5))
+        x0 = le * (a + (b - a) * u)
+        y0 = max(0.0, sh - self.h0 / k) * (0.42 if can else 0.5)
+        M = np.float32([[k, 0, -k * x0], [0, k, -k * y0]])
+        out[self.y0:self.y0 + self.h0, self.x0:self.x0 + self.w0] = cv2.warpAffine(
+            self.src, M, (self.w0, self.h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return self._hoan_thien(out)
 
     def _khung_clip(self, t: float) -> np.ndarray:
@@ -550,6 +644,46 @@ class _Canh:
     def dong(self) -> None:
         if self.clip is not None:
             self.clip.dong()
+
+
+# ---------------------------------------------------------------- chuyển cảnh
+def _truot(a: np.ndarray, b: np.ndarray, p: float, doc: bool) -> np.ndarray:
+    """Cảnh mới đẩy cảnh cũ đi (dọc hoặc ngang)."""
+    H, W = a.shape[:2]
+    p = 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
+    n = int(round((H if doc else W) * p))
+    if n <= 0:
+        return a
+    if n >= (H if doc else W):
+        return b
+    return np.vstack([a[n:], b[:n]]) if doc else np.hstack([a[:, n:], b[:, :n]])
+
+
+def _phong(a: np.ndarray, b: np.ndarray, p: float) -> np.ndarray:
+    """Lao vào cảnh cũ rồi hiện cảnh mới."""
+    H, W = a.shape[:2]
+    k = 1 + 0.35 * p * p
+    M = np.float32([[k, 0, W / 2 * (1 - k)], [0, k, H / 2 * (1 - k)]])
+    al = min(1.0, max(0.0, (p - 0.25) / 0.6))
+    return cv2.addWeighted(cv2.warpAffine(a, M, (W, H)), 1 - al, b, al, 0)
+
+
+def _chuyen(a, b, p: float, kieu: str, khung: str) -> np.ndarray:
+    if kieu == "truot":
+        return _truot(a, b, p, khung == "short")
+    if kieu == "phong":
+        return _phong(a, b, p)
+    return cv2.addWeighted(a, 1 - p, b, p, 0)
+
+
+def _kieu_chuyen(i: int, truoc: dict, sau: dict, bat: bool) -> str:
+    """Giữa hai cảnh động cùng nền: không cần (nội dung tự ra/vào). Còn lại xen kẽ theo thứ tự cảnh."""
+    if not bat:
+        return "hoa"
+    if truoc.get("dong") and sau.get("dong") and "ban_do" not in (truoc["dong"]["loai"], sau["dong"]["loai"]) \
+            and (truoc["dong"].get("nen") or "luoi") == (sau["dong"].get("nen") or "luoi"):
+        return ""
+    return ("truot", "phong", "hoa")[i % 3]
 
 
 # ---------------------------------------------------------------- hàm chính
@@ -603,9 +737,13 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
     for cn in canh:
         if not cn.get("cau"):
             raise ValueError("Mỗi cảnh cần ít nhất một câu trong 'cau'")
-        if not Path(cn["media"]).exists():
+        if not cn.get("dong") and not Path(cn["media"]).exists():
             raise FileNotFoundError(cn["media"])
 
+    pc = cfg.get("phong_cach", {})
+    sang_tu = pc.get("phu_de_sang_tu", True)
+    from . import am_thanh, do_hoa_dong
+    kho_nen: dict = {}
     duoi = 1.0 if khung == "dai" else 0.5
     tong = thoi_gian[-1]["end"] + duoi
     so_khung = int(math.ceil(tong * fps))
@@ -629,12 +767,16 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
     try:
         for ci, (cn, tg, _) in enumerate(cac_canh):
             s0, s1 = bien[ci], bien[ci + 1]
-            canh_obj.append(_Canh(cn, s0, s1, ci, khung))
-            for x in tg:
-                sub += _lop_phu_de(x["text"], font_p, k, x["start"], x["end"]) if cfg["video"].get("phu_de", True) else []
+            if cn.get("dong"):
+                canh_obj.append(do_hoa_dong.tao_canh(cn["dong"], s0, s1, khung, cfg, tg, kho_nen, font_p))
+            else:
+                canh_obj.append(_Canh(cn, s0, s1, ci, khung, tran=pc.get("anh_tran", True)))
+            for x in tg if cfg["video"].get("phu_de", True) and canh_obj[-1].phu_de else []:
+                sub += (_lop_phu_de_sang(x["text"], font_p, k, x["start"], x["end"], accent) if sang_tu
+                        else _lop_phu_de(x["text"], font_p, k, x["start"], x["end"]))
             if cn.get("the_so"):
                 the.append((tg[0]["start"] + 0.2, tg[-1]["end"] + 0.1, _lop_the_so(str(cn["the_so"]), font_p, mau, k)))
-            if cn.get("tieu_de_chuong"):
+            if cn.get("tieu_de_chuong") and not cn.get("dong"):
                 chuong.append((s0 + 0.15, min(s0 + 3.6, s1), _lop_chuong(str(cn["tieu_de_chuong"]), font_p, accent, k)))
             if cn.get("lower_third"):
                 lt.append((s0 + 0.6, min(s0 + 5.2, s1), _lop_lower_third(cn["lower_third"], font_p, accent, k)))
@@ -653,20 +795,26 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
 
     # âm thanh
     tmp = tempfile.mkdtemp(prefix="dung_video_")
+    co_giong = bool(audio)
     try:
         if not audio:
             audio = os.path.join(tmp, "lang.wav")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
                             "-t", f"{tong:.2f}", audio], check=True)
-        ch = mau["hop_am"]
-        expr = "+".join(f"{0.5 / (n + 1):.3f}*sin(2*PI*{f}*t+{n * 0.7:.2f})" for n, f in enumerate(ch))
+        kieu = [_kieu_chuyen(i, canh[i], canh[i + 1], pc.get("chuyen_canh", True)) for i in range(len(canh) - 1)]
+        su_kien = [(c.t1 - XFADE, "luot") for c, kc in zip(canh_obj, kieu) if kc in ("truot", "phong")]
+        for c in canh_obj:
+            su_kien += c.su_kien() if hasattr(c, "su_kien") else []
         db = float(cfg["video"].get("am_luong_nhac_db", -30))
-        if nhac_nen:
-            music = f"aevalsrc='({expr})*(0.75+0.25*sin(2*PI*0.12*t))':s=44100:d={tong:.2f}"
-            fc = (f"[2:a]lowpass=f=900,volume={db}dB,afade=t=in:d=1.5,afade=t=out:st={max(0, tong - 1.8):.2f}:d=1.5[m];"
-                  f"[1:a]aresample=44100,apad[v];[v][m]amix=inputs=2:duration=shortest:normalize=0,"
-                  f"alimiter=limit=0.95[a]")
-            ngoai = ["-f", "lavfi", "-i", music]
+        sfx = pc.get("hieu_ung_am", True)
+        if nhac_nen or (sfx and su_kien):
+            nen_wav = am_thanh.tao_nen(tong, su_kien, os.path.join(tmp, "nen.wav"), goc=float(mau["hop_am"][0]),
+                                       nhac=nhac_nen, db_nhac=db + 18, sfx=sfx)
+            # nhạc tự hạ khi có giọng; giọng -16 LUFS nâng 2 dB cho mức -14 của YouTube
+            fc = ("[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=2dB,apad,asplit[v][k];"
+                  "[2:a][k]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=350[m];"
+                  "[v][m]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.84:level=false[a]")
+            ngoai = ["-i", str(nen_wav)]
         else:
             fc = "[1:a]aresample=44100,apad[a]"
             ngoai = []
@@ -688,10 +836,16 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
                     si += 1
                 sc = canh_obj[si]
                 fr = sc.khung_hinh(t)
-                if si < len(canh_obj) - 1 and t > sc.t1 - XFADE:
-                    al = (t - (sc.t1 - XFADE)) / XFADE
-                    fr = cv2.addWeighted(fr, 1 - al, canh_obj[si + 1].khung_hinh(t), al, 0)
-                _ve_do_hoa(fr, t, khung, lop_td, sub, the, chuong, lt, moc, k)
+                if si < len(canh_obj) - 1 and t > sc.t1 - XFADE and kieu[si]:
+                    fr = _chuyen(fr, canh_obj[si + 1].khung_hinh(t), (t - (sc.t1 - XFADE)) / XFADE, kieu[si], khung)
+                a_td = 1.0
+                if not sc.tieu_de:                     # cảnh mở đầu tự có tiêu đề lớn: tiêu đề nhỏ chỉ hiện từ cảnh sau
+                    a_td = 0.0
+                elif si and not canh_obj[si - 1].tieu_de:
+                    a_td = min(1.0, (t - sc.t0) / 0.35)
+                if khung == "dai" and canh[0].get("dong"):
+                    a_td = 0.0
+                _ve_do_hoa(fr, t, khung, lop_td, sub, the, chuong, lt, moc, k, a_td)
                 p.stdin.write(fr.tobytes())
                 if n % (fps * 2) == 0:
                     if nhuong:
@@ -706,6 +860,14 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
         if ma != 0:
             raise RuntimeError(f"ffmpeg lỗi (mã {ma}) khi dựng {out_mp4}")
         log.info("Đã dựng %s: %.1fs video, mất %.1fs, %d cảnh", out_mp4, tong, time.time() - t_bat, len(canh_obj))
+        if pc.get("tu_kiem", True):
+            from . import kiem_hinh
+            kq = kiem_hinh.kiem_video(out_mp4)
+            loi = [x for x in kq["loi"] if co_giong or x != "không có tiếng"]
+            for x in kq["canh_bao"]:
+                log.warning("Tự kiểm %s: %s", out_mp4.name, x)
+            if loi:
+                raise RuntimeError(f"Video không đạt tự kiểm: {'; '.join(loi)}")
     finally:
         for c in canh_obj:
             c.dong()
@@ -714,12 +876,12 @@ def dung(canh: list[dict], audio: str | Path | None, thoi_gian: list[dict], out_
     return out_mp4
 
 
-def _ve_do_hoa(fr, t, khung, lop_td, sub, the, chuong, lt, moc, k) -> None:
+def _ve_do_hoa(fr, t, khung, lop_td, sub, the, chuong, lt, moc, k, a_td: float = 1.0) -> None:
     W, H = k["W"], k["H"]
     if lop_td is not None:
         if khung == "short":
-            lop_td.ve(fr)
-        elif t < 5.0:
+            lop_td.ve(fr, a_td)
+        elif t < 5.0 and a_td > 0:
             a = min(1.0, t / 0.4, (5.0 - t) / 0.5)
             lop_td.ve(fr, a)
     for s0, s1, L in moc:
@@ -740,7 +902,7 @@ def _ve_do_hoa(fr, t, khung, lop_td, sub, the, chuong, lt, moc, k) -> None:
             L.ve(fr, a)
     for s0, s1, L in sub:
         if s0 <= t < s1:
-            L.ve(fr)
+            L.ve(fr, t) if isinstance(L, PhuDeSang) else L.ve(fr)
             break
     for s0, s1, L in the:
         dt = t - s0

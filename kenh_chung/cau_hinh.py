@@ -120,6 +120,7 @@ def thu_muc_mo_hinh() -> Path:
 
 
 _FONT_UNG_VIEN = [
+    str(Path(__file__).with_name("phong_chu") / "BeVietnamPro-ExtraBold.ttf"),   # kèm theo gói (giấy phép OFL)
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
@@ -129,7 +130,7 @@ _FONT_UNG_VIEN = [
 
 
 def duong_font(cfg: dict | None = None) -> str:
-    """Đường dẫn font đậm có dấu tiếng Việt (cấu hình `video.font` hoặc DejaVuSans-Bold)."""
+    """Đường dẫn font đậm có dấu tiếng Việt (cấu hình `video.font`, mặc định Be Vietnam Pro kèm theo gói)."""
     if cfg:
         f = cfg.get("video", {}).get("font") or ""
         if f and duong_dan(cfg, f).exists():
