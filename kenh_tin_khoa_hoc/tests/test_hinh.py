@@ -96,7 +96,7 @@ def _gia_mang(monkeypatch, ds_nasa):
     def tai(kq, thu_muc, cfg=None):
         p = Path(thu_muc) / (kq["id"] + (".mp4" if kq["loai"] == "video" else ".jpg"))
         p.parent.mkdir(parents=True, exist_ok=True)
-        Image.effect_noise((1600, 900), 60).convert("RGB").save(p) if kq["loai"] == "image" else p.write_bytes(b"x")
+        Image.linear_gradient("L").resize((1600, 900)).convert("RGB").save(p) if kq["loai"] == "image" else p.write_bytes(b"x")
         return p
     monkeypatch.setattr(nguon_media, "tim_nasa", tim)
     monkeypatch.setattr(nguon_media, "tai", tai)
@@ -162,7 +162,7 @@ def test_ban_do_cap_bao_chi_cho_tin_cap_bao_hai_ban_cau(tmp_path, cfg):
 
 def test_bo_anh_toi_va_anh_le_lat(tmp_path):
     Image.new("RGB", (1600, 900), (6, 6, 8)).save(tmp_path / "toi.jpg")
-    Image.effect_noise((1600, 900), 70).convert("RGB").save(tmp_path / "ro.jpg")
+    Image.linear_gradient("L").resize((1600, 900)).convert("RGB").save(tmp_path / "ro.jpg")
     assert not hinh.anh_du_sang(tmp_path / "toi.jpg") and hinh.anh_du_sang(tmp_path / "ro.jpg")
     t = tin_mau(tieu_de="NASA's SkyFall Mission Completes Testing", ngay="2026-12-16T18:00:00Z",
                 van_ban="NASA tested SkyFall rotors at Langley in Virginia. The International Space Station was not involved. SkyFall flies to Mars.")
