@@ -18,7 +18,7 @@ CHUYEN_MUC = [  # (nhãn hiển thị, từ khoá) — nhãn là chuyên mục, 
     ("DU LỊCH", ["du lịch", "du khách", "khách quốc tế", "điểm đến", "lễ hội"]),
     ("KINH TẾ", ["kinh tế", "gdp", "tăng trưởng", "xuất khẩu", "nhập khẩu", "giá vàng", "lãi suất", "doanh nghiệp",
                  "thị trường", "đầu tư", "ngân sách", "thuế", "tỷ giá", "lạm phát", "trái phiếu"]),
-    ("GIAO THÔNG", ["cao tốc", "sân bay", "đường sắt", "giao thông", "cầu", "metro", "đường bộ"]),
+    ("GIAO THÔNG", ["cao tốc", "sân bay", "đường sắt", "giao thông", "cầu vượt", "cây cầu", "xây cầu", "metro", "đường bộ"]),
     ("PHÁP LUẬT", ["luật", "nghị định", "nghị quyết", "thông tư", "quyết định", "văn bản", "lệnh"]),
     ("GIÁO DỤC", ["giáo dục", "học sinh", "sinh viên", "trường", "thi", "tuyển sinh"]),
     ("Y TẾ", ["y tế", "bệnh", "sức khỏe", "bảo hiểm", "vắc xin", "thuốc"]),
@@ -214,7 +214,9 @@ def nhan_gon(cau: str, so: str, nhan: str) -> tuple[str, str]:
     m = re.match(r", (phường|thị trấn|đặc khu|thành phố|cá nhân|tổ chức)\b", sau)
     if m:                                  # "5 xã, phường": cắt còn "5 xã" là sai nghĩa
         return so + m.group(0), ""
-    if nhan.lower().startswith(_NEO) or (sau and sau.strip().lower().startswith(nhan.lower())):
+    if nhan.split()[:1] and nhan.split()[0].lower() in _DAU_BO | _DUOI_BO | {"mà", "so", "như", "nhờ"}:
+        nhan = ""
+    if nhan and nhan.lower().startswith(_NEO) or (nhan and sau and sau.strip().lower().startswith(nhan.lower())):
         return so, nhan
     if re.search(r"\d$", so):
         tu = []

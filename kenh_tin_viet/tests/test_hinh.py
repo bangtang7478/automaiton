@@ -109,6 +109,8 @@ def test_nhan_gon_khong_cut_nghia():
     ng = lambda c: do_hoa.nhan_gon(c, *do_hoa.tim_so_lieu([c]))
     assert ng("Đến nay, hơn 700 hộ đã xây xong nhà.") == ("hơn 700 hộ", "")
     assert ng("Mức độ tìm kiếm về du lịch Việt Nam tại các thị trường mục tiêu cần tăng 35%.")[1] == ""
+    assert ng("Con số này nằm trong chỉ tiêu 181.257 căn mà Chính phủ giao cho thành phố.") == ("181.257 căn", "")
+    assert do_hoa.chuyen_muc("Rà soát chương trình giáo dục phổ thông: giảm hơn 10% yêu cầu cần đạt") == "GIÁO DỤC"
     assert ng("Tổng kinh phí là 500 tỷ đồng.")[0] == "500 tỷ đồng"
 
 
