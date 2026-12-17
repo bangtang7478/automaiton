@@ -93,3 +93,33 @@ def tao(anh_nen: str | Path | None, chu: str, out_jpg: str | Path, cfg: dict | N
         if out_jpg.stat().st_size < 1_900_000:
             break
     return out_jpg
+
+
+def tao_do_hoa(chu: str, hinh: str, out_jpg: str | Path, cfg: dict | None = None, *, phu: str = "") -> Path:
+    """Thumbnail sáng cho tin không có ảnh: nền màu nhấn, chữ đậm bên trái (không cắt cụt), hình vẽ nét lớn bên phải."""
+    import cv2
+    import numpy as np
+
+    from .do_hoa_dong import HinhNet, vua_khung
+    cfg = cfg or _ch.mac_dinh()
+    nhan = tuple(cfg["mau"]["nhan"])
+    toi = tuple(int(c) for c in cfg["mau"]["the_nen"]) if sum(cfg["mau"]["the_nen"]) < 210 else (24, 28, 40)
+    font = _ch.duong_font(cfg)
+    im = np.full((C, R, 3), nhan[::-1], np.uint8)
+    cv2.rectangle(im, (830, 0), (R, C), toi[::-1], -1)
+    HinhNet(hinh, 350, (255, 255, 255), nhan).ve(im, 1055, C / 2, 0.99)
+    nen = Image.fromarray(im[..., ::-1])
+    d = ImageDraw.Draw(nen)
+    f, ds, lh = vua_khung(chu, font, 730, 560 if not phu else 450, 210, 60, 1.16)
+    y = (C - len(ds) * lh - (90 if phu else 0)) // 2
+    if phu:
+        pf = ImageFont.truetype(font, 56)
+        d.text((54, y), phu, font=pf, fill=toi)
+        y += 90
+    for x in ds:
+        d.text((50, y - int(f.size * 0.12)), x, font=f, fill=toi)
+        y += lh
+    out_jpg = Path(out_jpg)
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    nen.save(out_jpg, "JPEG", quality=92)
+    return out_jpg
