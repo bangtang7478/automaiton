@@ -85,3 +85,22 @@ curl -fsSL https://ollama.com/install.sh | sh
 - "Hết hạn mức": hệ thống tự dừng và thử lại hôm sau, không cần làm gì.
 - Chạy kiểm tra toàn bộ code (cho người viết code): `cd ~/automaiton && .venv/bin/python -m pytest kenh_chung/tests`.
 - Quy tắc nội dung (nguồn tin, ảnh không cần ghi nguồn, lịch giờ đăng) xem `THIET_KE_DA_KENH.md`; hàm dành cho người viết kênh mới xem `kenh_chung/API.md`.
+
+## Kiểu dựng hình mới (17/12/2026)
+
+Mỗi câu đọc giờ có một cảnh động khớp nội dung: con số đếm lên, bản đồ phóng tới địa phương, câu lớn sáng dần theo giọng kèm hình vẽ nét, hoặc ảnh/clip thật lia máy. Bật tắt trong `du_lieu/<kênh>/cau_hinh_rieng.toml`:
+
+```toml
+[phong_cach]
+do_hoa_dong = true       # false = thẻ tĩnh kiểu cũ
+chuyen_canh = true
+anh_tran = true
+phu_de_sang_tu = true
+hieu_ung_am = true
+tu_kiem = true           # dựng xong tự soi khung đen, câm tiếng; hỏng thì không đăng
+```
+
+- Thêm hình vẽ nét: khai nét trong `do_hoa_dong.HINH`, từ khoá trong `bien_tap.TU_HINH`.
+- Font Be Vietnam Pro kèm theo gói (giấy phép OFL, xem `phong_chu/OFL.txt`). Nhạc và hiệu ứng do `am_thanh.py` tự tổng hợp, không dùng mẫu có bản quyền.
+- Kỹ thuật tham khảo: ClaudeAnimationBase, Lemo-Opuscar, onetake, awesome-opus5-5-videos. Chỉ học cách làm, viết lại từ đầu; không chép code hay tài liệu (onetake và tài liệu Lemo-Opuscar không cho dùng thương mại).
+- Cập nhật trên VPS: `kenh cap-nhat`. Giọng VieNeu cần `tokenizers<1` (đã ghim trong `requirements.txt`); nếu cập nhật tay thì chạy `.venv/bin/pip install -r kenh_chung/requirements.txt`.
