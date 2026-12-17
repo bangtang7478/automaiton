@@ -506,8 +506,8 @@ class BanDo(_Co):
         self.ten = _chip(str(self.spec["ten"]), self.font, f.size, self.nhan, self.toi)
         # chừa đủ thời gian nhìn toàn cảnh
         dai = max(self.t1 - self.t0, 1.0)
-        self.cho = min(0.9, dai * 0.18)
-        self.bay = min(1.9, dai * 0.42)
+        self.cho = min(0.7, dai * 0.14)
+        self.bay = min(1.6, dai * 0.36)
 
     def su_kien(self):
         return [(self.t0 + self.cho, "luot"), (self.t0 + self.cho + self.bay * 0.85, "bat")]

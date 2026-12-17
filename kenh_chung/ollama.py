@@ -114,8 +114,18 @@ def sinh(cfg: dict, prompt: str, he_thong: str | None = None, *, json_mode: bool
         body["system"] = he_thong
     if json_mode:
         body["format"] = "json"
-    r = requests.post(oc["url"].rstrip("/") + "/api/generate", json=body, timeout=oc.get("thoi_gian_cho_giay", 900))
-    r.raise_for_status()
+    for lan in range(3):
+        try:
+            r = requests.post(oc["url"].rstrip("/") + "/api/generate", json=body, timeout=oc.get("thoi_gian_cho_giay", 900))
+            r.raise_for_status()
+            break
+        except (requests.ConnectionError, requests.HTTPError) as e:
+            ma = getattr(getattr(e, "response", None), "status_code", 500) or 500
+            if lan == 2 or ma < 500:
+                raise
+            # tiến trình mô hình bị hệ điều hành dừng (thiếu RAM): Ollama tự nạp lại ở lần gọi sau
+            log.warning("Ollama lỗi (%s), thử lại sau %d giây", e, 10 * (lan + 1))
+            time.sleep(10 * (lan + 1))
     txt = r.json().get("response", "")
     return parse_json(txt) if json_mode else txt
 
