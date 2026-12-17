@@ -137,13 +137,16 @@ def canh_dong(tin: dict, khung: str, thu_muc: Path, cfg: dict, nhan: str | None 
     b = dung_video.KHO[khung]
     nho: dict = {}
 
+    # tin đã nêu địa phương ở tiêu đề thì bản đồ chỉ được chỉ địa phương đó (tránh chỉ nhầm sang nơi khác được nhắc thoáng qua)
+    chinh_dia = ban_do.tim_chat(tin["tieu_de"])
+
     def so(c):
         r = do_hoa.tim_so_lieu([c])
-        return (r[0], "" if r[1] == "Số liệu nổi bật" else r[1]) if r else None
+        return do_hoa.nhan_gon(c, *r) if r else None
 
     def ban(c):
         ten = ban_do.tim_chat(c)
-        if not ten or ten not in ban_do.DIA_DANH:
+        if not ten or ten not in ban_do.DIA_DANH or (chinh_dia and ten != chinh_dia):
             return None
         if "px" not in nho:
             m = mau_do_hoa(cfg)
@@ -196,6 +199,9 @@ def doc_vua_do_dai(cfg: dict, cau: list[str], out_wav: Path, toi_da_giay: float,
     cau = list(cau)
     for _ in range(6):
         tg = doc_giong(cfg, cau, out_wav)
+        if toi_thieu_giay and tg[-1]["end"] < toi_thieu_giay:   # hơi ngắn: đọc thong thả hơn một chút (chậm nhất 92%)
+            goc = float(cfg["giong"].get("toc_do", 1.0))
+            return cau, doc_giong(cfg, cau, out_wav, toc_do=max(0.92 * goc, goc * tg[-1]["end"] / (toi_thieu_giay + 0.6)))
         if tg[-1]["end"] <= toi_da_giay or len(cau) <= 5:
             return cau, tg
         cat = len(cau) - 1 - giu_cuoi

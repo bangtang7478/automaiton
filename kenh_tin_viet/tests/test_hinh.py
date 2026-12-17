@@ -95,6 +95,26 @@ def test_tim_chat_khong_nham_ten_rieng():
     assert ban_do.tim_chat("Khu vực châu Á - Thái Bình Dương") is None
     assert ban_do.tim_chat("Ông Nguyễn Quang Vinh cho biết") is None
     assert ban_do.tim_chat("Đó là niềm vinh dự lớn") is None
+    assert ban_do.tim_chat("Một trạm đặt tại Công viên Hội An, phường Hạc Thành") is None
+
+
+def test_ban_do_chi_chi_dia_phuong_cua_tin(tmp_path, cfg):
+    tin = {"id": "x", "tieu_de": "Thanh Hóa thử nghiệm trạm tự phục vụ",
+           "cau": ["Mở đầu tin.", "Đoàn công tác từ Hà Nội đã đến khảo sát mô hình này.", "Mô hình được nhân rộng ở Thanh Hóa trong năm nay."]}
+    ch = dung.canh_dong(tin, "short", tmp_path / "h", cfg)
+    assert [c["dong"].get("ten") for c in ch] == [None, None, "Thanh Hóa"]
+
+
+def test_nhan_gon_khong_cut_nghia():
+    ng = lambda c: do_hoa.nhan_gon(c, *do_hoa.tim_so_lieu([c]))
+    assert ng("Đến nay, hơn 700 hộ đã xây xong nhà.") == ("hơn 700 hộ", "")
+    assert ng("Mức độ tìm kiếm về du lịch Việt Nam tại các thị trường mục tiêu cần tăng 35%.")[1] == ""
+    assert ng("Tổng kinh phí là 500 tỷ đồng.")[0] == "500 tỷ đồng"
+
+
+def test_chu_thumbnail_do_hoa():
+    from kenh_tin_viet import kenh
+    assert kenh.chu_do_hoa("Nghệ An hỗ trợ tới 250 triệu đồng cho hộ rời vùng sạt lở") == ("250 triệu đồng", "Nghệ An hỗ trợ")
 
 
 def test_ve_nen_ban_do_du_hai_quan_dao_trong_khung(tmp_path, cfg):

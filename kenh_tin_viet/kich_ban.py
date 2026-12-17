@@ -42,7 +42,7 @@ def tu_khoa_ten_doc(ten_doc: str) -> list[str]:
 
 def cho_phep(cfg: dict, ten_doc: str, nam: int | None = None) -> list[str]:
     """Từ được miễn kiểm định: tên báo đọc thành lời, tên kênh, năm hiện tại."""
-    ds = tu_khoa_ten_doc(ten_doc) + tu_khoa_ten_doc(cfg["kenh"].get("ten", "")) + ["Theo"]
+    ds = tu_khoa_ten_doc(ten_doc) + tu_khoa_ten_doc(cfg["kenh"].get("ten", "")) + ["Theo", "TP"]
     if nam:
         ds.append(str(nam))
     return ds
@@ -50,10 +50,10 @@ def cho_phep(cfg: dict, ten_doc: str, nam: int | None = None) -> list[str]:
 
 def tao_prompt(chinh: dict, van_ban: str, kieu: str, ghi_chu_loi: str = "") -> str:
     if kieu == "short":
-        n_cau, gioi_han = 8, 3600
-        yeu_cau = ("Viết lời đọc cho một video tin ngắn (khoảng 50 giây, tổng cộng khoảng 110 từ) gồm đúng 8 câu. "
-                   "Thứ tự ý: câu 1 sự việc chính; câu 2-5 các chi tiết và số liệu quan trọng; câu 6-7 bối cảnh hoặc lý do NẾU bài nêu; "
-                   "câu 8 bước tiếp theo hoặc tác động NẾU bài nêu (bài không nêu thì thêm một chi tiết khác của bài).")
+        n_cau, gioi_han = 9, 3600
+        yeu_cau = ("Viết lời đọc cho một video tin ngắn (khoảng 50 giây, tổng cộng khoảng 145 từ) gồm đúng 9 câu. "
+                   "Thứ tự ý: câu 1 sự việc chính; câu 2-6 các chi tiết và số liệu quan trọng; câu 7-8 bối cảnh hoặc lý do NẾU bài nêu; "
+                   "câu 9 bước tiếp theo hoặc tác động NẾU bài nêu (bài không nêu thì thêm một chi tiết khác của bài).")
     else:
         n_cau, gioi_han = 9, 5000
         yeu_cau = ("Viết lời đọc cho một mục trong bản tin tổng hợp (khoảng 1 phút, tổng cộng khoảng 140 từ) gồm đúng 9 câu. "
@@ -96,7 +96,7 @@ def kiem_hinh_thuc(tieu_de: str, cau: list[str], chinh: dict, kieu: str) -> list
     tong = " ".join(cau)
     if not tieu_de or len(tieu_de) > 100 or len(tieu_de) < 15:
         loi.append("tiêu đề thiếu hoặc không dài 15-100 ký tự")
-    lo, hi = (6, 10) if kieu == "short" else (7, 12)
+    lo, hi = (6, 11) if kieu == "short" else (7, 12)
     if not lo <= len(cau) <= hi:
         loi.append(f"số câu {len(cau)} ngoài khoảng {lo}-{hi}")
     dau = bo_dau(" ".join(cau[:2]))
@@ -110,10 +110,10 @@ def kiem_hinh_thuc(tieu_de: str, cau: list[str], chinh: dict, kieu: str) -> list
         if t in tong.lower():
             loi.append(f"từ cấm '{t}'")
     n_tu = len(tong.split())
-    toi_thieu = 80 if kieu == "short" else 100
+    toi_thieu = 110 if kieu == "short" else 100
     if n_tu < toi_thieu:
         loi.append(f"quá ngắn ({n_tu} từ, cần >= {toi_thieu})")
-    toi_da = 165 if kieu == "short" else 300
+    toi_da = 190 if kieu == "short" else 300
     if n_tu > toi_da:
         loi.append(f"quá dài ({n_tu} từ, tối đa {toi_da})")
     return loi

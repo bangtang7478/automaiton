@@ -143,8 +143,24 @@ def chu_thumbnail(tieu_de: str) -> str:
     return " ".join(rut_gon(re.split(r"[:;]", tieu_de)[0], 28).split()[:5])
 
 
+_SO_TIEU_DE = re.compile(r"\d[\d.,]*\d?\s*(?:%|(?:nghìn |triệu |tỷ )?(?:đồng|usd|người|căn|hộ|nước|dự án|km|tấn|ha)?)", re.I)
+
+
+def chu_do_hoa(tieu_de: str) -> tuple[str, str]:
+    """(chữ lớn, dòng phụ): con số kèm đơn vị trong tiêu đề làm chữ lớn, phần trước số làm dòng phụ; không có số thì cụm đầu."""
+    m = _SO_TIEU_DE.search(tieu_de)
+    if m and len(m.group(0).strip()) >= 2 and not re.fullmatch(r"(19|20)\d\d", m.group(0).strip()):
+        dau = re.sub(r"\s+(tới|đến|gần|hơn|khoảng|đạt|vào|là|chi)$", "", tieu_de[:m.start()].strip())
+        return m.group(0).strip(), rut_gon(dau, 24)
+    return rut_gon(re.split(r"[:;]", tieu_de)[0], 30), ""
+
+
 def tao_thumbnail(cfg: dict, tieu_de: str, seed: str, out: Path, thu_muc_hinh: Path, anh_nen: Path | None = None,
                   chu: str | None = None) -> Path:
+    if anh_nen is None and cfg.get("phong_cach", {}).get("do_hoa_dong", True):
+        from kenh_chung import bien_tap
+        lon, phu = (chu, "") if chu is not None else chu_do_hoa(tieu_de)
+        return thumbnail.tao_do_hoa(lon, bien_tap.chon_hinh(tieu_de) if tieu_de else "lich", out, cfg, phu=phu)
     thu_muc_hinh.mkdir(parents=True, exist_ok=True)
     if anh_nen is None:
         font = cau_hinh.duong_font(cfg)

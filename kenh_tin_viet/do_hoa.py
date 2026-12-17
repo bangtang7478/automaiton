@@ -13,6 +13,9 @@ from . import ban_do
 
 CHUYEN_MUC = [  # (nhãn hiển thị, từ khoá) — nhãn là chuyên mục, KHÔNG phải tên báo
     ("THỜI TIẾT", ["thời tiết", "bão", "áp thấp", "mưa", "rét", "nắng nóng", "lũ", "sạt lở", "gió mùa", "không khí lạnh"]),
+    ("XÃ HỘI", ["tái định cư", "nhà ở xã hội", "an sinh", "hộ gia đình", "hộ dân", "hộ", "hỗ trợ", "lao động", "việc làm", "người nghèo"]),
+    ("CÔNG NGHỆ", ["chuyển đổi số", "công dân số", "vneid", "định danh điện tử", "trí tuệ nhân tạo", "công nghệ", "dịch vụ công", "tự phục vụ"]),
+    ("DU LỊCH", ["du lịch", "du khách", "khách quốc tế", "điểm đến", "lễ hội"]),
     ("KINH TẾ", ["kinh tế", "gdp", "tăng trưởng", "xuất khẩu", "nhập khẩu", "giá vàng", "lãi suất", "doanh nghiệp",
                  "thị trường", "đầu tư", "ngân sách", "thuế", "tỷ giá", "lạm phát", "trái phiếu"]),
     ("GIAO THÔNG", ["cao tốc", "sân bay", "đường sắt", "giao thông", "cầu", "metro", "đường bộ"]),
@@ -201,6 +204,25 @@ def tim_so_lieu(cau: list[str]) -> tuple[str, str] | None:
             if tot is None or diem > tot[0]:
                 tot = (diem, so_hien, nhan)
     return (tot[1], tot[2]) if tot else None
+
+
+def nhan_gon(cau: str, so: str, nhan: str) -> tuple[str, str]:
+    """Nhãn dưới con số khi đã có phụ đề: chỉ giữ cụm chắc chắn trọn nghĩa (danh từ then chốt, hoặc chữ ngay sau số).
+    Số không có đơn vị thì ghép danh từ đứng sau ("hơn 700" -> "hơn 700 hộ") để không trơ con số."""
+    i = cau.find(so)
+    sau = cau[i + len(so):] if i >= 0 else ""
+    if nhan.lower().startswith(_NEO) or (sau and sau.strip().lower().startswith(nhan.lower())):
+        return so, nhan
+    if re.search(r"\d$", so):
+        tu = []
+        for w in sau.split():
+            if re.sub(r"\W", "", w).lower() in _DUOI_BO | _DAU_BO | {"bị", "vẫn", "chưa", "trong", "trở"} or len(tu) == 3:
+                break
+            tu.append(w)
+            if w[-1] in ",.;:":
+                break
+        so = " ".join([so, *tu]).rstrip(",.;:")
+    return so, ""
 
 
 def the_so_lieu(so: str, nhan: str, rong: int, cao: int, font: str, mau: dict, out: str | Path, seed: str = "") -> Path:

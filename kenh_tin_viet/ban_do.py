@@ -145,6 +145,11 @@ def _font(duong: str, pt: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(duong, pt)
 
 
+# "Công viên Hội An" ở Thanh Hoá, "đường Điện Biên"... là tên công trình, không phải địa phương đó
+_CONG_TRINH = re.compile(r"(?<!\w)(công viên|đường|phố|cầu|chợ|trường|bệnh viện|khách sạn|quảng trường|ngã tư|ngã ba|bến xe|ga|toà nhà|tòa nhà|"
+                         r"nhà máy|câu lạc bộ|công ty|ngân hàng|khu đô thị|rạp|sân vận động|đại lộ|hồ|sông)\s+$", re.I)
+
+
 def tim_chat(cau: str) -> str | None:
     """Địa phương viết ĐÚNG dấu, đúng hoa thường và đứng riêng trong câu. Bỏ khi dính từ viết hoa khác
     ("Thái Bình Dương", "Nguyễn Văn Vinh", "Báo Hà Nội Mới") để bản đồ không chỉ nhầm chỗ."""
@@ -155,6 +160,8 @@ def tim_chat(cau: str) -> str | None:
             if truoc and truoc[1][0].isupper() and truoc[1] not in ("TP", "Tỉnh", "Tại", "Ở", "UBND", "Phố"):
                 continue
             if sau and sau[1][0].isupper():
+                continue
+            if _CONG_TRINH.search(cau[:m.start()]):
                 continue
             if tot is None or (m.start(), -len(ten)) < tot[0]:
                 tot = ((m.start(), -len(ten)), BIEN_THE.get(ten, ten))
