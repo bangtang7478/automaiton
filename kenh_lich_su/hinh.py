@@ -10,7 +10,7 @@ from kenh_chung import nguon_media
 
 log = logging.getLogger("kenh_lich_su.hinh")
 # hình không kể được chuyện (bản đồ, sơ đồ có chữ, huy hiệu) hoặc không phù hợp khán giả phổ thông
-_BO = re.compile(r"\b(maps?|atlas|regions?|states|equidistant|orthographic|projection|satellite|from space|city lights|airlines?|airport|airbus|boeing|spacesuit|construction|karte|mapa|carte|plan|diagram|chart|graph|logo|icon|flag|coat of arms|seal of|locator|blank|template|stub|signature|"
+_BO = re.compile(r"\b(maps?|routes?|atlas|regions?|states|equidistant|orthographic|projection|satellite|from space|city lights|airlines?|airport|airbus|boeing|spacesuit|construction|karte|mapa|carte|plan|diagram|chart|graph|logo|icon|flag|coat of arms|seal of|locator|blank|template|stub|signature|"
                  r"screenshot|text|page|title ?page|cover|book|newspaper|document|manuscript page|stamp|banknote|sheet|table|haplogroup|network|"
                  r"corpses?|dead bod(y|ies)|executions?|executed|lynch\w*|massacres?|victims?|mutilat\w*|beheading|hanged|atrocit\w*|wounded|"
                  r"nude|naked|erotic\w*|breasts?|genital\w*|phallus|phallic)\b", re.I)
