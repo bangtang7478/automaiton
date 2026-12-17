@@ -7,7 +7,7 @@ Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_
 | Nhánh | Gói | Ngôn ngữ, giọng | Định dạng | Giờ đăng (giờ VN) |
 |---|---|---|---|---|
 | kenh-tin-khoa-hoc | `kenh_tin_khoa_hoc` | EN, Kokoro `am_michael` | Short 45–60s khi có tin nóng (tối đa 3/ngày) + 1 video dài tổng hợp 8–12 phút/ngày (bỏ nếu < 3 tin) | Short: ngay khi xong; dài: 08:00 |
-| kenh-lich-su | `kenh_lich_su` | EN, Kokoro `bm_george` | 1 video dài 10–12 phút + 1 Short 30–45s cùng tập, lịch sử thế giới theo dòng thời gian | 07:00 (Short 12 tiếng trước/sau tuỳ cấu hình) |
+| kenh-lich-su | `kenh_lich_su` | EN, Kokoro `bm_george` | 1 video dài 10–12 phút + 1 Short 30–45s cùng tập, lịch sử thế giới theo dòng thời gian | 07:00 (Short cùng tập sau đó 12 tiếng, 19:00) |
 | kenh-tin-viet | `kenh_tin_viet` | VI, VieNeu "Minh Đức" | Short 45–60s khi có tin (tối đa 4/ngày) + video dài tổng hợp | Short: ngay; dài: 20:00 |
 | (giữ nguyên) | Băng Băng Audio | VI, Ngọc Huyền | ~1 giờ | 11:00 và 19:00 |
 

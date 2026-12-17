@@ -1,0 +1,126 @@
+1 | cave painting Lascaux; Homo erectus skull; stone handaxe; Homo sapiens skull fossil; Paleolithic tools; mammoth painting prehistoric; Neanderthal reconstruction; Altamira bison
+2 | Neolithic pottery; wheat field harvest; Neolithic stone axe; Çatalhöyük; sickle harvest ancient Egypt tomb; sheep herd painting; Neolithic figurine; goat herding
+3 | Göbekli Tepe; Neolithic statue Anatolia; Nevali Cori; gazelle painting; Neolithic stone carving; Şanlıurfa landscape
+4 | Sumerian cuneiform tablet; Sumerian statue worshiper; Standard of Ur; Ziggurat of Ur; cylinder seal Mesopotamia; Uruk; Gudea statue; Euphrates river
+5 | Narmer Palette; Predynastic Egypt pottery; Early Dynastic Egypt; Saqqara; Egyptian ivory label; Nile river painting; Abydos Egypt
+6 | Great Pyramid of Giza; Khufu statue; pyramids Giza 19th century; Great Sphinx photograph; Old Kingdom Egypt relief; Giza painting; Egyptian boat model
+7 | Mohenjo-daro; Indus valley seal; Harappa pottery; Indus civilization figurine; Indus river; Harappa ruins
+8 | Code of Hammurabi; Old Babylonian tablet; Babylonian relief; Hammurabi; Babylon ruins; Mesopotamian terracotta plaque
+9 | Shang dynasty bronze vessel; oracle bone; Shang jade; Yu the Great; Chinese ritual bronze; Yellow River
+10 | Hùng King temple; Đông Sơn bronze; Red River Vietnam; Tonkin landscape; Vietnam rice field old photograph; Annam old photograph
+11 | Knossos palace; Minoan fresco; Minoan pottery; Theseus Minotaur; bull leaping fresco; Minoan seal; Crete landscape painting
+12 | Sea Peoples Medinet Habu; Mycenae lion gate; Hittite relief; Mycenaean vase; Ugarit; Bronze Age sword; Trojan War painting
+13 | Ramesses II statue; Battle of Kadesh relief; Abu Simbel; Hittite chariot; Ramesseum; Egyptian chariot; Egyptian–Hittite peace treaty
+14 | Dong Son drum; Đông Sơn bronze; Dong Son dagger; Indonesian bronze drum; Red River Vietnam; Tonkin old photograph
+15 | Phoenician ship relief; Phoenician glass; Phoenician inscription; Phoenician sarcophagus; Byblos; Tyre Lebanon engraving; murex
+16 | Assyrian relief; Ashurnasirpal II; Lamassu; Nineveh relief lion hunt; Tiglath-Pileser III; Nimrud palace; Assyrian ivory
+17 | Ishtar Gate; Hanging Gardens of Babylon; Nebuchadnezzar II; Babylon lion panel; Tower of Babel; Babylonian tablet; Neo-Babylonian
+18 | Cyrus the Great; Tomb of Cyrus; Persepolis relief; Achaemenid; Cyrus Cylinder; Pasargadae; Persian gold rhyton
+19 | Buddha statue Gandhara; Life of Buddha painting; Bodh Gaya; Siddhartha great departure relief; Sarnath; Buddha meditation sculpture
+20 | Confucius portrait; Laozi; Confucius painting; Warring States bronze; Spring and Autumn period bronze; Mencius; Confucian temple
+21 | Acropolis of Athens painting; Pericles; Parthenon; Athenian vase; Solon; Cleisthenes; Agora Athens; Athena owl coin
+22 | Battle of Marathon; Leonidas Thermopylae; Battle of Salamis painting; Greek hoplite vase; Xerxes; Darius I relief; Greek trireme
+23 | Peloponnesian War; Pericles funeral oration; Alcibiades; Greek hoplite helmet; Athenian trireme relief; Plague of Athens; Spartan
+24 | Alexander the Great; Alexander mosaic; Battle of Issus painting; Alexander entering Babylon; Darius III; Alexander coin; Bucephalus
+25 | Ashoka pillar; Sanchi stupa; Maurya sculpture; Ashoka inscription; Sarnath lion capital; Maurya empire terracotta
+26 | Cổ Loa; An Dương Vương; Đông Sơn bronze; crossbow trigger bronze; Tonkin citadel; Red River Vietnam
+27 | Terracotta Army; Qin Shi Huang; Great Wall of China 19th century; Qin dynasty bronze; First Emperor painting; Xi'an
+28 | Hannibal crossing the Alps; Hannibal bust; Battle of Zama; Battle of Cannae; Carthage ruins; Scipio Africanus; Alps painting
+29 | Silk Road; Han dynasty pottery; Han dynasty horse; Zhang Qian; Han dynasty tomb relief; Emperor Wu of Han; Camel caravan painting
+30 | Nanyue king jade; Zhao Tuo; Han dynasty jade suit; Guangzhou old photograph; Nanyue; Han dynasty bronze
+31 | Julius Caesar bust; Death of Caesar painting; Vercingetorix; Crossing the Rubicon; Caesar coin; Roman Forum; Cleopatra and Caesar
+32 | Augustus of Prima Porta; Battle of Actium; Augustus coin; Roman Forum painting; Ara Pacis; Cleopatra Mark Antony; Livia
+33 | Trưng sisters; Hai Bà Trưng; Đông Hồ painting; Ma Yuan general; Han dynasty soldier; elephants war Vietnam; Dong Son drum
+34 | Pompeii painting; Vesuvius eruption painting; Pompeii fresco; Last Day of Pompeii; Pompeii ruins; Herculaneum; Pliny
+35 | Trajan; Trajan's Column; Hadrian; Marcus Aurelius; Pantheon Rome painting; Roman road; Colosseum painting; Roman aqueduct
+36 | Lady Triệu; Bà Triệu; Đông Hồ painting; war elephant; Eastern Wu; Thanh Hoa; Annam old photograph
+37 | Three Kingdoms China; Cao Cao; Zhuge Liang; Battle of Red Cliffs painting; Guan Yu; Liu Bei; Sun Quan
+38 | Constantine the Great; Battle of the Milvian Bridge; Constantinople engraving; Constantine coin; Arch of Constantine; Council of Nicaea; Hagia Sophia
+39 | Fall of Rome painting; Attila; Sack of Rome Alaric; Romulus Augustulus; Odoacer; Destruction Course of Empire; Honorius
+40 | Lý Nam Đế; Red River Vietnam; Liang dynasty; Tonkin landscape; pagoda Hanoi old photograph; Southern dynasties China sculpture
+41 | Justinian mosaic; Theodora; Hagia Sophia; Byzantine gold coin; Belisarius; Constantinople engraving; Ravenna mosaic
+42 | Mecca Kaaba; Quran manuscript; Dome of the Rock; Umayyad Mosque; Umayyad coin; Medina mosque engraving; Arabian desert caravan painting; Abbasid ceramic
+43 | Tang dynasty sancai horse; Emperor Taizong of Tang; Tang dynasty painting; Wu Zetian; Giant Wild Goose Pagoda; Li Bai; Tang dynasty camel; Yang Guifei
+44 | Charlemagne; Coronation of Charlemagne; Charlemagne Dürer; Aachen Cathedral; Charlemagne statue; Alcuin; Roland
+45 | Viking ship; Vikings painting; Oseberg ship; Leif Erikson; Viking sword; Lindisfarne; rune stone; Norse
+46 | Angkor Wat; Angkor Thom Bayon; Khmer sculpture; Angkor Wat Mouhot; Apsara relief; Jayavarman VII; Ta Prohm
+47 | Ngô Quyền; Bạch Đằng; Hạ Long Bay; Tonkin river old photograph; Chinese junk; Annam old photograph
+48 | Hoa Lư; Đinh Bộ Lĩnh; Lê Đại Hành; Ninh Bình; Tonkin landscape; Song dynasty soldier; Annam old photograph
+49 | Bayeux Tapestry; Battle of Hastings; William the Conqueror; Harold Godwinson; Domesday Book; Tower of London; Norman castle
+50 | Thăng Long; Hanoi old photograph; Temple of Literature Hanoi; One Pillar Pagoda; Lý dynasty; Hanoi citadel; dragon Vietnam
+51 | Lý Thường Kiệt; Song dynasty painting; Song dynasty warship; Lý dynasty; Wang Anshi; Guangxi landscape; Cham sculpture
+52 | First Crusade; Siege of Jerusalem 1099; Urban II Clermont; Siege of Antioch; Godfrey of Bouillon; Jerusalem David Roberts; Crusader
+53 | Along the River During the Qingming Festival; Song dynasty painting; Chinese compass; Song dynasty ceramic; Su Song clock; Chinese junk; movable type China
+54 | Saladin; Battle of Hattin; Jerusalem David Roberts; Richard the Lionheart; Third Crusade; Guy of Lusignan; Damascus engraving
+55 | Genghis Khan; Mongol warrior; Mongol archers; Mongolia steppe; Jami al-tawarikh; Ögedei Khan; Mongol siege; Kublai Khan
+56 | Magna Carta; King John; Runnymede; Stephen Langton; medieval barons; English parliament medieval; Windsor Castle painting
+57 | Mongol warrior; Kublai Khan; Trần dynasty; Mongol archers; Trần Nhân Tông; Mongol fleet; Tonkin landscape; Hanoi old photograph
+58 | Trần Hưng Đạo; Bạch Đằng; Mongol fleet; Hạ Long Bay; Trần dynasty; Chinese junk; Kublai Khan
+59 | Marco Polo; Kublai Khan; Catalan Atlas; Marco Polo travels miniature; Venice painting; Silk Road caravan; Yuan dynasty painting
+60 | Mansa Musa; Catalan Atlas; Timbuktu; Djenné mosque; Mali gold; Timbuktu engraving; camel caravan Sahara; Malian terracotta
+61 | Black Death; Triumph of Death Bruegel; plague doctor; Danse Macabre; medieval town; Plague painting; rat; flagellants
+62 | Hundred Years' War; Joan of Arc; Battle of Agincourt; Battle of Crécy; Siege of Orléans; Edward III; Charles VII of France; English longbow
+63 | Zheng He; Ming dynasty ship; Yongle Emperor; giraffe tribute Ming; Ming dynasty porcelain; Chinese junk; Forbidden City
+64 | Lê Lợi; Hoàn Kiếm Lake; Turtle Tower; Lam Sơn; Nguyễn Trãi; Yongle Emperor; Ming dynasty soldiers; Lê dynasty
+65 | Fall of Constantinople; Mehmed II; Siege of Constantinople; Constantine XI; Hagia Sophia; Ottoman cannon; Walls of Constantinople; Janissary
+66 | Johannes Gutenberg; Gutenberg Bible; printing press; printing workshop engraving; Mainz engraving; medieval scribe; movable type
+67 | Lê Thánh Tông; Temple of Literature Hanoi; Lê dynasty; Vietnamese ceramics 15th century; Cham sculpture; Hanoi old photograph; mandarin Annam
+68 | Aztec sun stone; Tenochtitlan; Codex Mendoza; Aztec sculpture; Moctezuma II; Templo Mayor; Aztec warrior; Aztec mask
+69 | Machu Picchu; Inca tunic; Cusco; Inca gold; Sacsayhuamán; Atahualpa; Pachacuti; quipu; Andes
+70 | Christopher Columbus; Landing of Columbus; Santa Maria ship; Queen Isabella Columbus; Columbus portrait; caravel; Taíno
+71 | Leonardo da Vinci self portrait; Leonardo da Vinci drawing; Sistine Chapel; Michelangelo David; Florence painting; Vitruvian Man; Lorenzo de' Medici; Michelangelo portrait
+72 | Martin Luther; Luther Diet of Worms; Ninety-five Theses; Cranach Luther; John Calvin; Wartburg; Charles V; Reformation
+73 | Ferdinand Magellan; Magellan ship Victoria; Strait of Magellan; Juan Sebastián Elcano; Battle of Mactan; carrack; Lapulapu; penguin engraving
+74 | Hernán Cortés; Conquest of Mexico; Moctezuma II; La Malinche; Cuauhtémoc; Tenochtitlan; Lienzo de Tlaxcala
+75 | Suleiman the Magnificent; Siege of Vienna 1529; Süleymaniye Mosque; Roxelana; Ottoman miniature; Battle of Mohács; Istanbul painting; Iznik
+76 | Mạc dynasty; Lê dynasty; Hanoi old photograph; Vietnamese ceramics 16th century; Cao Bằng; Tonkin 17th century; Tonkin landscape
+77 | Akbar; Babur; Shah Jahan; Taj Mahal; Mughal painting; Jahangir; Mughal miniature battle; Red Fort
+78 | Elizabeth I; Spanish Armada; Francis Drake; Mary Queen of Scots; William Shakespeare; Armada Portrait; Elizabethan London
+79 | Tokugawa Ieyasu; Battle of Sekigahara; Edo castle; samurai armor; Toyotomi Hideyoshi; Edo period painting; Nikko Toshogu; Oda Nobunaga
+80 | Tonkin 17th century; Hội An; Trịnh lords; Nguyễn lords; Hanoi 17th century engraving; Annam old photograph; Huế; war elephant
+81 | Thirty Years' War; Defenestration of Prague; Gustavus Adolphus; Peace of Westphalia; Battle of White Mountain; Wallenstein; Battle of Lützen
+82 | Galileo Galilei; Isaac Newton; Nicolaus Copernicus; Johannes Kepler; telescope engraving; Royal Society; Vesalius; Tycho Brahe
+83 | Louis XIV; Palace of Versailles; Hall of Mirrors; Colbert; Louis XIV Rigaud; Molière; Gardens of Versailles painting
+84 | Peter the Great; Saint Petersburg painting; Battle of Poltava; Peter the Great shipbuilding; Charles XII of Sweden; Bronze Horseman; Kremlin painting
+85 | Tây Sơn; Nguyễn Huệ; Quang Trung; Tây Sơn coin; Annam 18th century; Cochinchina engraving; Annam old photograph; war elephant
+86 | Quang Trung; Battle of Ngọc Hồi; Qing army painting; Qianlong Emperor; Qianlong Annam campaign engraving; Hanoi old photograph; Nguyễn Huệ
+87 | Washington Crossing the Delaware; Declaration of Independence Trumbull; George Washington; Boston Tea Party; Battle of Bunker Hill; Surrender of Cornwallis; Benjamin Franklin; Lexington Concord
+88 | Storming of the Bastille; Louis XVI; Marie Antoinette; Robespierre; Tennis Court Oath; Women's March on Versailles; French Revolution painting; Napoleon
+89 | steam engine; James Watt; spinning jenny; Iron Bridge Coalbrookdale; cotton mill; Stephenson Rocket; factory 19th century painting; coal mine
+90 | Gia Long; Huế citadel; Pigneau de Behaine; Nguyễn Phúc Cảnh; Nguyễn dynasty; Huế old photograph; mandarin Annam
+91 | Napoleon Crossing the Alps; Coronation of Napoleon; Battle of Austerlitz; Battle of Waterloo; Napoleon retreat from Moscow; Napoleon portrait; Battle of Borodino
+92 | Opium War; Canton factories; Nemesis steamship; Lin Zexu; Treaty of Nanking; Hong Kong 19th century; Summer Palace Beijing; opium ships
+93 | Revolutions of 1848; barricade 1848; Frankfurt Parliament; Lamartine; Berlin 1848; Vienna 1848; Louis Philippe
+94 | Abraham Lincoln; Battle of Gettysburg; Ulysses S. Grant; Robert E. Lee; Union soldiers photograph; Emancipation Proclamation; Fort Sumter; Appomattox
+95 | Emperor Meiji; Perry Japan; samurai photograph; Tokyo Meiji ukiyo-e; Iwakura mission; Satsuma; Yokohama ukiyo-e; Japan railway Meiji
+96 | Cochinchina expedition; Saigon 19th century; Siege of Tourane; Tự Đức; Phan Thanh Giản; Tonkin campaign; Francis Garnier; Henri Rivière
+97 | Berlin Conference 1884; Henry Morton Stanley; Cecil Rhodes; Menelik II; Battle of Adwa; David Livingstone; Africa 19th century engraving; Congo river steamer
+98 | Wright Flyer; Wright brothers; Kitty Hawk; Wright glider; Orville Wright; Wilbur Wright; biplane 1909; Samuel Langley aerodrome
+99 | Archduke Franz Ferdinand; Sarajevo 1914; mobilization 1914; Kaiser Wilhelm II; August 1914; Nicholas II; World War I recruiting; Schlieffen
+100 | trench World War I; Western Front 1916; Battle of the Somme; World War I soldiers trench; gas mask World War I; tank Mark I; No man's land; Verdun
+101 | Russian Revolution 1917; Vladimir Lenin; Winter Palace; Nicholas II; Petrograd 1917; Alexander Kerensky; Leon Trotsky; Red Guards
+102 | 1918 influenza; influenza hospital 1918; Red Cross 1918 influenza; mask 1918; Camp Funston; nurse 1918; influenza poster
+103 | Great Depression; Migrant Mother; bank run 1931; breadline; Wall Street 1929; Dust Bowl; Franklin D. Roosevelt; Works Progress Administration
+104 | Warsaw 1939; Invasion of Poland 1939; London 1939; Winston Churchill; Neville Chamberlain; Danzig 1939; evacuation children 1939; Westerplatte
+105 | Attack on Pearl Harbor; USS Arizona; Roosevelt declaration of war; Japanese aircraft carrier 1941; Battleship Row; Isoroku Yamamoto; Pearl Harbor 1941
+106 | D-Day landing; Omaha Beach; Eisenhower 1944; Normandy 1944; landing craft 1944; Utah Beach; paratroopers 1944; Mulberry harbour
+107 | Hiroshima 1945; Surrender of Japan; USS Missouri 1945; Enola Gay; Harry S. Truman; Trinity test; Atomic Bomb Dome; Potsdam Conference
+108 | Hanoi 1945; Ho Chi Minh 1945; Hanoi Opera House; Bảo Đại; Ba Đình; Saigon 1945; Vietnam old photograph
+109 | United Nations 1945; San Francisco Conference 1945; Eleanor Roosevelt declaration; United Nations Charter; UN headquarters New York; Dumbarton Oaks; Yalta Conference
+110 | Mahatma Gandhi; Jawaharlal Nehru; Muhammad Ali Jinnah; Mountbatten; Salt March; India 1947; Delhi old photograph; refugee train 1947
+111 | Mao Zedong 1949; Chiang Kai-shek; Beijing 1949; Chinese Civil War; Shanghai 1949; Nanjing 1949; Sun Yat-sen
+112 | Korean War; Inchon landing; Douglas MacArthur Korea; Korean armistice; Seoul 1950; Panmunjom; Busan 1950; Chosin Reservoir
+113 | Dien Bien Phu 1954; Geneva Conference 1954; Võ Nguyên Giáp; Indochina War 1954; Hanoi 1954; Muong Thanh; C-119 Indochina
+114 | Sputnik; Explorer 1; Yuri Gagarin; Wernher von Braun; Vanguard rocket; Alan Shepard; Laika; Mercury Redstone
+115 | Cuban Missile Crisis; John F. Kennedy ExComm; U-2 aircraft; Nikita Khrushchev Kennedy; Cuba missile site 1962; USS naval quarantine 1962; Adlai Stevenson United Nations
+116 | March on Washington 1963; Martin Luther King; Rosa Parks; Selma Montgomery march; Civil Rights Act 1964 Johnson; Little Rock Nine; sit-in 1960; Lincoln Memorial 1963
+117 | Vietnam War helicopter; Saigon 1965; Lyndon Johnson Vietnam; Paris Peace Accords 1973; Da Nang 1965; Hue 1968; antiwar demonstration 1967; Vietnam War 1966
+118 | Apollo 11; Buzz Aldrin Moon; Neil Armstrong; Saturn V launch; Eagle lunar module; Earthrise; mission control 1969; Apollo 11 crew
+119 | Saigon 1975; Operation Frequent Wind; Independence Palace Saigon; Operation New Life; Saigon street; USS Midway 1975; Gerald Ford 1975
+120 | Berlin Wall 1989; Berlin Wall; Brandenburg Gate 1989; Checkpoint Charlie; Ronald Reagan Berlin; Berlin Wall construction 1961; Berlin airlift
+121 | Hanoi street; Ho Chi Minh City skyline; Vietnam rice field; Saigon street; Vietnam market; Mekong Delta; Hanoi; Vietnam factory
+122 | Mikhail Gorbachev; Moscow 1991; Red Square; Reagan Gorbachev; Boris Yeltsin; Kremlin Moscow; Baltic Way; Soviet Union 1991
+123 | NeXT computer; CERN; server room; early personal computer; Mosaic browser; computer 1990s; internet cable; data center
+124 | World Trade Center; New York skyline Twin Towers; National September 11 Memorial; Tribute in Light; Pentagon memorial; firefighters September 2001; One World Trade Center
+125 | smartphone; iPhone; cell phone tower; mobile phone 1990s; touchscreen; BlackBerry phone; people using smartphone; circuit board
+126 | SARS-CoV-2; COVID-19 vaccine; empty street 2020; face mask 2020; hospital 2020 COVID; coronavirus electron microscope; vaccination 2021; social distancing

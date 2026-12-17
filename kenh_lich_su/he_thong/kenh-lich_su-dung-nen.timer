@@ -1,0 +1,10 @@
+[Unit]
+Description=Hen gio: Kenh lich_su: dung video nen
+
+[Timer]
+OnCalendar=*-*-* 21:00:00 Asia/Ho_Chi_Minh
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

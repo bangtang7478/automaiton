@@ -1,0 +1,12 @@
+[Unit]
+Description=Kenh lich_su: dung video nen
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/automaiton
+ExecStart=/root/automaiton/.venv/bin/python -m kenh_chung chay lich_su dung-nen
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=infinity
+Nice=19
+IOSchedulingClass=idle
