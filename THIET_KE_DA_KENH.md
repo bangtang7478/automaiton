@@ -1,6 +1,6 @@
 # Thiết kế hệ thống đa kênh (đã chốt 11/12/2026)
 
-Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_chung/`; nhánh kênh tách ra từ `kenh-chung` và thêm thư mục kênh của mình. Kênh người que và kênh phốt KHÔNG đẩy lên GitHub. Nhánh `kenh-audio-trung-sinh` giữ nguyên, không đụng.
+Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_chung/`; nhánh kênh tách ra từ `kenh-chung` và thêm thư mục kênh của mình. Kênh người que và kênh phốt đã bỏ (17/12/2026). Nhánh `kenh-audio-trung-sinh` giữ nguyên, không đụng.
 
 ## Các kênh
 
@@ -9,7 +9,6 @@ Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_
 | kenh-tin-khoa-hoc | `kenh_tin_khoa_hoc` | EN, Kokoro `am_michael` | Short 45–60s khi có tin nóng (tối đa 3/ngày) + 1 video dài tổng hợp 8–12 phút/ngày (bỏ nếu < 3 tin) | Short: ngay khi xong; dài: 08:00 |
 | kenh-lich-su | `kenh_lich_su` | EN, Kokoro `bm_george` | 1 video dài 10–12 phút + 1 Short 30–45s cùng tập, lịch sử thế giới theo dòng thời gian | 07:00 (Short 12 tiếng trước/sau tuỳ cấu hình) |
 | kenh-tin-viet | `kenh_tin_viet` | VI, VieNeu "Minh Đức" | Short 45–60s khi có tin (tối đa 4/ngày) + video dài tổng hợp | Short: ngay; dài: 20:00 |
-| (không đẩy) | người que tài chính | EN, Kokoro `am_michael` | Short + dài | 06:00 và 23:00 |
 | (giữ nguyên) | Băng Băng Audio | VI, Ngọc Huyền | ~1 giờ | 11:00 và 19:00 |
 
 Giờ đăng tính theo người xem Mỹ cho kênh tiếng Anh (07:00 VN = 19:00 New York).
@@ -24,7 +23,7 @@ Giờ đăng tính theo người xem Mỹ cho kênh tiếng Anh (07:00 VN = 19:0
 ## Lịch máy và ưu tiên
 - Săn tin: systemd timer mỗi 30 phút (tin khoa học 24/24, tin Việt 06:00–23:00). Việc săn tin giữ khoá ưu tiên `kenh_chung.khoa`.
 - Dựng bản tin dài: tin Việt 18:30–19:45 → đăng 20:00; tin khoa học dựng 06:00–07:45 → đăng 08:00.
-- Lịch sử và người que dựng từ 21:00 với `nice -n 19` + `ionice -c3`, luôn làm trước cho 1–2 ngày sau; giữa các bước gọi `khoa.nhuong_uu_tien()` để tạm dừng khi kênh tin đang chạy.
+- Lịch sử dựng từ 21:00 với `nice -n 19` + `ionice -c3`, luôn làm trước cho 1–2 ngày sau; giữa các bước gọi `khoa.nhuong_uu_tien()` để tạm dừng khi kênh tin đang chạy.
 - Băng Băng Audio: 01:00–05:00 như cũ.
 - Video đã đăng xong thì xoá bản cục bộ (ổ đĩa ít). Ollama chỉ bật khi viết kịch bản, xong thì tắt.
 - Mỗi kênh một project Google Cloud và một token YouTube riêng (hạn mức 10.000 đơn vị/ngày/project). Trước khi project được duyệt kiểm định, video bị khoá riêng tư → agent xuất `dang_tay.txt`.
