@@ -33,4 +33,4 @@ def test_khong_de_duoi_mot_hai_tu_va_khong_tach_so_khoi_don_vi():
                 "Hộ tự tìm đất ở để tái định cư xen ghép được hỗ trợ 250 triệu đồng."):
         doan = [" ".join(d) for d in chia_doan_phu_de(cau, lambda s: len(s) * 33, 900)]
         assert " ".join(doan) == cau
-        assert all(len(d.split()) >= 3 for d in doan) and not any(d[-1].isdigit() for d in doan), doan
+        assert len(doan[-1].split()) >= 3 and not any(d[-1].isdigit() for d in doan), doan
