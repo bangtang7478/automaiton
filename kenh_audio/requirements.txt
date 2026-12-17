@@ -6,4 +6,5 @@ google-auth-oauthlib>=1.1.0
 google-auth-httplib2>=0.2.0
 pytest>=8.0.0
 vieneu>=3.8
+tokenizers<1                  # bản 1.0 bỏ hàm mà VieNeu đang dùng
 # Tùy chọn (chỉ khi bật ve_nhan_vat = true): pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install diffusers transformers accelerate
