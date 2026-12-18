@@ -1,0 +1,65 @@
+{
+  "ghi_chu": "Kịch bản mẫu viết tay (không qua Ollama) để thử đường dựng thật: chủ đề unpaid toll text scam. Bản dài rút gọn, Short ~30 giây. Dữ kiện lấy từ trang FBI IC3 PSA240412 và FTC Consumer Alerts về tin nhắn phí cầu đường.",
+  "dai": {
+    "title": "Unpaid toll text? How to spot the scam",
+    "thumb_words": "DON'T PAY THAT TEXT",
+    "kenh": "sms",
+    "nguoi_gui": "Toll Service",
+    "tieu_email": "",
+    "tin_mau": [
+      "Toll Service: We noticed an unpaid toll balance on your record.",
+      "To avoid a late fee, pay now at [link] today."
+    ],
+    "co_do": [
+      {"cum": "unpaid toll balance", "nhan": "A bill out of nowhere",
+       "say": ["The text says you owe money for tolls, but you never signed up for anything.", "Scammers send the same message to huge numbers of people and hope a few have driven on a toll road."]},
+      {"cum": "To avoid a late fee", "nhan": "Threat of a fee",
+       "say": ["A fee that grows if you wait is a classic pressure tactic.", "It is meant to make you pay before you think."]},
+      {"cum": "pay now at [link]", "nhan": "Pay through a link",
+       "say": ["The link is built to look like a real toll service, but it leads to a fake page.", "That page is designed to collect your card details."]}
+    ],
+    "dong_tien": ["Text arrives", "Fake page opens", "Card details typed", "Money gone"],
+    "hook": ["A text says you owe money for an unpaid toll, and you have to pay right now."],
+    "story": [
+      "It starts with a text message from a number you do not know.",
+      "The message says you owe money for an unpaid toll.",
+      "It tells you to pay quickly to avoid a late fee.",
+      "The link in the message opens a page that looks like a real toll service.",
+      "There, you are asked to type your card details, and the scammers take them."
+    ],
+    "why": [
+      {"nhan": "Urgency", "say": ["A deadline makes you act before you think."]},
+      {"nhan": "Small amount", "say": ["The amount looks small, so paying feels easier than checking."]}
+    ],
+    "protect": [
+      {"nhan": "Do not tap the link", "say": ["Do not tap the link, even if the page would look official."]},
+      {"nhan": "Check on your own", "say": ["If you have a toll account, open its official website or app yourself and check the balance there."]},
+      {"nhan": "Report, then delete", "say": ["Report the text, then delete it."]}
+    ],
+    "if_hit": [
+      {"nhan": "Call your card company", "say": ["If you typed in card details, call your bank or card company right away."]},
+      {"nhan": "Change reused passwords", "say": ["Change any password you reuse on other accounts."]}
+    ],
+    "recap": ["When a text rushes you to pay, slow down and check on your own."],
+    "so_bao_cao": 1,
+    "ket": ["Stay calm, stay skeptical, and take a moment before you click, call or pay."]
+  },
+  "short": {
+    "title": "Unpaid toll text? Do this instead",
+    "thumb_words": "DON'T PAY THAT TEXT",
+    "kenh": "sms",
+    "nguoi_gui": "Toll Service",
+    "tieu_email": "",
+    "tin_mau": [
+      "Toll Service: We noticed an unpaid toll balance on your record.",
+      "To avoid a late fee, pay now at [link] today."
+    ],
+    "hook": ["Got a text that says you owe money for an unpaid toll?"],
+    "how": ["It is probably a scam.", "The message is sent to huge numbers of people at once.", "The link opens a fake page built to collect your card details."],
+    "co_do": [
+      {"cum": "To avoid a late fee", "nhan": "Threat of a fee", "say": ["A fee that grows if you wait is meant to rush you."]}
+    ],
+    "tip": ["Do not tap the link.", "Check your toll account on its official website, then delete the text."],
+    "tip_nhan": ["Do not tap the link", "Check your account directly", "Then delete the text"]
+  }
+}
