@@ -46,6 +46,27 @@ def test_tong_quan_danh_so(cfg, tmp_path):
     ds = [su_kien_quake(), su_kien_quake("usgs:b", 5.1, "80 km N of Ruteng, Indonesia", lat=-7.88, lon=120.36)]
     png = ban_do.ve_tong_quan(ds, cfg, tmp_path / "tq.png", 960, 540)
     assert Image.open(png).size == (960, 540)
-    kh = ban_do.Khung(960, 540, 0.0, ban_do._merc(12), 960 / 360.0)
-    x, y = kh.px(163.9563, 59.3649)
-    assert 0 <= x < 960 and 0 <= y < 540
+    kh = ban_do.khung_tong_quan(ds, 960, 540)
+    xs = [kh.px(e["lon"], e["lat"]) for e in ds]
+    for x, y in xs:                                   # 164E và 120E đều trong 75% giữa khung
+        assert 960 * 0.12 < x < 960 * 0.88 and 0 < y < 540
+    assert xs[0][0] > xs[1][0]                        # 164E nằm bên phải 120E
+    lon, lat = kh.nguoc(*xs[0])
+    assert abs(lon - 163.9563) < 1e-6 and abs(lat - 59.3649) < 1e-6
+    im = Image.open(png).convert("RGB")
+    mau = ban_do.mau_ban_do(cfg)
+    for x, y in xs:                                   # mỗi sự kiện có chấm riêng (màu chữ ở tâm) tại đúng pixel
+        assert im.getpixel((round(x), round(y))) == mau["chu"]
+
+
+def test_tong_quan_qua_kinh_tuyen_180(cfg, tmp_path):
+    ds = [su_kien_quake(lon=179.0, lat=-20.0), su_kien_quake("usgs:b", lon=-178.0, lat=-15.0), su_kien_quake("usgs:c", lon=165.0, lat=-10.0)]
+    kh = ban_do.khung_tong_quan(ds, 1920, 1080)
+    assert abs(abs(kh.lon0) - 172.5) < 15 or abs(kh.lon0) > 165
+    png = ban_do.ve_tong_quan(ds, cfg, tmp_path / "t.png")
+    im = Image.open(png).convert("RGB")
+    mau = ban_do.mau_ban_do(cfg)
+    for e in ds:
+        lon = kh.lon0 + ((e["lon"] - kh.lon0 + 180) % 360) - 180
+        x, y = kh.px(lon, e["lat"])
+        assert 0.1 * 1920 < x < 0.9 * 1920 and im.getpixel((round(x), round(y))) == mau["chu"]

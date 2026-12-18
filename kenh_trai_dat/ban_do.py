@@ -121,14 +121,31 @@ def ve_su_kien(e: dict, rong: int, cao: int, cfg: dict, out: str | Path, k: floa
     return out, [x, y], r
 
 
+def tam_kinh_do(lons: list[float]) -> float:
+    """Kinh độ giữa của cung ngắn nhất chứa mọi điểm (đúng cả khi các điểm nằm hai phía kinh tuyến 180)."""
+    if not lons:
+        return 0.0
+    ls = sorted(((x + 180) % 360) - 180 for x in lons)
+    khe = [(ls[(i + 1) % len(ls)] - ls[i]) % 360 for i in range(len(ls))]
+    i = max(range(len(ls)), key=lambda k: khe[k] if len(ls) > 1 else 0)
+    dau = ls[(i + 1) % len(ls)]
+    dai = (360 - khe[i]) if len(ls) > 1 else 0
+    return ((dau + dai / 2 + 180) % 360) - 180
+
+
+def khung_tong_quan(ds: list[dict], rong: int, cao: int) -> Khung:
+    """Khung thế giới rộng 300 độ, căn giữa theo các sự kiện: sự kiện nằm trong ~75% giữa, nên cú lia/phóng của video không cắt mất."""
+    return Khung(rong, cao, tam_kinh_do([e["lon"] for e in ds]), _merc(12), rong / 300.0)
+
+
 def ve_tong_quan(ds: list[dict], cfg: dict, out: str | Path, rong: int = 1920, cao: int = 1080) -> Path:
     """Bản đồ thế giới với các sự kiện của video, đánh số 1..n theo thứ tự chương."""
     mau = mau_ban_do(cfg)
-    kh = Khung(rong, cao, 0.0, _merc(12), rong / 360.0)
+    kh = khung_tong_quan(ds, rong, cao)
     im = _nen(kh, mau)
     font = ImageFont.truetype(_ch.duong_font(cfg), max(22, rong // 56))
     for i, e in enumerate(ds, 1):
-        x, y = kh.px(e["lon"], e["lat"])
+        x, y = kh.px(kh.lon0 + ((e["lon"] - kh.lon0 + 180) % 360) - 180, e["lat"])    # chọn bản sao gần tâm khung (qua kinh tuyến 180)
         r = max(rong / 110, ban_kinh_do(e) * kh.ty)
         _vong(im, x, y, r, mau, max(2, rong // 640))
         d = ImageDraw.Draw(im)
