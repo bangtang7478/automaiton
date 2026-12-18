@@ -75,10 +75,11 @@ def test_gom_tin_quy_tac_hai_bao():
     def b(ten, td, nhom="bao"):
         return {"tieu_de": td, "tom_tat": "", "url": f"https://{ten}/{td}", "ngay": "2026-12-18T12:00:00Z", "nguon": ten, "nhom": nhom, "doc_duoc": True}
     ds = [b("CBS", "Mortgage rates fall to lowest level in a year"), b("NPR", "Mortgage rates fall to their lowest level this year"),
-          b("Kiplinger", "Social Security checks rise next month"), b("Fed", "Federal Reserve issues statement on interest rates", "goc")]
+          b("Kiplinger", "Social Security checks rise next month", "blog"), b("Fed", "Fed holds interest rates steady", "goc"),
+          b("WaPo", "Gas prices drop before the holidays", "lon")]
     ten = {t["tieu_de"] for t in tin.ung_vien(ds)}
-    assert ten == {"Mortgage rates fall to lowest level in a year", "Federal Reserve issues statement on interest rates"} or \
-        "Social Security checks rise next month" not in ten and len(ten) == 2
+    assert "Social Security checks rise next month" not in ten and len(ten) == 3
+    assert not tin.la_tin(b("x", "My son got a $300,000 settlement. How do I avoid taxes?")) and not tin.la_tin(b("x", "UK interest rates held at 4%"))
     assert tin.la_tin(b("x", "Inflation cools as gas prices drop")) and not tin.la_tin(b("x", "5 best credit cards for travel"))
 
 
@@ -140,3 +141,14 @@ def test_san_tin_xep_hang_dung_khung(cfg, monkeypatch, tmp_path):
     h = trang_thai.mo(cfg).hang_doi()
     assert len(h) == 1 and h[0]["gio_dang"] == "2026-12-18T22:30:00Z" and "not financial advice" in h[0]["mo_ta"]
     assert (kenh._kho_dai(cfg) / "2026-12-18" / "1730.mp4").exists()
+
+
+def test_gan_hinh_va_sua_chu_hoa():
+    r = kich_ban._chuan({"title": "BUILD AN EMERGENCY FUND", "sentences": [
+        {"say": "HOW DOES AN EMERGENCY FUND GET BUILT?"}, {"say": "Save $200 a month, every month.", "key": "monthly saving"},
+        {"say": "In 12 months, you have $2,400 ready.", "key": "one year"}, {"say": "Small steps add up fast.", "key": "small steps"},
+        {"say": "Set up the transfer today.", "key": "automate"}]})
+    assert r["sentences"][0]["say"] == "How does an emergency fund get built?" and r["title_lines"] == ["HOW DOES AN", "EMERGENCY FUND GET", "BUILT?"]
+    kich_ban.gan_hinh(r, {"type": "number", "value": "$2,400", "label": "IN 12 MONTHS"})
+    loai = [c["show"]["type"] for c in r["sentences"][1:]]
+    assert loai == ["number", "number", "word", "word"] and r["sentences"][2]["show"]["value"] == "$2,400" and r["sentences"][1]["show"]["value"] == "$200"

@@ -1,7 +1,7 @@
 """Săn tin tài chính ảnh hưởng tới túi tiền người Mỹ (lãi suất, giá cả, thuế, việc làm, nhà, nợ). Kiểm nguồn 18/12/2026.
 
-Quy tắc nguồn: thông báo gốc (Fed) một nguồn là đủ; tin chỉ có trên báo phải có >= 2 báo khác nhau cùng đưa.
-Bị chặn truy cập tự động (tôn trọng, không dùng): BLS, SSA, FTC, AP, CNBC, Investopedia, USA Today. Trang có paywall chỉ dùng tiêu đề để đếm nguồn.
+Quy tắc nguồn: thông báo gốc (Fed) hoặc tin thẳng của một báo lớn ("lon") thì một nguồn là đủ; trang mẹo, blog ("blog") phải có thêm nguồn khác cùng đưa.
+Không dùng BBC (chủ yếu tin Anh). Bị chặn truy cập tự động (tôn trọng, không dùng): BLS, SSA, FTC, AP, CNBC, Investopedia, USA Today. Trang có paywall chỉ dùng tiêu đề để đếm nguồn.
 Chỉ lấy dữ kiện bằng chữ; không dùng ảnh, logo của báo.
 """
 from __future__ import annotations
@@ -20,23 +20,22 @@ UA = "Mozilla/5.0 (compatible; KenhTaiChinh/1.0; {email})"
 
 NGUON_RSS = [
     {"ten": "Federal Reserve", "nhom": "goc", "rss": "https://www.federalreserve.gov/feeds/press_all.xml", "doc": True},
-    {"ten": "CBS News", "nhom": "bao", "rss": "https://www.cbsnews.com/latest/rss/moneywatch", "doc": True},
-    {"ten": "NPR", "nhom": "bao", "rss": "https://feeds.npr.org/1006/rss.xml", "doc": True},
-    {"ten": "Fox Business", "nhom": "bao", "rss": "https://moxie.foxbusiness.com/google-publisher/latest.xml", "doc": True},
-    {"ten": "Washington Post", "nhom": "bao", "rss": "https://feeds.washingtonpost.com/rss/business", "doc": True},
-    {"ten": "BBC", "nhom": "bao", "rss": "https://feeds.bbci.co.uk/news/business/rss.xml", "doc": True},
-    {"ten": "Kiplinger", "nhom": "bao", "rss": "https://www.kiplinger.com/feed/all", "doc": True},
-    {"ten": "NerdWallet", "nhom": "bao", "rss": "https://www.nerdwallet.com/blog/feed/", "doc": True},
-    {"ten": "Money Talks News", "nhom": "bao", "rss": "https://www.moneytalksnews.com/feed/", "doc": True},
-    {"ten": "New York Times", "nhom": "bao", "rss": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "doc": False},
-    {"ten": "New York Times", "nhom": "bao", "rss": "https://rss.nytimes.com/services/xml/rss/nyt/YourMoney.xml", "doc": False},
-    {"ten": "MarketWatch", "nhom": "bao", "rss": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "doc": False},
-    {"ten": "MarketWatch", "nhom": "bao", "rss": "https://feeds.content.dowjones.io/public/rss/mw_bulletins", "doc": False},
+    {"ten": "CBS News", "nhom": "lon", "rss": "https://www.cbsnews.com/latest/rss/moneywatch", "doc": True},
+    {"ten": "NPR", "nhom": "lon", "rss": "https://feeds.npr.org/1006/rss.xml", "doc": True},
+    {"ten": "Fox Business", "nhom": "lon", "rss": "https://moxie.foxbusiness.com/google-publisher/latest.xml", "doc": True},
+    {"ten": "Washington Post", "nhom": "lon", "rss": "https://feeds.washingtonpost.com/rss/business", "doc": True},
+    {"ten": "Kiplinger", "nhom": "blog", "rss": "https://www.kiplinger.com/feed/all", "doc": True},
+    {"ten": "NerdWallet", "nhom": "blog", "rss": "https://www.nerdwallet.com/blog/feed/", "doc": True},
+    {"ten": "Money Talks News", "nhom": "blog", "rss": "https://www.moneytalksnews.com/feed/", "doc": True},
+    {"ten": "New York Times", "nhom": "lon", "rss": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "doc": False},
+    {"ten": "New York Times", "nhom": "lon", "rss": "https://rss.nytimes.com/services/xml/rss/nyt/YourMoney.xml", "doc": False},
+    {"ten": "MarketWatch", "nhom": "lon", "rss": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "doc": False},
+    {"ten": "MarketWatch", "nhom": "lon", "rss": "https://feeds.content.dowjones.io/public/rss/mw_bulletins", "doc": False},
 ]
 
 # Chuyện chạm vào túi tiền
 _TUI_TIEN = re.compile(
-    r"\b(interest rates?|rate (cut|hike)s?|federal reserve|the fed|fed (chair|officials?|governor)|inflation|cpi|consumer prices?|prices?|gas prices?|grocer\w*|egg prices|"
+    r"\b(interest rates?|rate (cut|hike)s?|fomc|federal funds|monetary policy|fed (chair|officials?|governor|cuts?|holds?|raises?)|inflation|cpi|consumer prices?|prices?|gas prices?|grocer\w*|egg prices|"
     r"mortgages?|home ?(prices|sales|buyers?|insurance)|rents?|housing|jobs? report|unemployment|jobless|layoffs?|paychecks?|wages?|minimum wage|raises?|"
     r"taxe?s?|irs|refunds?|social security|medicare|benefits|401\(?k\)?|ira|retirement|savings?|credit cards?|credit scores?|student loans?|debt|"
     r"car (loans?|prices|insurance)|insurance premiums?|tariffs?|shutdown|stimulus|snap|food stamps|bank fees|overdraft|recession|consumer spending|holiday spending)\b", re.I)
@@ -44,6 +43,7 @@ _TUI_TIEN = re.compile(
 _BO = re.compile(r"\b(best .{0,30}(cards?|accounts?|rates?|for)|deals?|review|how to|tips|ways to|guide|quiz|podcast|newsletter|sponsored|opinion|op-ed|"
                  r"stocks? to (buy|watch)|price target|earnings (call|preview)|shares (jump|fall|rise|sink|soar)|crypto\w*|bitcoin|horoscope|recipe|"
                  r"\d+ (things|ways|tips|reasons|best))\b", re.I)
+_CA_NHAN = re.compile(r"^(my|i|i'm|i've|we|we're|she|he|asked on reddit|dear)\b|\b(uk|u\.k\.|britain|british|england|scotland|wales|europe\w*|eurozone|ecb|bank of england|chancellor|pm's|nhs|canada|australia|china's|japan's|india's)\b", re.I)
 _NHAY_CAM = re.compile(r"\b(suicide|murder\w*|kill\w*|dead|deaths?|died|shooting|sexual\w*|abortion|gaza|israel\w*|hamas|terror\w*)\b", re.I)
 _DUNG = set("""the a an of in on at to for from with by and or as is are was were be been has have had will would can could may might its it this that these those their his her
 our your you we they he she into over under new now how why what when where who which than more most after before about just out up down off not no says say said report reports
@@ -60,8 +60,8 @@ def tu_khoa(s: str) -> set[str]:
 
 
 def la_tin(t: dict) -> bool:
-    van = t["tieu_de"] + " " + (t.get("tom_tat") or "")[:200]
-    return bool(_TUI_TIEN.search(van)) and not _BO.search(t["tieu_de"]) and not _NHAY_CAM.search(van)
+    van = t["tieu_de"] + ("" if t.get("nhom") == "goc" else " " + (t.get("tom_tat") or "")[:200])     # thông báo gốc: chỉ xét tiêu đề
+    return bool(_TUI_TIEN.search(van)) and not _BO.search(t["tieu_de"]) and not _CA_NHAN.search(t["tieu_de"]) and not _NHAY_CAM.search(van)
 
 
 def thu_thap(cfg: dict, bay_gio: datetime | None = None, nguon: list[dict] | None = None) -> list[dict]:
@@ -105,13 +105,13 @@ def ung_vien(ds: list[dict]) -> list[dict]:
     ra = []
     for c in gom_cum(ds):
         bao = {t["nguon"] for t in c}
-        if not (any(t["nhom"] == "goc" for t in c) or len(bao) >= 2):
+        if not (any(t["nhom"] in ("goc", "lon") for t in c) or len(bao) >= 2):
             continue
         doc = [t for t in c if t["doc_duoc"]]
         if not doc:
             continue
         chinh = max(doc, key=lambda t: (t["nhom"] == "goc", len(t.get("tom_tat") or "")))
-        diem = len(bao) * 2 + (3 if any(t["nhom"] == "goc" for t in c) else 0) + len(_TUI_TIEN.findall(chinh["tieu_de"]))
+        diem = len(bao) * 2 + (3 if any(t["nhom"] == "goc" for t in c) else 0) + (1 if any(t["nhom"] == "lon" for t in c) else 0) + len(_TUI_TIEN.findall(chinh["tieu_de"]))
         ra.append({**chinh, "cum": c, "diem": diem})
     return sorted(ra, key=lambda x: -x["diem"])
 

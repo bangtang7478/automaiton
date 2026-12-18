@@ -79,7 +79,17 @@ def lam_thu(cfg, thu_muc) -> Path:
     cd = chon_chu_de(cfg, tt)
     with ollama.ollama(cfg):
         kb = kich_ban.viet_meo(cfg, cd)
+        giai_phong_mo_hinh(cfg)
     return lam_short(cfg, kb or json.loads(MAU.read_text(encoding="utf-8")), thu_muc)
+
+
+def giai_phong_mo_hinh(cfg) -> None:
+    """Bỏ mô hình viết khỏi RAM trước khi dựng hình (VPS 8 GB không chứa nổi cả hai cùng lúc)."""
+    try:
+        import requests
+        requests.post(cfg["ollama"]["url"].rstrip("/") + "/api/generate", json={"model": cfg["ollama"]["model"], "keep_alive": 0}, timeout=30)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 # ---------------------------------------------------------------- chủ đề mẹo
@@ -192,6 +202,7 @@ def san_tin(cfg) -> None:
             _qua_chu_de(tt)                                    # chủ đề hỏng cũng bỏ qua, lần sau lấy chủ đề khác
             if kb:
                 break
+        giai_phong_mo_hinh(cfg)
     if not kb:
         log.warning("Không viết được kịch bản cho khung %s", ngay)
         return

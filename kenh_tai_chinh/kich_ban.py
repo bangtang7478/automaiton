@@ -25,7 +25,7 @@ CAU_KET = {"meo": "Follow for a new money tip every day.", "tin": "Follow for mo
 HE_THONG = ("You write scripts for short vertical personal finance videos for an American audience. Plain spoken English, short sentences, "
             "warm and direct, no hype. Write every number with digits and symbols, like $400, 7%, 30 years. Reply with JSON only.")
 
-_HINH_MAU = """Each sentence has a "show" object, the animation on screen while it is spoken. Choose one:
+_HINH_MAU_CU = """Each sentence has a "show" object, the animation on screen while it is spoken. Choose one:
  {"type": "number", "value": "$400", "label": "SAVE FIRST"}
  {"type": "compare", "a_label": "BEFORE", "a_value": "$0", "b_label": "AFTER", "b_value": "$400"}
  {"type": "list", "items": ["FEES", "ACCESS", "INSURANCE"]}              (2 or 3 items, max 16 letters each)
@@ -96,10 +96,69 @@ def _kiem_hinh(h, i: int) -> str | None:
     return None
 
 
+def _cau_thuong(x: str) -> str:
+    """Mô hình nhỏ hay viết TOÀN CHỮ HOA: đổi về chữ thường kiểu câu, giữ $ và số."""
+    x = re.sub(r"\s+", " ", str(x)).strip()
+    chu_cai = [ch for ch in x if ch.isalpha()]
+    if chu_cai and sum(ch.isupper() for ch in chu_cai) / len(chu_cai) > .6:
+        x = x.lower()
+        x = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m[1] + m[2].upper(), x)
+        x = re.sub(r"\b(i|ira|irs|401\(k\)|apr|apy|fdic|fed|u\.s\.)\b", lambda m: m[0].upper(), x)
+    if x:
+        x = x[0].upper() + x[1:]
+        if x[-1] not in ".!?":
+            x += "."
+    return x
+
+
 def _chuan(r: dict) -> dict:
-    cau = [{"say": re.sub(r"\s+", " ", str(x.get("say", ""))).strip(), "show": x.get("show") or {}} for x in (r.get("sentences") or []) if isinstance(x, dict)]
-    return {"title": str(r.get("title", "")).strip(), "title_lines": [str(x).strip().upper() for x in (r.get("title_lines") or []) if str(x).strip()][:3],
-            "thumb": " ".join(str(r.get("thumb", "")).split()[:4]), "sentences": cau}
+    cau = [{"say": _cau_thuong(x.get("say", "")), "key": " ".join(str(x.get("key") or "").split()[:3]).upper(), "show": x.get("show") if isinstance(x.get("show"), dict) else {}}
+           for x in (r.get("sentences") or []) if isinstance(x, dict) and str(x.get("say", "")).strip()]
+    title = _cau_thuong(str(r.get("title", "")).strip())
+    if len(title) > 70:
+        title = title[:70].rsplit(" ", 1)[0]
+    dong = [str(x).strip().upper() for x in (r.get("title_lines") or []) if str(x).strip()][:3]
+    if not dong or any(len(x) > 20 for x in dong):
+        dong = _chia_tieu_de(cau[0]["say"] if cau else title)
+    return {"title": title or (cau[0]["say"][:70] if cau else ""), "title_lines": dong, "thumb": " ".join(str(r.get("thumb", "")).split()[:4]), "sentences": cau}
+
+
+def _chia_tieu_de(x: str) -> list[str]:
+    dong, cur = [], ""
+    for tu in x.upper().split():
+        if cur and len(cur) + 1 + len(tu) > 18:
+            dong.append(cur); cur = tu
+        else:
+            cur = (cur + " " + tu).strip()
+    return (dong + [cur])[:3]
+
+
+_TOKEN = re.compile(r"\$\d[\d,]*(?:\.\d+)?(?:\s?(?:thousand|million|billion|trillion)\b)?|\d+(?:\.\d+)?%")
+
+
+def gan_hinh(r: dict, chinh: dict | None = None) -> None:
+    """Gắn hình cho từng câu (trừ câu đầu): hình chính soạn sẵn vào câu chứa nhiều số của nó nhất;
+    câu có số tiền/phần trăm -> number; còn lại -> word (chữ khoá). Hai câu liền nhau không cùng kiểu."""
+    cau = r["sentences"]
+    for c in cau:
+        c["show"] = {}
+    if chinh:
+        so_chinh = set(cac_so(json.dumps(chinh)))
+        diem = [(len(set(cac_so(c["say"])) & so_chinh), -i, i) for i, c in enumerate(cau) if i]
+        if diem:
+            cau[max(diem)[2]]["show"] = dict(chinh)
+    truoc = "title"
+    for i, c in enumerate(cau):
+        if not i:
+            continue
+        if not c["show"]:
+            m = _TOKEN.search(c["say"])
+            if m and truoc != "number":
+                c["show"] = {"type": "number", "value": m[0], "label": c["key"] or ""}
+            else:
+                tu = c["key"] or " ".join(w for w in re.findall(r"[A-Za-z']+", c["say"]) if len(w) > 3)[:0]
+                c["show"] = {"type": "word", "text": tu or " ".join(c["say"].upper().rstrip(".!?").split()[-3:])}
+        truoc = c["show"]["type"]
 
 
 def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
@@ -108,20 +167,16 @@ def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str 
     lo, hi = (4, 7) if loai == "meo" else (4, 6)
     if not (lo <= len(cau) <= hi):
         return f"write {lo} to {hi} sentences"
-    if not cau[0]["say"].endswith("?"):
-        return "the first sentence must be a short question that hooks the viewer"
     tong = sum(dem_tu(c["say"]) for c in cau)
-    if not (34 <= tong <= 125):                  # video mẫu đã duyệt: khoảng 40 từ, 18 giây
+    if not (24 <= tong <= 125):                  # video mẫu đã duyệt: 31 từ nội dung, 18 giây
         return f"the sentences have {tong} words in total; write 45 to 100 words"
     for i, c in enumerate(cau):
         if not 3 <= dem_tu(c["say"]) <= 24:
             return f"sentence {i + 1} must be 3 to 22 words"
-        if i and (e := _kiem_hinh(c["show"], i)):
+        if i and c["show"] and (e := _kiem_hinh(c["show"], i)):
             return e
     if not r["title"] or len(r["title"]) > 70:
         return "title must be 1 to 70 characters"
-    if not r["title_lines"] or any(len(x) > 20 for x in r["title_lines"]):
-        return "title_lines must be 2 or 3 lines of at most 18 letters"
     chu = " ".join([r["title"]] + [c["say"] for c in cau])
     if m := _CAM.search(chu):
         return f'do not mention "{m[0]}": no guarantees, no crypto, no specific investment products or brands'
@@ -161,7 +216,7 @@ def viet_ro_so(s: str) -> str:
     return re.sub(r"(?<=\d)\s?([KMBT])\b(?!\w)", lambda m: " " + _TAT[m[1]], s)
 
 
-def _goi(cfg: dict, prompt: str, loai: str, so_duoc_phep=None, nguon=None, lan: int = 3) -> dict | None:
+def _goi(cfg: dict, prompt: str, loai: str, so_duoc_phep=None, nguon=None, lan: int = 3, chinh: dict | None = None, cau_hoi: str = "") -> dict | None:
     loi = None
     for k in range(lan):
         p = prompt + (f"\n\nYour previous answer had a problem: {loi}. Fix it and answer again." if loi else "")
@@ -170,6 +225,12 @@ def _goi(cfg: dict, prompt: str, loai: str, so_duoc_phep=None, nguon=None, lan: 
         except (ValueError, AttributeError, TypeError) as e:
             loi = f"invalid JSON ({e})"
             continue
+        if r["sentences"] and not r["sentences"][0]["say"].endswith("?") and cau_hoi:
+            r["sentences"][0]["say"] = cau_hoi                 # câu mở luôn là câu hỏi
+            r["title_lines"] = _chia_tieu_de(cau_hoi)
+        gan_hinh(r, chinh)
+        if loai == "tin" and len(r["sentences"]) > 1:
+            r["sentences"][1]["show"] = {"type": "headline", "text": r["title"], "tag": "MONEY NEWS"}
         loi = kiem(r, loai, so_duoc_phep, nguon)
         if not loi:
             return r
@@ -187,29 +248,33 @@ def _kb(r: dict, loai: str, nhan: str) -> dict:
             "tieu_de_yt": r["title"], "thumb": r["thumb"] or " ".join(dong)}
 
 
+KHUNG_MEO = """{
+ "title": "<YouTube title, max 70 characters, curious but honest>",
+ "thumb": "<max 4 words>",
+ "sentences": [
+  {"say": "<1. the question, as a hook, 6 to 12 words, ends with ?>", "key": ""},
+  {"say": "<2. start the example with its first number, 8 to 16 words>", "key": "<2 or 3 words>"},
+  {"say": "<3. the example's next numbers, 8 to 16 words>", "key": "<2 or 3 words>"},
+  {"say": "<4. why it works, 8 to 16 words>", "key": "<2 or 3 words>"},
+  {"say": "<5. CAUTION_OR_TIP, 8 to 16 words>", "key": "<2 or 3 words>"},
+  {"say": "<6. one action the viewer can take today, 8 to 16 words>", "key": "<2 or 3 words>"}
+ ]
+}"""
+
+
 def viet_meo(cfg: dict, cd: dict) -> dict | None:
     """Kịch bản mẹo cho chủ đề `cd` (một mục của chu_de.json)."""
-    goi_y = KIEU_HINH.get(cd.get("kieu_hinh"), "number")
-    prompt = f"""Write a 20 to 40 second YouTube Short about ONE money idea.
+    khung = KHUNG_MEO.replace("CAUTION_OR_TIP", "this caution: " + cd["can_than"] if cd.get("can_than") else "a common mistake to avoid")
+    prompt = f"""Write a YouTube Short script about ONE money idea, in normal sentence case (not all capitals).
 Question: {cd['cau_hoi']}
 Main idea: {cd['y_chinh']}
-Worked example (use ONLY these numbers): {cd['vi_du']}
-{('Include this caution in one short sentence: ' + cd['can_than']) if cd.get('can_than') else ''}
+Worked example (use ONLY these numbers, written with digits like $400 and 7%): {cd['vi_du']}
+Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments. No goodbye line.
 
-Rules:
-- 5 to 7 sentences, 45 to 100 words in total. Sentence 1 is the question, as a hook. Then explain with the worked example, step by step.
-  End with one practical action the viewer can take today. Do not add a goodbye; it is added for you.
-- Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments.
-- The main animation for this idea should be "{goi_y}"; use it for the key sentence.
-{_HINH_MAU}
-
-Return JSON:
-{{"title": "<YouTube title, max 70 characters, curious but honest>",
-  "title_lines": ["<the question in 2 or 3 lines, max 18 letters each, uppercase>"],
-  "thumb": "<max 4 words for the thumbnail>",
-  "sentences": [{{"say": "<sentence 1, the question>", "show": {{}}}}, {{"say": "...", "show": {{...}}}}]}}"""
+Fill in every field of this JSON, keep all 6 sentences:
+{khung}"""
     nguon = " ".join([cd["cau_hoi"], cd["y_chinh"], cd["vi_du"]])
-    r = _goi(cfg, prompt, "meo", set(cac_so(nguon)))
+    r = _goi(cfg, prompt, "meo", set(cac_so(nguon)), chinh=cd.get("hinh_chinh"), cau_hoi=cd["cau_hoi"])
     if not r:
         return None
     kb = _kb(r, "meo", "MONEY TIP")
@@ -217,24 +282,28 @@ Return JSON:
     return kb
 
 
+KHUNG_TIN = """{
+ "title": "<the news as a YouTube title, max 70 characters>",
+ "thumb": "<max 4 words>",
+ "sentences": [
+  {"say": "<1. a short question about the news, 6 to 12 words, ends with ?>", "key": ""},
+  {"say": "<2. what happened, with the key number, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<3. more detail from the sources, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<4. what it means for your money, use the word you, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<5. what to watch next, 8 to 16 words>", "key": "<2 or 3 words>"}
+ ]
+}"""
+
+
 def viet_tin(cfg: dict, tin: dict, van_ban: str) -> dict | None:
     """Kịch bản tin tài chính; `van_ban` là chữ các bài nguồn đã gộp."""
-    prompt = f"""Write a 20 to 40 second YouTube Short about today's money news. Use ONLY facts from the sources below.
+    prompt = f"""Write a YouTube Short script about today's money news, in normal sentence case. Use ONLY facts from the sources below.
 Headline: {tin['tieu_de']}
+Every number, name and date must appear in the sources; write numbers with digits. Keep the same certainty: a proposal or forecast is not a done deal.
+Give no advice to buy or sell any investment.
 
-Rules:
-- 4 to 6 sentences, 45 to 100 words in total. Sentence 1 is a short question that hooks the viewer.
-- Say what happened, then what it means for an ordinary American's money, using the word "you". Then what to watch next.
-- Every number, name and date must appear in the sources. Keep the same level of certainty: a proposal, forecast or estimate is not a done deal.
-- Give no advice to buy or sell any investment.
-- Sentence 2 must use {{"type": "headline", "text": "<the news in max 12 words>", "tag": "MONEY NEWS"}}.
-{_HINH_MAU}
-
-Return JSON:
-{{"title": "<YouTube title, max 70 characters>",
-  "title_lines": ["<2 or 3 short uppercase lines, max 18 letters each>"],
-  "thumb": "<max 4 words>",
-  "sentences": [{{"say": "...", "show": {{}}}}, {{"say": "...", "show": {{...}}}}]}}
+Fill in every field of this JSON, keep all 5 sentences:
+{KHUNG_TIN}
 
 SOURCES:
 {van_ban[:4500]}"""
