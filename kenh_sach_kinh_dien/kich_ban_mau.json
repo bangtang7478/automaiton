@@ -1,0 +1,77 @@
+{
+ "ghi_chu": "Kịch bản mẫu viết tay (không qua Ollama) để thử đường dựng thật: python -m kenh_sach_kinh_dien mau. Dữ kiện lấy từ bài Wikipedia Frankenstein và Mary Shelley; hai câu trích nguyên văn từ sách.",
+ "so": 1,
+ "kich_ban": {
+  "chuong": [
+   {
+    "ten": "Frankenstein",
+    "loai": "mo",
+    "cau": [
+     "What would you do if you created life, and then ran away from it?",
+     "That question drives Frankenstein, a novel Mary Shelley published in 1818, when she was just twenty."
+    ]
+   },
+   {
+    "ten": "The Author and the Age",
+    "loai": "boi_canh",
+    "cau": [
+     "Mary Shelley began the story at eighteen, during the cold, rainy summer of 1816 beside Lake Geneva.",
+     "Lord Byron proposed that each guest write a ghost story, and that night Mary imagined a scientist horrified by the life he had made."
+    ]
+   },
+   {
+    "ten": "A Creature Awakens",
+    "loai": "cot_truyen",
+    "cau": [
+     "Victor Frankenstein, a young scientist, discovers a new way to create life and builds a huge creature from human body parts.",
+     "Here is how the book puts it.",
+     "“It was on a dreary night of November that I beheld the accomplishment of my toils.”"
+    ],
+    "trich": [
+     2
+    ]
+   },
+   {
+    "ten": "Abandoned and Angry",
+    "loai": "cot_truyen",
+    "cau": [
+     "When the family sees him, they are horrified and chase him away, and he grows bitter toward humanity.",
+     "In Geneva, he kills Victor's younger brother William and frames the family servant Justine."
+    ]
+   },
+   {
+    "ten": "Playing Creator",
+    "loai": "chu_de",
+    "cau": [
+     "Many readers see a warning about ambition without responsibility, since Victor creates a living being and then abandons it.",
+     "In the author's own words.",
+     "“Life and death appeared to me ideal bounds, which I should first break through, and pour a torrent of light into our dark world.”"
+    ],
+    "trich": [
+     2
+    ]
+   },
+   {
+    "ten": "Why Read It Today",
+    "loai": "hom_nay",
+    "cau": [
+     "Even the name causes confusion: Frankenstein is the creator, yet many people use it for the creature."
+    ]
+   },
+   {
+    "ten": "The Last Question",
+    "loai": "ket",
+    "cau": [
+     "So the book is really about responsibility, and what we owe to the things we create.",
+     "If you were Victor, would you have run away, or stayed?"
+    ]
+   }
+  ],
+  "trich_dan": [
+   "It was on a dreary night of November that I beheld the accomplishment of my toils.",
+   "Life and death appeared to me ideal bounds, which I should first break through, and pour a torrent of light into our dark world."
+  ],
+  "hook_thumb": "WHO IS THE MONSTER",
+  "so_tu": 239
+ }
+}
