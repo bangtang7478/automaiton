@@ -1,0 +1,1294 @@
+[
+ {
+  "id": "ring_of_fire",
+  "tieu_de": "Why the Pacific Ring of Fire exists",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/fire.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+  ]
+ },
+ {
+  "id": "wegener",
+  "tieu_de": "Wegener's drifting continents: the idea that took 50 years to win",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/historical.html"
+ },
+ {
+  "id": "seafloor_spreading",
+  "tieu_de": "How the seafloor spreads, and how scientists proved it",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/developing.html"
+ },
+ {
+  "id": "plate_speed",
+  "tieu_de": "How fast do tectonic plates really move?",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+ },
+ {
+  "id": "what_is_plate",
+  "tieu_de": "What exactly is a tectonic plate?",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/tectonic.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/historical.html"
+  ]
+ },
+ {
+  "id": "inside_earth",
+  "tieu_de": "Inside the Earth: crust, mantle and core",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+ },
+ {
+  "id": "hotspots",
+  "tieu_de": "Hotspots: why volcanoes erupt far from plate edges",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/hotspots.html"
+ },
+ {
+  "id": "hawaii_chain",
+  "tieu_de": "How the Hawaiian island chain was built",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/Hawaiian.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/hotspots.html"
+  ]
+ },
+ {
+  "id": "himalaya",
+  "tieu_de": "How India's collision with Asia built the Himalaya",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+  ]
+ },
+ {
+  "id": "pangaea",
+  "tieu_de": "After Pangaea: how the continents reached their places",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/Pangaea.html"
+ },
+ {
+  "id": "tuzo_wilson",
+  "tieu_de": "Tuzo Wilson and the idea of a mobile Earth",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/Wilson.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/developing.html"
+  ]
+ },
+ {
+  "id": "deep_vents",
+  "tieu_de": "Hot springs and strange life on the deep ocean floor",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/exploring.html"
+ },
+ {
+  "id": "three_boundaries",
+  "tieu_de": "The three kinds of plate boundary and the quakes they make",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/earthq1/where.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+  ]
+ },
+ {
+  "id": "earth_quick_facts",
+  "tieu_de": "Quick facts about planet Earth",
+  "nhom": "kien_tao",
+  "url": "https://science.nasa.gov/earth/facts/"
+ },
+ {
+  "id": "dynamic_earth",
+  "tieu_de": "This dynamic Earth: the story of plate tectonics",
+  "nhom": "kien_tao",
+  "url": "https://pubs.usgs.gov/gip/dynamic/dynamic.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/historical.html"
+  ]
+ },
+ {
+  "id": "tectonics_noaa",
+  "tieu_de": "Plate tectonics explained",
+  "nhom": "kien_tao",
+  "url": "https://oceanservice.noaa.gov/facts/tectonics.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+  ]
+ },
+ {
+  "id": "volcanoes_noaa",
+  "tieu_de": "How volcanoes work",
+  "nhom": "kien_tao",
+  "url": "https://oceanservice.noaa.gov/facts/volcanoes.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano"
+  ]
+ },
+ {
+  "id": "seamounts",
+  "tieu_de": "Seamounts: the mountains hidden under the sea",
+  "nhom": "kien_tao",
+  "url": "https://oceanservice.noaa.gov/facts/seamounts.html"
+ },
+ {
+  "id": "how_quakes_happen",
+  "tieu_de": "How and why earthquakes happen",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/how.html"
+ },
+ {
+  "id": "magnitude_scales",
+  "tieu_de": "Richter scale versus moment magnitude: how quakes are measured",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/measure.html"
+ },
+ {
+  "id": "quake_prediction",
+  "tieu_de": "Can earthquakes be predicted?",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/predict.html"
+ },
+ {
+  "id": "quake_history",
+  "tieu_de": "How the science of earthquakes began",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/history.html"
+ },
+ {
+  "id": "quake_intro",
+  "tieu_de": "Why earthquakes shake the ground",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/intro.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/how.html"
+  ]
+ },
+ {
+  "id": "quakes_volcanoes",
+  "tieu_de": "Why earthquakes and volcanoes go together",
+  "nhom": "dong_dat",
+  "url": "https://pubs.usgs.gov/gip/earthq1/volcano.html",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/where.html"
+  ]
+ },
+ {
+  "id": "aftershocks",
+  "tieu_de": "Why aftershocks follow big earthquakes",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/oaf/overview.php"
+ },
+ {
+  "id": "aftershock_forecast",
+  "tieu_de": "How scientists forecast aftershocks",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/oaf/background.php"
+ },
+ {
+  "id": "shakemap",
+  "tieu_de": "ShakeMap: how scientists map the shaking within minutes",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/shakemap/",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/measure.html"
+  ]
+ },
+ {
+  "id": "dyfi",
+  "tieu_de": "Did You Feel It? How citizens help measure earthquakes",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/dyfi/",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/measure.html"
+  ]
+ },
+ {
+  "id": "pager",
+  "tieu_de": "PAGER: how earthquake impact is estimated fast",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/pager/",
+  "them": [
+   "https://earthquake.usgs.gov/data/shakemap/"
+  ]
+ },
+ {
+  "id": "comcat",
+  "tieu_de": "How a global earthquake catalog is built",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/comcat/",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/measure.html"
+  ]
+ },
+ {
+  "id": "vs30",
+  "tieu_de": "Why soft soil makes the shaking stronger",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/data/vs30/",
+  "them": [
+   "https://earthquake.usgs.gov/data/shakemap/"
+  ]
+ },
+ {
+  "id": "significant_quakes",
+  "tieu_de": "What makes an earthquake significant?",
+  "nhom": "dong_dat",
+  "url": "https://earthquake.usgs.gov/earthquakes/browse/significant.php",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/measure.html"
+  ]
+ },
+ {
+  "id": "ngdc_quakes",
+  "tieu_de": "Where and when the big earthquakes strike: a global record",
+  "nhom": "dong_dat",
+  "url": "https://www.ngdc.noaa.gov/hazard/earthqk.shtml",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/how.html"
+  ]
+ },
+ {
+  "id": "ngdc_hazards",
+  "tieu_de": "Tsunamis, earthquakes and volcanoes: the three linked hazards",
+  "nhom": "dong_dat",
+  "url": "https://www.ngdc.noaa.gov/hazard/hazards.shtml",
+  "them": [
+   "https://pubs.usgs.gov/gip/earthq1/volcano.html"
+  ]
+ },
+ {
+  "id": "tsunami_noaa",
+  "tieu_de": "What is a tsunami?",
+  "nhom": "song_than",
+  "url": "https://oceanservice.noaa.gov/facts/tsunami.html",
+  "them": [
+   "https://www.tsunami.gov/",
+   "https://www.weather.gov/safety/tsunami"
+  ]
+ },
+ {
+  "id": "tsunami_warning",
+  "tieu_de": "How tsunami warnings work",
+  "nhom": "song_than",
+  "url": "https://www.tsunami.gov/",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/tsunami.html"
+  ]
+ },
+ {
+  "id": "tsunami_safety",
+  "tieu_de": "Tsunami safety: natural signs and what to do",
+  "nhom": "song_than",
+  "url": "https://www.weather.gov/safety/tsunami",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/tsunami.html"
+  ]
+ },
+ {
+  "id": "tsunami_past",
+  "tieu_de": "Great tsunamis of the past and what they taught us",
+  "nhom": "song_than",
+  "url": "https://www.tsunami.gov/recent_tsunamis/"
+ },
+ {
+  "id": "tsunami_data",
+  "tieu_de": "Tracking tsunamis with a global database",
+  "nhom": "song_than",
+  "url": "https://www.ngdc.noaa.gov/hazard/tsu.shtml",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/tsunami.html"
+  ]
+ },
+ {
+  "id": "tsunami_previous",
+  "tieu_de": "Recent tsunami events recorded by the warning centers",
+  "nhom": "song_than",
+  "url": "https://www.tsunami.gov/php/previousEvents.php"
+ },
+ {
+  "id": "v_stratovolcano",
+  "tieu_de": "What is a stratovolcano?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/stratovolcano.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_shield_volcano",
+  "tieu_de": "What is a shield volcano?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/shield_volcano.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_caldera",
+  "tieu_de": "What is a caldera?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/caldera.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_cinder_cone",
+  "tieu_de": "What is a cinder cone?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/cinder_cone.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_lahar",
+  "tieu_de": "What is a lahar?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/lahar.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_pyroclastic_flow",
+  "tieu_de": "What is a pyroclastic flow?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/pyroclastic_flow.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_subduction",
+  "tieu_de": "What is subduction?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/subduction.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_magma",
+  "tieu_de": "What is magma?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/magma.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_tephra",
+  "tieu_de": "What is tephra?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/tephra.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_vei",
+  "tieu_de": "How big is an eruption? The Volcanic Explosivity Index",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/vei.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_lava_tube",
+  "tieu_de": "What is a lava tube?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/lava_tube.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_fissure",
+  "tieu_de": "What is a fissure eruption?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/fissure.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_hydrothermal_explosion",
+  "tieu_de": "What is a hydrothermal explosion?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/hydrothermal_explosion.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_phreatic_eruption",
+  "tieu_de": "What is a phreatic eruption?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/phreatic_eruption.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_plinian",
+  "tieu_de": "What is a Plinian eruption?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/plinian.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_pillow_lava",
+  "tieu_de": "What is pillow lava?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/pillow_lava.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_fumarole",
+  "tieu_de": "What is a fumarole?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/fumarole.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_ash_volcanic",
+  "tieu_de": "What is volcanic ash?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/ash_volcanic.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_composite_volcano",
+  "tieu_de": "What is a composite volcano?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/composite_volcano.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_dome",
+  "tieu_de": "What is a lava dome?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/dome.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_lava_flow",
+  "tieu_de": "What is a lava flow?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/lava_flow.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_seismic_swarm",
+  "tieu_de": "What is a seismic swarm?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/seismic_swarm.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_mantle",
+  "tieu_de": "What is the mantle?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/mantle.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_crust",
+  "tieu_de": "What is the crust?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/crust.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_basalt",
+  "tieu_de": "What is basalt?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/basalt.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_rhyolite",
+  "tieu_de": "What is rhyolite?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/rhyolite.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_andesite",
+  "tieu_de": "What is andesite?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/andesite.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_pumice",
+  "tieu_de": "What is pumice?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/pumice.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_obsidian",
+  "tieu_de": "What is obsidian?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/obsidian.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_aa",
+  "tieu_de": "What is aa lava?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/aa.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_pahoehoe",
+  "tieu_de": "What is pahoehoe lava?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/pahoehoe.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_maar",
+  "tieu_de": "What is a maar?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/maar.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_lava_fountain",
+  "tieu_de": "What is a lava fountain?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/lava_fountain.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_dike",
+  "tieu_de": "What is a volcanic dike?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/dike.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_magma_chamber",
+  "tieu_de": "What is a magma chamber?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/magma_chamber.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_deformation",
+  "tieu_de": "How volcanoes swell: ground deformation",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/deformation.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_effusive_eruption",
+  "tieu_de": "What is an effusive eruption?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/effusive_eruption.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_explosive_eruption",
+  "tieu_de": "What is an explosive eruption?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/explosive_eruption.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_eruption_column",
+  "tieu_de": "What is an eruption column?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/eruption_column.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_tsunami",
+  "tieu_de": "Volcanic tsunamis explained",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/tsunami.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_back_arc_basin",
+  "tieu_de": "What is a back-arc basin?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/back_arc_basin.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_debris_avalanche",
+  "tieu_de": "What is a volcanic debris avalanche?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/debris_avalanche.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_spatter_cone",
+  "tieu_de": "What is a spatter cone?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/spatter_cone.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_submarinevolcano",
+  "tieu_de": "What is a submarine volcano?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/submarinevolcano.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_lavalake",
+  "tieu_de": "What is a lava lake?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/lavalake.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "v_ophiolite",
+  "tieu_de": "What is an ophiolite?",
+  "nhom": "nui_lua",
+  "url": "https://volcanoes.usgs.gov/vsc/glossary/ophiolite.html",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano",
+   "https://www.ngdc.noaa.gov/hazard/volcano.shtml"
+  ]
+ },
+ {
+  "id": "volcano_climate",
+  "tieu_de": "How volcanic eruptions cool the climate",
+  "nhom": "nui_lua",
+  "url": "https://earthobservatory.nasa.gov/features/Volcano"
+ },
+ {
+  "id": "volcano_ngdc",
+  "tieu_de": "Volcanoes: a global record of eruptions",
+  "nhom": "nui_lua",
+  "url": "https://www.ngdc.noaa.gov/hazard/volcano.shtml",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Volcano"
+  ]
+ },
+ {
+  "id": "hurricane",
+  "tieu_de": "What is a hurricane?",
+  "nhom": "bao",
+  "url": "https://oceanservice.noaa.gov/facts/hurricane.html"
+ },
+ {
+  "id": "cyclone",
+  "tieu_de": "Cyclone, typhoon or hurricane: same storm, different names",
+  "nhom": "bao",
+  "url": "https://oceanservice.noaa.gov/facts/cyclone.html",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/hurricane.html"
+  ]
+ },
+ {
+  "id": "saffir_simpson",
+  "tieu_de": "The Saffir-Simpson scale: how hurricanes are rated",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/aboutsshws.php"
+ },
+ {
+  "id": "storm_names",
+  "tieu_de": "How tropical storms get their names",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/aboutnames.shtml"
+ },
+ {
+  "id": "nhc_intro",
+  "tieu_de": "What the National Hurricane Center does",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/aboutintro.shtml"
+ },
+ {
+  "id": "storm_hazards",
+  "tieu_de": "Hurricane hazards: surge, wind, rain and more",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/prepare/hazards.php",
+  "them": [
+   "https://www.nhc.noaa.gov/surge/"
+  ]
+ },
+ {
+  "id": "storm_surge",
+  "tieu_de": "Storm surge: the water that does the damage",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/surge/",
+  "them": [
+   "https://www.nhc.noaa.gov/prepare/hazards.php"
+  ]
+ },
+ {
+  "id": "tropical_outlook",
+  "tieu_de": "How forecasters outlook tropical weather days ahead",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/gtwo.php",
+  "them": [
+   "https://www.nhc.noaa.gov/aboutintro.shtml"
+  ]
+ },
+ {
+  "id": "hurricane_hunters",
+  "tieu_de": "Hurricane hunter aircraft: flying into the storm",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/recon.php",
+  "them": [
+   "https://www.nhc.noaa.gov/aboutintro.shtml"
+  ]
+ },
+ {
+  "id": "hurricane_faq",
+  "tieu_de": "Hurricane questions answered",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/faq.shtml"
+ },
+ {
+  "id": "rsmc",
+  "tieu_de": "Which centers watch storms around the world",
+  "nhom": "bao",
+  "url": "https://www.nhc.noaa.gov/aboutrsmc.shtml",
+  "them": [
+   "https://www.nhc.noaa.gov/aboutnames.shtml"
+  ]
+ },
+ {
+  "id": "hurricane_safety",
+  "tieu_de": "Hurricane safety basics",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/hurricane",
+  "them": [
+   "https://www.nhc.noaa.gov/prepare/hazards.php"
+  ]
+ },
+ {
+  "id": "waterspout",
+  "tieu_de": "Waterspouts: tornadoes over water",
+  "nhom": "bao",
+  "url": "https://oceanservice.noaa.gov/facts/waterspout.html"
+ },
+ {
+  "id": "tornado_safety",
+  "tieu_de": "Tornadoes: how they form and how to stay safe",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/tornado",
+  "them": [
+   "https://www.weather.gov/safety/thunderstorm"
+  ]
+ },
+ {
+  "id": "thunderstorm",
+  "tieu_de": "Severe thunderstorms: the engine behind many disasters",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/thunderstorm",
+  "them": [
+   "https://www.weather.gov/safety/lightning-hazards"
+  ]
+ },
+ {
+  "id": "lightning",
+  "tieu_de": "Lightning: where the strike comes from",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/lightning-hazards",
+  "them": [
+   "https://www.weather.gov/safety/thunderstorm"
+  ]
+ },
+ {
+  "id": "dust_storms",
+  "tieu_de": "Dust storms and haboobs",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/wind-dust-storm",
+  "them": [
+   "https://www.weather.gov/safety/wind"
+  ]
+ },
+ {
+  "id": "wind",
+  "tieu_de": "Strong wind: the hazard people underestimate",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/wind",
+  "them": [
+   "https://www.weather.gov/safety/wind-dust-storm"
+  ]
+ },
+ {
+  "id": "winter_storm",
+  "tieu_de": "How winter storms form and what they bring",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/winter-before",
+  "them": [
+   "https://www.weather.gov/safety/winter"
+  ]
+ },
+ {
+  "id": "fog",
+  "tieu_de": "Fog: why it forms and why it is dangerous",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/fog",
+  "them": [
+   "https://www.weather.gov/safety/airquality"
+  ]
+ },
+ {
+  "id": "flood",
+  "tieu_de": "How floods happen: the science of rising water",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/flood-hazards",
+  "them": [
+   "https://www.weather.gov/safety/flood"
+  ]
+ },
+ {
+  "id": "heat",
+  "tieu_de": "Extreme heat: the quiet hazard",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/heat",
+  "them": [
+   "https://www.weather.gov/safety/drought"
+  ]
+ },
+ {
+  "id": "drought",
+  "tieu_de": "Drought: when the rain does not come",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/drought",
+  "them": [
+   "https://www.weather.gov/safety/heat"
+  ]
+ },
+ {
+  "id": "rip_current",
+  "tieu_de": "Rip currents: how the sea pulls swimmers out",
+  "nhom": "bao",
+  "url": "https://www.weather.gov/safety/ripcurrent",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+  ]
+ },
+ {
+  "id": "el_nino",
+  "tieu_de": "El Nino: how one ocean pattern changes weather worldwide",
+  "nhom": "bao",
+  "url": "https://earthobservatory.nasa.gov/features/ElNino",
+  "them": [
+   "https://www.climate.gov/enso"
+  ]
+ },
+ {
+  "id": "enso",
+  "tieu_de": "ENSO: El Nino, La Nina and the neutral years",
+  "nhom": "bao",
+  "url": "https://www.climate.gov/enso",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/ElNino"
+  ]
+ },
+ {
+  "id": "o_tides",
+  "tieu_de": "What causes the tides?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/tides.html"
+ },
+ {
+  "id": "o_springtide",
+  "tieu_de": "Spring tides and neap tides",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/springtide.html"
+ },
+ {
+  "id": "o_sealevel",
+  "tieu_de": "How sea level is measured",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/sealevel.html"
+ },
+ {
+  "id": "o_upwelling",
+  "tieu_de": "Upwelling: cold water rising from the deep",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+ },
+ {
+  "id": "o_coral",
+  "tieu_de": "What are coral reefs?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/coral.html"
+ },
+ {
+  "id": "o_oceandepth",
+  "tieu_de": "How deep is the ocean?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+ },
+ {
+  "id": "o_geoid",
+  "tieu_de": "What is the geoid?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/geoid.html"
+ },
+ {
+  "id": "o_geodesy",
+  "tieu_de": "What is geodesy?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/geodesy.html"
+ },
+ {
+  "id": "o_acidification",
+  "tieu_de": "Ocean acidification explained",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/acidification.html"
+ },
+ {
+  "id": "o_mangroves",
+  "tieu_de": "Mangroves: coastal forests that protect shores",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/mangroves.html"
+ },
+ {
+  "id": "o_estuary",
+  "tieu_de": "What is an estuary?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/estuary.html"
+ },
+ {
+  "id": "o_watershed",
+  "tieu_de": "What is a watershed?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/watershed.html"
+ },
+ {
+  "id": "o_ripcurrent",
+  "tieu_de": "Rip currents: the science",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+ },
+ {
+  "id": "o_iceberg",
+  "tieu_de": "How icebergs form",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/iceberg.html"
+ },
+ {
+  "id": "o_conveyor",
+  "tieu_de": "The global ocean conveyor belt",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/conveyor.html"
+ },
+ {
+  "id": "o_sonar",
+  "tieu_de": "How sonar maps the seafloor",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/sonar.html"
+ },
+ {
+  "id": "o_bathymetry",
+  "tieu_de": "What is bathymetry?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/bathymetry.html"
+ },
+ {
+  "id": "o_lidar",
+  "tieu_de": "How lidar maps the land and the coast",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/lidar.html"
+ },
+ {
+  "id": "o_thermocline",
+  "tieu_de": "What is a thermocline?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/thermocline.html"
+ },
+ {
+  "id": "o_gyre",
+  "tieu_de": "What is an ocean gyre?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/gyre.html"
+ },
+ {
+  "id": "o_microplastics",
+  "tieu_de": "What are microplastics?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/microplastics.html"
+ },
+ {
+  "id": "o_nuisance_flooding",
+  "tieu_de": "Nuisance flooding: high tide on a sunny day",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/nuisance-flooding.html"
+ },
+ {
+  "id": "o_ghost_forest",
+  "tieu_de": "Ghost forests: how rising seas kill coastal trees",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/ghost-forest.html"
+ },
+ {
+  "id": "o_amoc",
+  "tieu_de": "The Atlantic overturning circulation",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/amoc.html"
+ },
+ {
+  "id": "o_barrier_islands",
+  "tieu_de": "What is a barrier island?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/barrier-islands.html"
+ },
+ {
+  "id": "o_kelvin_waves",
+  "tieu_de": "What is a Kelvin wave?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/kelvin-waves.html"
+ },
+ {
+  "id": "o_latitude",
+  "tieu_de": "What is latitude?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/latitude.html"
+ },
+ {
+  "id": "o_longitude",
+  "tieu_de": "What is longitude?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/longitude.html"
+ },
+ {
+  "id": "o_ocean_oxygen",
+  "tieu_de": "How much oxygen comes from the ocean?",
+  "nhom": "oceano",
+  "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+ },
+ {
+  "id": "fire_from_space",
+  "tieu_de": "How satellites watch wildfires",
+  "nhom": "cay_chay",
+  "url": "https://earthobservatory.nasa.gov/features/Fire",
+  "them": [
+   "https://firms.modaps.eosdis.nasa.gov/"
+  ]
+ },
+ {
+  "id": "firms",
+  "tieu_de": "FIRMS: active fire data from space",
+  "nhom": "cay_chay",
+  "url": "https://firms.modaps.eosdis.nasa.gov/",
+  "them": [
+   "https://earthobservatory.nasa.gov/features/Fire"
+  ]
+ },
+ {
+  "id": "smoke_air",
+  "tieu_de": "Wildfire smoke and the air we breathe",
+  "nhom": "cay_chay",
+  "url": "https://www.weather.gov/safety/airquality",
+  "them": [
+   "https://www.weather.gov/safety/airquality-hazards"
+  ]
+ },
+ {
+  "id": "air_hazards",
+  "tieu_de": "Air quality hazards explained",
+  "nhom": "cay_chay",
+  "url": "https://www.weather.gov/safety/airquality-hazards",
+  "them": [
+   "https://www.weather.gov/safety/airquality"
+  ]
+ },
+ {
+  "id": "beach_safety",
+  "tieu_de": "Beach hazards: waves, currents and safety",
+  "nhom": "cay_chay",
+  "url": "https://www.weather.gov/safety/beach",
+  "them": [
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+  ]
+ },
+ {
+  "id": "s_aurora",
+  "tieu_de": "What causes the aurora?",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/aurora"
+ },
+ {
+  "id": "s_geomagnetic_storms",
+  "tieu_de": "Geomagnetic storms explained",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/geomagnetic-storms"
+ },
+ {
+  "id": "s_coronal_mass_ejections",
+  "tieu_de": "Coronal mass ejections: clouds thrown from the Sun",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections"
+ },
+ {
+  "id": "s_solar_flares_radio_blackouts",
+  "tieu_de": "Solar flares and radio blackouts",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/solar-flares-radio-blackouts"
+ },
+ {
+  "id": "s_solar_wind",
+  "tieu_de": "What is the solar wind?",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/solar-wind"
+ },
+ {
+  "id": "s_sunspotssolar_cycle",
+  "tieu_de": "Sunspots and the solar cycle",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle"
+ },
+ {
+  "id": "s_earths_magnetosphere",
+  "tieu_de": "Earth's magnetosphere: the shield around the planet",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/earths-magnetosphere"
+ },
+ {
+  "id": "s_ionosphere",
+  "tieu_de": "What is the ionosphere?",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/ionosphere"
+ },
+ {
+  "id": "s_radiation_belts",
+  "tieu_de": "The radiation belts around Earth",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/radiation-belts"
+ },
+ {
+  "id": "s_coronal_holes",
+  "tieu_de": "Coronal holes and fast solar wind",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/coronal-holes"
+ },
+ {
+  "id": "s_solar_radiation_storm",
+  "tieu_de": "What is a solar radiation storm?",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.swpc.noaa.gov/phenomena/solar-radiation-storm"
+ },
+ {
+  "id": "space_weather_safety",
+  "tieu_de": "Space weather and safety on Earth",
+  "nhom": "thoi_tiet_vu_tru",
+  "url": "https://www.weather.gov/safety/space"
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "ghi_chu": "Dữ liệu mẫu: ảnh chụp 2 trận động đất lớn nhất trong 48 giờ trước 18/12/2026 từ feed USGS 4.5_day (tải ngày 18/12/2026). Kịch bản viết tay; câu 'where' và 'cards' sinh từ dữ liệu; phần giải thích dùng đúng tóm tắt kiến tạo trong kien_thuc.json.",
+ "ngay": "2026-12-18",
+ "su_kien": [
+  {
+   "id": "usgs:us7000u6ya",
+   "loai": "quake",
+   "ten": "M 5.2 - 52 km ENE of Ossora, Russia",
+   "lat": 59.3649,
+   "lon": 163.9563,
+   "gio": "2026-12-18T03:45:23Z",
+   "mag": 5.2,
+   "kieu_mag": "mww",
+   "do_sau": 10.0,
+   "vi_tri": "52 km ENE of Ossora, Russia",
+   "diem": 416.0,
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ya",
+   "nguon": "USGS",
+   "them": {
+    "tsunami": 0,
+    "alert": null,
+    "sig": 416,
+    "felt": null,
+    "status": "reviewed"
+   },
+   "cum": [
+    {
+     "id": "usgs:us7000u6y7",
+     "mag": 5.2,
+     "gio": "2026-12-18T03:11:21Z"
+    }
+   ]
+  },
+  {
+   "id": "usgs:us7000u6t1",
+   "loai": "quake",
+   "ten": "M 5.1 - 80 km N of Ruteng, Indonesia",
+   "lat": -7.8869,
+   "lon": 120.3596,
+   "gio": "2026-12-17T14:36:57Z",
+   "mag": 5.1,
+   "kieu_mag": "mb",
+   "do_sau": 13.121,
+   "vi_tri": "80 km N of Ruteng, Indonesia",
+   "diem": 400.0,
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6t1",
+   "nguon": "USGS",
+   "them": {
+    "tsunami": 0,
+    "alert": null,
+    "sig": 400,
+    "felt": null,
+    "status": "reviewed"
+   },
+   "cum": [
+    {
+     "id": "usgs:us7000u6td",
+     "mag": 4.8,
+     "gio": "2026-12-17T15:42:26Z"
+    }
+   ]
+  }
+ ],
+ "kb": {
+  "usgs:us7000u6ya": {
+   "title": "Magnitude 5.2 earthquake strikes near Ossora, Russia",
+   "thumb_words": "Kamchatka Quake",
+   "hook": [
+    "Under the Kamchatka coast, one plate is sliding beneath another."
+   ],
+   "why": [
+    "Along the Kuril-Kamchatka trench, the Pacific plate sinks beneath the plate to its northwest.",
+    "As the plates grind past each other, stress builds up and is released in earthquakes."
+   ],
+   "context": []
+  },
+  "usgs:us7000u6t1": {
+   "title": "Magnitude 5.1 earthquake strikes near Ruteng, Indonesia",
+   "thumb_words": "Indonesia Quake",
+   "hook": [
+    "Indonesia sits on a crowded corner of the planet, where several plates collide."
+   ],
+   "why": [
+    "Here the Indo-Australian plate sinks beneath the Eurasian plate, and smaller plates collide as well.",
+    "That complex setting produces many earthquakes, and many of the world's active volcanoes."
+   ],
+   "context": []
+  }
+ },
+ "giai_thich": {
+  "tieu_de": "How magnitude works",
+  "cau": [
+   "Each whole step on the magnitude scale means about thirty times more energy."
+  ]
+ },
+ "short": {
+  "id": "usgs:us7000u6ya",
+  "kb": {
+   "title": "Magnitude 5.2 earthquake strikes near Ossora, Russia",
+   "thumb_words": "Kamchatka Quake",
+   "hook": [
+    "Under the Kamchatka coast, one plate is sliding beneath another."
+   ],
+   "why": [
+    "Along the Kuril-Kamchatka trench, the Pacific plate sinks beneath the plate to its northwest."
+   ],
+   "context": []
+  }
+ }
+}
