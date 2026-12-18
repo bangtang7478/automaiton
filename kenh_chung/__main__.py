@@ -216,6 +216,8 @@ def lenh_cap_nhat() -> int:
     req = goc / "kenh_chung" / "requirements.txt"
     if pip.exists() and req.exists():
         subprocess.run([str(pip), "install", "-q", "-r", str(req)])
+    for ten in lich.don_kenh_da_bo():
+        print(f"Đã tắt lịch kênh cũ: {ten}")
     for ma, _g, _m in dang_ky.danh_sach():
         if dang_ky.da_cai(ma):
             try:

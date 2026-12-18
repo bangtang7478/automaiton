@@ -1,12 +1,12 @@
 # Thiết kế hệ thống đa kênh (đã chốt 11/12/2026)
 
-Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_chung/`; nhánh kênh tách ra từ `kenh-chung` và thêm thư mục kênh của mình. Kênh người que và kênh phốt đã bỏ (17/12/2026). Nhánh `kenh-audio-trung-sinh` giữ nguyên, không đụng.
+Mỗi kênh một nhánh Git. Nhánh `kenh-chung` chứa lõi dùng chung `kenh_chung/`; nhánh kênh tách ra từ `kenh-chung` và thêm thư mục kênh của mình. Kênh người que và kênh phốt đã bỏ (17/12/2026). Nhánh `kenh-audio-trung-sinh` giữ nguyên code nhưng tạm dừng (18/12): `kenh cap-nhat` hoặc cài lịch bất kỳ kênh nào sẽ tự tắt timer `kenh-audio` và `kenh-tin_khoa_hoc-*` (danh sách ở `dang_ky.KENH_DA_BO`).
 
 ## Các kênh
 
 | Nhánh | Gói | Ngôn ngữ, giọng | Định dạng | Giờ đăng (giờ VN) |
 |---|---|---|---|---|
-| kenh-tin-khoa-hoc | `kenh_tin_khoa_hoc` | EN, Kokoro `am_michael` | Short 45–60s khi có tin nóng (tối đa 3/ngày) + 1 video dài tổng hợp 8–12 phút/ngày (bỏ nếu < 3 tin) | Short: ngay khi xong; dài: 08:00 |
+| ~~kenh-tin-khoa-hoc~~ (đã bỏ 17/12, thay bằng kenh-tin-cong-nghe; lịch tự gỡ khi cài/cập nhật) | `kenh_tin_khoa_hoc` | EN, Kokoro `am_michael` | Short 45–60s khi có tin nóng (tối đa 3/ngày) + 1 video dài tổng hợp 8–12 phút/ngày (bỏ nếu < 3 tin) | Short: ngay khi xong; dài: 08:00 |
 | kenh-lich-su | `kenh_lich_su` | EN, Kokoro `bm_george` | 1 video dài 10–12 phút + 1 Short 30–45s cùng tập, lịch sử thế giới theo dòng thời gian | 07:00 (Short cùng tập sau đó 12 tiếng, 19:00) |
 | kenh-tin-viet | `kenh_tin_viet` | VI, VieNeu "Minh Đức" | Short 45–60s khi có tin (tối đa 4/ngày) + video dài tổng hợp | Short: ngay; dài: 20:00 |
 | (giữ nguyên) | Băng Băng Audio | VI, Ngọc Huyền | ~1 giờ | 11:00 và 19:00 |
