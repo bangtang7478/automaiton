@@ -43,7 +43,7 @@ def tach_cum(wav, tg) -> list[list[tuple[str, float, float]]]:
         i = max(j, i + 1)
     ra = []
     for c in tg:
-        cum = re.findall(r"[^.,?!]+[.,?!]*", c["text"]); cum = [q.strip() for q in cum if q.strip()]
+        cum = re.findall(r"(?:[^.,?!]|(?<=\d)[.,](?=\d))+[.,?!]*", c["text"]); cum = [q.strip() for q in cum if q.strip()]
         a = min([q[1] for q in nghi if c["start"] - .12 <= q[1] <= c["start"] + .25] or [c["start"] + .04])
         b = max([q[0] for q in nghi if c["end"] - .5 <= q[0] <= c["end"]] or [c["end"] - .15])
         giua = sorted(sorted([q for q in nghi if a + .1 < q[0] and q[1] < b - .05], key=lambda q: q[0] - q[1])[:len(cum) - 1])

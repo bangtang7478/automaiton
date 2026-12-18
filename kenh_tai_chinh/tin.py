@@ -44,7 +44,7 @@ _BO = re.compile(r"\b(best .{0,30}(cards?|accounts?|rates?|for)|deals?|review|ho
                  r"stocks? to (buy|watch)|price target|earnings (call|preview)|shares (jump|fall|rise|sink|soar)|crypto\w*|bitcoin|horoscope|recipe|"
                  r"\d+ (things|ways|tips|reasons|best))\b", re.I)
 _CA_NHAN = re.compile(r"^(my|i|i'm|i've|we|we're|she|he|asked on reddit|dear)\b|\b(uk|u\.k\.|britain|british|england|scotland|wales|europe\w*|eurozone|ecb|bank of england|chancellor|pm's|nhs|canada|australia|china's|japan's|india's)\b", re.I)
-_NHAY_CAM = re.compile(r"\b(suicide|murder\w*|kill\w*|dead|deaths?|died|shooting|sexual\w*|abortion|gaza|israel\w*|hamas|terror\w*)\b", re.I)
+_NHAY_CAM = re.compile(r"\b(suicide|murder\w*|kill\w*|dead|deaths?|died|shooting|sexual\w*|abortion|gaza|israel\w*|hamas|terror\w*|democrat\w*|republican\w*|gop|trump\w*|biden|harris|vance|partisan|blue state|red state|turns? (blue|red)|mayor|governor|senator|election\w*|campaign\w*|tariff\w*)\b", re.I)
 _DUNG = set("""the a an of in on at to for from with by and or as is are was were be been has have had will would can could may might its it this that these those their his her
 our your you we they he she into over under new now how why what when where who which than more most after before about just out up down off not no says say said report reports
 amid via here there all some first last next year years day days week weeks month months today like make makes made could still back also one two three what's here's""".split())
@@ -107,6 +107,8 @@ def ung_vien(ds: list[dict]) -> list[dict]:
         bao = {t["nguon"] for t in c}
         if not (any(t["nhom"] in ("goc", "lon") for t in c) or len(bao) >= 2):
             continue
+        if len(bao) < 2 and not any(t["nhom"] == "goc" for t in c) and not _TUI_TIEN.search(c[0]["tieu_de"]):
+            continue                                       # một báo đưa: tiêu đề phải nói thẳng chuyện tiền của người xem
         doc = [t for t in c if t["doc_duoc"]]
         if not doc:
             continue

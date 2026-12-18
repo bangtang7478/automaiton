@@ -99,6 +99,8 @@ def _kiem_hinh(h, i: int) -> str | None:
 def _cau_thuong(x: str) -> str:
     """Mô hình nhỏ hay viết TOÀN CHỮ HOA: đổi về chữ thường kiểu câu, giữ $ và số."""
     x = re.sub(r"\s+", " ", str(x)).strip()
+    x = re.sub(r"[<>*_#`\[\]{}|\\]+", "", x).strip(" \"'")          # rác định dạng mô hình hay chèn (vd "?>")
+    x = re.sub(r"([.!?])[.!?,;:]+$", r"\1", x)
     chu_cai = [ch for ch in x if ch.isalpha()]
     if chu_cai and sum(ch.isupper() for ch in chu_cai) / len(chu_cai) > .6:
         x = x.lower()
@@ -161,6 +163,14 @@ def gan_hinh(r: dict, chinh: dict | None = None) -> None:
         truoc = c["show"]["type"]
 
 
+_PHE = re.compile(r"\b(democrat\w*|republican\w*|gop|trump|biden|harris|vance|liberal\w*|conservative\w*)\b", re.I)
+
+
+def cac_chu_so(van: str) -> list[str]:
+    """Các cụm có chữ số trong một dòng chữ trên hình (vd "30 YEARS" -> ["30"])."""
+    return re.findall(r"\$?\d[\d,.]*%?", van)
+
+
 def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
     """Lỗi đầu tiên (câu tiếng Anh để gửi lại cho mô hình) hoặc None nếu đạt. Hình growth được gắn `final`."""
     cau = r["sentences"]
@@ -200,6 +210,14 @@ def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str 
     else:
         so_hinh = [str(v) for c in cau[1:] for k, v in c["show"].items() if k in ("value", "a_value", "b_value", "total", "start", "rate")]
         so_hinh += [str(q.get("value")) for c in cau[1:] for q in (c["show"].get("parts") or []) if isinstance(q, dict)]
+        so_hinh += [" ".join(cac_chu_so(str(c["show"].get(k, "")))) for c in cau[1:] for k in ("text", "label") if cac_chu_so(str(c["show"].get(k, "")))]
+        toan = " ".join([r["title"]] + [c["say"] for c in cau] + [json.dumps(c["show"], ensure_ascii=False) for c in cau]).lower()
+        goc = (nguon or "").lower()
+        for tu in ("decade", "century", "double", "triple", "quadruple", "half", "percent"):
+            if tu in toan and tu not in goc:
+                return f'do not say "{tu}" unless the source says it; use the exact numbers from the source'
+        if _PHE.search(toan):
+            return "do not name political parties or politicians; say what changes for the viewer's money"
         loi = kiem_dinh.kiem_tra_du_kien([r["title"]] + [c["say"] for c in cau] + so_hinh, viet_ro_so(nguon or ""))       # chữ trên hình chỉ dò số
         if loi:
             return "these facts are not in the sources, remove or fix them: " + kiem_dinh.tom_tat_loi(loi)[:300]

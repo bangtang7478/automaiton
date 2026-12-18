@@ -152,3 +152,19 @@ def test_gan_hinh_va_sua_chu_hoa():
     kich_ban.gan_hinh(r, {"type": "number", "value": "$2,400", "label": "IN 12 MONTHS"})
     loai = [c["show"]["type"] for c in r["sentences"][1:]]
     assert loai == ["number", "number", "word", "word"] and r["sentences"][2]["show"]["value"] == "$2,400" and r["sentences"][1]["show"]["value"] == "$200"
+
+
+def test_tin_khong_bia_so_khong_chinh_tri():
+    from kenh_tai_chinh import kich_ban as kb, tin
+    nguon = "The minimum wage has been $7.25 since 2009. A bill would raise it to $25 by 2031."
+    def r(cau2, hinh2):
+        return {"title": "Is it rising?", "title_lines": [], "sentences": [
+            {"say": "Is the minimum wage going up to $25?", "key": "", "show": {}},
+            {"say": "A bill would raise it from $7.25 for you.", "key": "", "show": {"type": "headline", "text": "Minimum wage bill"}},
+            {"say": cau2, "key": "", "show": hinh2},
+            {"say": "Watch your paycheck in 2031.", "key": "", "show": {}}]}
+    assert "decade" in kb.kiem(r("It would take two decades to phase in.", {}), "tin", nguon=nguon)
+    assert "30" in kb.kiem(r("It would take years to phase in.", {"type": "word", "text": "30 YEARS"}), "tin", nguon=nguon)
+    assert "politic" in kb.kiem(r("Democrats back the plan.", {}), "tin", nguon=nguon)
+    assert kb.kiem(r("It has been flat since 2009.", {"type": "word", "text": "SINCE 2009"}), "tin", nguon=nguon) is None
+    assert not tin.la_tin({"tieu_de": "Democrats push $25 minimum wage", "tom_tat": "", "nhom": "lon"})
