@@ -105,14 +105,14 @@ def _chuan(r: dict) -> dict:
 def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
     """Lỗi đầu tiên (câu tiếng Anh để gửi lại cho mô hình) hoặc None nếu đạt. Hình growth được gắn `final`."""
     cau = r["sentences"]
-    lo, hi = (5, 7) if loai == "meo" else (4, 6)
+    lo, hi = (4, 7) if loai == "meo" else (4, 6)
     if not (lo <= len(cau) <= hi):
         return f"write {lo} to {hi} sentences"
     if not cau[0]["say"].endswith("?"):
         return "the first sentence must be a short question that hooks the viewer"
     tong = sum(dem_tu(c["say"]) for c in cau)
-    if not ((60 if loai == "meo" else 50) <= tong <= 125):
-        return f"the sentences have {tong} words in total; write 70 to 115 words"
+    if not (34 <= tong <= 125):                  # video mẫu đã duyệt: khoảng 40 từ, 18 giây
+        return f"the sentences have {tong} words in total; write 45 to 100 words"
     for i, c in enumerate(cau):
         if not 3 <= dem_tu(c["say"]) <= 24:
             return f"sentence {i + 1} must be 3 to 22 words"
@@ -190,14 +190,14 @@ def _kb(r: dict, loai: str, nhan: str) -> dict:
 def viet_meo(cfg: dict, cd: dict) -> dict | None:
     """Kịch bản mẹo cho chủ đề `cd` (một mục của chu_de.json)."""
     goi_y = KIEU_HINH.get(cd.get("kieu_hinh"), "number")
-    prompt = f"""Write a 30 to 45 second YouTube Short about ONE money idea.
+    prompt = f"""Write a 20 to 40 second YouTube Short about ONE money idea.
 Question: {cd['cau_hoi']}
 Main idea: {cd['y_chinh']}
 Worked example (use ONLY these numbers): {cd['vi_du']}
 {('Include this caution in one short sentence: ' + cd['can_than']) if cd.get('can_than') else ''}
 
 Rules:
-- 5 to 7 sentences, 70 to 115 words in total. Sentence 1 is the question, as a hook. Then explain with the worked example, step by step.
+- 5 to 7 sentences, 45 to 100 words in total. Sentence 1 is the question, as a hook. Then explain with the worked example, step by step.
   End with one practical action the viewer can take today. Do not add a goodbye; it is added for you.
 - Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments.
 - The main animation for this idea should be "{goi_y}"; use it for the key sentence.
@@ -219,11 +219,11 @@ Return JSON:
 
 def viet_tin(cfg: dict, tin: dict, van_ban: str) -> dict | None:
     """Kịch bản tin tài chính; `van_ban` là chữ các bài nguồn đã gộp."""
-    prompt = f"""Write a 30 to 40 second YouTube Short about today's money news. Use ONLY facts from the sources below.
+    prompt = f"""Write a 20 to 40 second YouTube Short about today's money news. Use ONLY facts from the sources below.
 Headline: {tin['tieu_de']}
 
 Rules:
-- 4 to 6 sentences, 70 to 110 words in total. Sentence 1 is a short question that hooks the viewer.
+- 4 to 6 sentences, 45 to 100 words in total. Sentence 1 is a short question that hooks the viewer.
 - Say what happened, then what it means for an ordinary American's money, using the word "you". Then what to watch next.
 - Every number, name and date must appear in the sources. Keep the same level of certainty: a proposal, forecast or estimate is not a done deal.
 - Give no advice to buy or sell any investment.
