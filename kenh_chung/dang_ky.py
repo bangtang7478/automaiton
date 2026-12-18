@@ -14,10 +14,20 @@ import importlib
 import importlib.util
 
 KENH: dict[str, dict] = {
-    "tin_cong_nghe": {"goi": "kenh_tin_cong_nghe", "mo_ta": "Tin AI và công nghệ (tiếng Anh)"},
-    "tin_khoa_hoc": {"goi": "kenh_tin_khoa_hoc", "mo_ta": "Tin khoa học (tiếng Anh)"},
     "lich_su": {"goi": "kenh_lich_su", "mo_ta": "Lịch sử thế giới (tiếng Anh)"},
     "tin_viet": {"goi": "kenh_tin_viet", "mo_ta": "Tin Việt (tiếng Việt)"},
+    "tin_cong_nghe": {"goi": "kenh_tin_cong_nghe", "mo_ta": "Tin AI và công nghệ (tiếng Anh)"},
+    "tai_chinh": {"goi": "kenh_tai_chinh", "mo_ta": "Tài chính cá nhân (tiếng Anh)"},
+    "sach_kinh_dien": {"goi": "kenh_sach_kinh_dien", "mo_ta": "Sách kinh điển giải thích (tiếng Anh)"},
+    "lua_dao": {"goi": "kenh_lua_dao", "mo_ta": "Cảnh báo lừa đảo, an toàn mạng (tiếng Anh)"},
+    "trai_dat": {"goi": "kenh_trai_dat", "mo_ta": "Trái Đất: động đất, núi lửa, thời tiết (tiếng Anh)"},
+}
+
+# Kênh đã bỏ: mỗi lần cài lịch hoặc cập nhật, timer systemd của các kênh này bị tắt và gỡ.
+# Giá trị là các mẫu tên file đơn vị trong ~/.config/systemd/user.
+KENH_DA_BO: dict[str, list[str]] = {
+    "tin_khoa_hoc": ["kenh-tin_khoa_hoc-*"],
+    "audio_trung_sinh": ["kenh-audio.*", "kenh-audio-*"],
 }
 
 

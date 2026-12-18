@@ -82,11 +82,35 @@ def _systemctl(*args: str) -> subprocess.CompletedProcess | None:
     return subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True)
 
 
+def don_kenh_da_bo(dich: Path | None = None, chay_systemctl: bool = True) -> list[str]:
+    """Tắt và gỡ timer/service của các kênh đã bỏ (dang_ky.KENH_DA_BO). Trả về tên file đã gỡ."""
+    from .dang_ky import KENH_DA_BO
+    dich = Path(dich or thu_muc_systemd())
+    if not dich.is_dir():
+        return []
+    go = []
+    for mau_ds in KENH_DA_BO.values():
+        for mau in mau_ds:
+            for p in sorted(dich.glob(mau)):
+                if p.suffix not in (".timer", ".service"):
+                    continue
+                if chay_systemctl:
+                    _systemctl("disable", "--now", p.name)
+                p.unlink()
+                go.append(p.name)
+    if go:
+        log.info("Đã tắt và gỡ lịch kênh cũ: %s", ", ".join(go))
+        if chay_systemctl:
+            _systemctl("daemon-reload")
+    return go
+
+
 def cai_dat(cfg: dict, dich: Path | None = None, chay_systemctl: bool = True, **kw) -> list[Path]:
     """Ghi file đơn vị vào ~/.config/systemd/user (hoặc `dich`), nạp lại systemd và bật timer các việc đang bật.
-    Việc đã tắt trong cấu hình thì gỡ file cũ. Trả về danh sách file đã ghi."""
+    Việc đã tắt trong cấu hình thì gỡ file cũ. Lịch của kênh đã bỏ cũng bị tắt và gỡ. Trả về danh sách file đã ghi."""
     dich = Path(dich or thu_muc_systemd())
     dich.mkdir(parents=True, exist_ok=True)
+    don_kenh_da_bo(dich, chay_systemctl)
     don_vi = sinh_don_vi(cfg, **kw)
     ra = []
     for ten, nd in don_vi.items():
