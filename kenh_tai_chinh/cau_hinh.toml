@@ -1,7 +1,7 @@
 # Kênh tài chính cá nhân, tiếng Anh, hình động tiền và con số (không nhân vật).
 [kenh]
 ma = "tai_chinh"
-ten = "Personal finance"       # tên tạm, chờ chốt
+ten = "Money in Order"
 ngon_ngu = "en"
 
 [giong]
@@ -16,7 +16,26 @@ mui_gio = "America/New_York"   # giờ người xem, tự đổi mùa hè
 gio_dang = ["09:00"]           # video dài ghép 5 tin của chiều tối hôm trước
 gio_short = ["16:00", "17:30", "19:00", "20:30", "22:00"]
 
-[lich]                         # chưa có phần tự viết kịch bản nên chưa bật chạy tự động
-san_tin_bat = false
-dung_nen_bat = false
-dang_bat = false
+[lich]                         # các giờ dưới đây là giờ New York
+mui_gio = "America/New_York"
+san_tin_bat = true
+san_tin_moi_phut = 30
+dung_nen_bat = true
+dung_nen_luc = "01:00"         # ghép Short của hôm qua, hẹn 09:00
+dang_bat = true
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"
+
+[ollama]
+model = "qwen2.5:7b"
+
+[tin]
+gio_toi_da = 24
+
+[tai_chinh]
+khung_tin = 0                  # khung 16:00 là tin tài chính; không có tin đạt thì làm mẹo
+tin_truoc_gio = 3              # tin làm sát giờ để còn mới
+lam_truoc_gio = 20             # mẹo làm trước tối đa N giờ
+dai_toi_thieu = 3              # dưới N Short thì không ghép video dài
+mien_tru = "For education only, not financial advice. Numbers are examples; your situation may differ."

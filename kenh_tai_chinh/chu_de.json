@@ -1,0 +1,2162 @@
+[
+ {
+  "ma": "budget-vs-no-budget",
+  "nhom": "budgeting",
+  "cau_hoi": "Does a budget really change anything?",
+  "y_chinh": "A plan for your money beats guessing where it went.",
+  "vi_du": "Say you earn $3,000: with a plan you save $450 a month; without one, savings stay near $0.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "needs-vs-wants",
+  "nhom": "budgeting",
+  "cau_hoi": "Is that a need or a want?",
+  "y_chinh": "Needs keep you housed, fed and working; wants are everything else.",
+  "vi_du": "Rent of $1,200 is a need; a $60 streaming and gaming bundle is a want.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "fixed-vs-variable-costs",
+  "nhom": "budgeting",
+  "cau_hoi": "Which bills can you actually change?",
+  "y_chinh": "Fixed costs stay put, variable costs move, so trim the variable ones first.",
+  "vi_du": "Rent is a fixed $1,100; groceries are a variable $400. Trim groceries to $340 and you free up $60.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "weekly-vs-monthly-check",
+  "nhom": "budgeting",
+  "cau_hoi": "Monthly budget or weekly check-ins?",
+  "y_chinh": "Small weekly checks catch overspending before the month is over.",
+  "vi_du": "Food budget $400 means $100 a week. If week 2 ends with $230 spent, you know to slow down.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "three-bucket-budget",
+  "nhom": "budgeting",
+  "cau_hoi": "Need the simplest budget possible?",
+  "y_chinh": "Sort every dollar into needs, wants, or savings.",
+  "vi_du": "Say $3,000 comes in: needs get the rent and bills, wants get the fun money, savings get a fixed amount.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "budget-setup-steps",
+  "nhom": "budgeting",
+  "cau_hoi": "How do you start a budget from scratch?",
+  "y_chinh": "List your income, list your bills, then give the rest a job.",
+  "vi_du": "Income $3,000, bills $1,800, so $1,200 is left to assign to food, fun and savings.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "monthly-money-review",
+  "nhom": "budgeting",
+  "cau_hoi": "What should a 10-minute money check cover?",
+  "y_chinh": "Look at spending, upcoming bills, and your savings goal once a month.",
+  "vi_du": "Check 3 things: what you spent, what is due next month, and whether the $300 transfer happened.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "track-spending-ways",
+  "nhom": "budgeting",
+  "cau_hoi": "How can you see where money goes?",
+  "y_chinh": "Pick one tracker: bank app, spreadsheet, or notebook, and stick with it.",
+  "vi_du": "Three ways: your bank app categories, a simple sheet with 5 columns, or a pocket notebook.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "small-cuts-add-up",
+  "nhom": "budgeting",
+  "cau_hoi": "Do tiny savings really matter?",
+  "y_chinh": "Small daily cuts become real money over a year.",
+  "vi_du": "Cut $5 a day and that is $150 a month, or $1,800 over 12 months.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "step-up-savings",
+  "nhom": "budgeting",
+  "cau_hoi": "Can you save more without feeling it?",
+  "y_chinh": "Raise your savings a little every month.",
+  "vi_du": "Start at $50 a month and add $50 each month. By month 6 you are saving $300 a month.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "spending-creep",
+  "nhom": "budgeting",
+  "cau_hoi": "Why does a raise never feel like extra money?",
+  "y_chinh": "When spending rises with income, savings stay flat.",
+  "vi_du": "Your pay rises $200 and spending rises $200 each year. After 3 years, spending is up $600 a month and savings are unchanged.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "fifty-thirty-twenty",
+  "nhom": "budgeting",
+  "cau_hoi": "What is a simple way to split your pay?",
+  "y_chinh": "One popular rule of thumb: 50% needs, 30% wants, 20% savings.",
+  "vi_du": "Say $3,000 a month: $1,500 for needs, $900 for wants, $600 for savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "It is a starting point, not a law; adjust it for your own costs."
+ },
+ {
+  "ma": "zero-based-budget",
+  "nhom": "budgeting",
+  "cau_hoi": "What does it mean to give every dollar a job?",
+  "y_chinh": "Plan so income minus spending lands at exactly zero.",
+  "vi_du": "Say $2,500: rent $900, food $400, transport $250, savings $500, fun $200, other $250.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "envelope-method",
+  "nhom": "budgeting",
+  "cau_hoi": "How do you stop overspending on small things?",
+  "y_chinh": "Put cash in labeled envelopes and spend only what is inside.",
+  "vi_du": "Say $400 cash: $150 food, $100 gas, $100 fun, $50 misc. When an envelope is empty, you stop.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "know-your-floor",
+  "nhom": "budgeting",
+  "cau_hoi": "What is the one number to know first?",
+  "y_chinh": "Your monthly baseline cost is what you need just to get by.",
+  "vi_du": "Rent, food, bills and transport add to $2,400. That is your floor; anything above it is choice.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "daily-spending-limit",
+  "nhom": "budgeting",
+  "cau_hoi": "How do you make a budget feel simple?",
+  "y_chinh": "Turn a monthly flexible amount into a daily number.",
+  "vi_du": "Say $600 is flexible this month. Divided by 30 days, that is $20 a day.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "annual-costs-monthly",
+  "nhom": "budgeting",
+  "cau_hoi": "What bills sneak up once a year?",
+  "y_chinh": "Divide yearly costs by 12 so they never surprise you.",
+  "vi_du": "A $1,200 yearly bill is $100 a month. Set it aside and it never hurts.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "before-after-budget",
+  "nhom": "budgeting",
+  "cau_hoi": "What changes after you make a budget?",
+  "y_chinh": "You stop running out of money before the month ends.",
+  "vi_du": "Before: $0 left by the 20th. After: $300 still in your account on the 30th.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "oops-line",
+  "nhom": "budgeting",
+  "cau_hoi": "What if something unexpected comes up?",
+  "y_chinh": "Add a small oops line so surprises do not wreck your plan.",
+  "vi_du": "Before: an $80 repair blows the month. After: a $80 oops line absorbs it with no stress.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "sinking-fund",
+  "nhom": "budgeting",
+  "cau_hoi": "How do you handle expenses you know are coming?",
+  "y_chinh": "Save a little each month toward a known big cost.",
+  "vi_du": "Before: a $600 car repair hits in one month. After: $50 a month for 12 months, and $600 is ready.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "build-emergency-fund",
+  "nhom": "saving",
+  "cau_hoi": "How does an emergency fund get built?",
+  "y_chinh": "Save a fixed amount every month and let it pile up.",
+  "vi_du": "Save $200 a month and in 12 months you have $2,400.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "savings-interest-grows",
+  "nhom": "saving",
+  "cau_hoi": "Does saved money earn anything?",
+  "y_chinh": "Savings accounts pay interest, and interest earns interest.",
+  "vi_du": "Say $1,000 earns 4% a year. After 5 years it is about $1,217.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Rates change; 4% is only an assumption."
+ },
+ {
+  "ma": "weekly-savings-habit",
+  "nhom": "saving",
+  "cau_hoi": "Is saving a little each week worth it?",
+  "y_chinh": "A small weekly habit adds up to a big yearly number.",
+  "vi_du": "Save $25 a week and you have $1,300 after 52 weeks.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "fifty-two-week-challenge",
+  "nhom": "saving",
+  "cau_hoi": "What is a fun way to build the habit?",
+  "y_chinh": "Save $1 in week 1, $2 in week 2, and keep going.",
+  "vi_du": "After 52 weeks you have saved $1,378.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "split-a-windfall",
+  "nhom": "saving",
+  "cau_hoi": "What should you do with a bonus?",
+  "y_chinh": "Split unexpected money between future you and today you.",
+  "vi_du": "Say a $1,000 bonus: $500 to savings, $300 to debt, $200 to enjoy.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "split-savings-goals",
+  "nhom": "saving",
+  "cau_hoi": "How do you save for several goals at once?",
+  "y_chinh": "Divide your monthly savings into named goals.",
+  "vi_du": "Save $400 a month: $200 emergency fund, $100 trip, $100 car repairs.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "pay-yourself-first",
+  "nhom": "saving",
+  "cau_hoi": "Why is your paycheck gone by Friday?",
+  "y_chinh": "Save a fixed amount the day you are paid, then spend the rest.",
+  "vi_du": "Paycheck $2,000: save $400 first, spend $1,600.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "split-tax-refund",
+  "nhom": "saving",
+  "cau_hoi": "What should you do with a tax refund?",
+  "y_chinh": "Give the refund jobs before it disappears.",
+  "vi_du": "Say a $1,200 refund: $600 to savings, $400 to debt, $200 for fun.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "savings-vs-checking",
+  "nhom": "saving",
+  "cau_hoi": "Should spending and saving money share an account?",
+  "y_chinh": "Keep saving money in a separate account so it is harder to spend.",
+  "vi_du": "Checking holds $500 to spend; a separate savings account holds $3,000 you leave alone.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "saving-vs-investing",
+  "nhom": "saving",
+  "cau_hoi": "Save or invest?",
+  "y_chinh": "Savings are for money you need soon; investing is for years away.",
+  "vi_du": "Need $5,000 in a year for a trip: keep it in savings. Not needed for 20 years: investing may fit.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Investing can lose value; savings are for money you cannot risk."
+ },
+ {
+  "ma": "save-up-vs-finance",
+  "nhom": "saving",
+  "cau_hoi": "Pay cash or finance it?",
+  "y_chinh": "Saving first usually costs less than borrowing.",
+  "vi_du": "A $1,200 laptop: save $100 a month for 12 months, or finance it and say you pay $1,440 total.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Financing costs vary; read the full cost before you sign."
+ },
+ {
+  "ma": "what-is-an-emergency",
+  "nhom": "saving",
+  "cau_hoi": "What counts as an emergency?",
+  "y_chinh": "Emergencies are unexpected, urgent, and necessary.",
+  "vi_du": "Three that count: a car repair to get to work, a medical bill, a sudden job loss.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "where-to-keep-savings",
+  "nhom": "saving",
+  "cau_hoi": "Where should savings live?",
+  "y_chinh": "Pick a place that is safe, easy to reach, and separate from daily spending.",
+  "vi_du": "Three checks: is it insured, can you withdraw in a day or two, is it apart from checking?",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "automate-savings",
+  "nhom": "saving",
+  "cau_hoi": "How do you save without willpower?",
+  "y_chinh": "Automate the transfer so saving happens before you can spend.",
+  "vi_du": "Three steps: pick $150, pick payday, set a recurring transfer.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "emergency-fund-size",
+  "nhom": "saving",
+  "cau_hoi": "How big should an emergency fund be?",
+  "y_chinh": "Many people aim for 3 to 6 months of basic costs.",
+  "vi_du": "If you need $2,500 a month, a fund of $7,500 to $15,000 covers 3 to 6 months.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "starter-emergency-fund",
+  "nhom": "saving",
+  "cau_hoi": "What if 6 months feels impossible?",
+  "y_chinh": "Start with a small first target.",
+  "vi_du": "Aim for $1,000 first. It covers many surprise repairs and bills.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "savings-rate",
+  "nhom": "saving",
+  "cau_hoi": "How much of your income should you save?",
+  "y_chinh": "A common goal is about 20% of income if you can.",
+  "vi_du": "Say $3,000 a month: 20% is $600 a month.",
+  "kieu_hinh": "con_so",
+  "can_than": "Start with whatever you can; 20% is a goal, not a rule."
+ },
+ {
+  "ma": "auto-transfer-effect",
+  "nhom": "saving",
+  "cau_hoi": "Why does automatic saving work?",
+  "y_chinh": "You save before you notice the money.",
+  "vi_du": "Before: $0 saved most months. After: $150 moves on payday, and $1,800 is saved in a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "separate-account-effect",
+  "nhom": "saving",
+  "cau_hoi": "What happens when savings sit with spending money?",
+  "y_chinh": "Mixed money gets spent.",
+  "vi_du": "Before: $800 in checking gets spent by the 25th. After: $800 in savings is untouched.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "round-up-habit",
+  "nhom": "saving",
+  "cau_hoi": "Can spare change matter?",
+  "y_chinh": "Rounding up purchases saves painlessly.",
+  "vi_du": "Before: $0 saved from spare change. After: round-ups of about $2 a day add $730 a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "interest-cost-of-debt",
+  "nhom": "debt",
+  "cau_hoi": "What does carrying debt really cost?",
+  "y_chinh": "Interest is the price you pay each year for borrowing.",
+  "vi_du": "Owe $5,000 at 20% a year and you pay about $1,000 in interest in a year if you pay nothing down.",
+  "kieu_hinh": "con_so",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "minimum-payment-trap",
+  "nhom": "debt",
+  "cau_hoi": "Why does a minimum payment barely help?",
+  "y_chinh": "Most of a minimum payment can go to interest.",
+  "vi_du": "Card balance $3,000 at 20%: about $50 a month is interest. A $60 payment cuts the balance by only $10.",
+  "kieu_hinh": "con_so",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "debt-to-income",
+  "nhom": "debt",
+  "cau_hoi": "How heavy is your debt?",
+  "y_chinh": "Divide monthly debt payments by monthly income.",
+  "vi_du": "Debt payments $900, income $3,000: $900 / $3,000 = 30%.",
+  "kieu_hinh": "con_so",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "total-your-debts",
+  "nhom": "debt",
+  "cau_hoi": "What is your total debt?",
+  "y_chinh": "Add every balance so you see the whole picture.",
+  "vi_du": "Card $4,000 + car $6,000 + student loan $10,000 = $20,000.",
+  "kieu_hinh": "con_so",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "extra-payment-shortens-loan",
+  "nhom": "debt",
+  "cau_hoi": "What if you pay a little extra on a loan?",
+  "y_chinh": "Extra payments cut interest and shorten the loan.",
+  "vi_du": "A $10,000 loan at 6% over 5 years costs about $1,600 in interest. Add $50 a month and it is done in about 47 months instead of 60.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "lower-your-rate",
+  "nhom": "debt",
+  "cau_hoi": "What if you ask your lender for a lower rate?",
+  "y_chinh": "A lower rate means less interest every year.",
+  "vi_du": "Before: $2,000 at 22% = $440 a year in interest. After: 15% = $300. You save $140 a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Lenders may say no; compare options before you act."
+ },
+ {
+  "ma": "debt-free-date",
+  "nhom": "debt",
+  "cau_hoi": "How do you see the finish line?",
+  "y_chinh": "Divide your balance by your monthly payment.",
+  "vi_du": "Before: $6,000 at $200 a month is 30 months. After: $300 a month is 20 months (ignoring interest).",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "one-debt-cleared",
+  "nhom": "debt",
+  "cau_hoi": "What happens when one debt is gone?",
+  "y_chinh": "You free up its payment for the next debt.",
+  "vi_du": "Before: 3 debts. After: one is gone and its $75 payment now goes to the next one.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "avalanche-vs-snowball",
+  "nhom": "debt",
+  "cau_hoi": "Which debt should you pay first?",
+  "y_chinh": "Avalanche attacks the highest rate; snowball attacks the smallest balance.",
+  "vi_du": "Cards: $500 at 15% and $3,000 at 25%. Avalanche hits the 25% first and saves interest; snowball clears the $500 first for a quick win.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "short-vs-long-loan",
+  "nhom": "debt",
+  "cau_hoi": "Shorter loan or longer loan?",
+  "y_chinh": "A longer loan lowers the payment but raises total interest.",
+  "vi_du": "$10,000 at 6%: 3 years is about $304 a month and $952 interest; 5 years is about $193 a month and $1,600 interest.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "pay-debt-or-save",
+  "nhom": "debt",
+  "cau_hoi": "Pay debt or build savings?",
+  "y_chinh": "High-interest debt costs more than savings earn.",
+  "vi_du": "On $1,000: a 22% card costs $220 a year; a 4% savings account earns $40.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Keep a small cash cushion too so you do not borrow again."
+ },
+ {
+  "ma": "debt-payoff-steps",
+  "nhom": "debt",
+  "cau_hoi": "How do you attack debt?",
+  "y_chinh": "List debts, pay all minimums, put extra on one.",
+  "vi_du": "Three steps: list every debt, pay every minimum, send extra $100 to your target.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "debt-red-flags",
+  "nhom": "debt",
+  "cau_hoi": "What are the warning signs of too much debt?",
+  "y_chinh": "Watch for habits that mean debt is controlling you.",
+  "vi_du": "Three red flags: paying one card with another, only paying minimums, borrowing for groceries.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "before-taking-a-loan",
+  "nhom": "debt",
+  "cau_hoi": "What should you ask before borrowing?",
+  "y_chinh": "Know the cost, the payment, and the plan.",
+  "vi_du": "Three questions: what is the total cost, can my budget handle the payment, is there a cheaper way?",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "interest-on-interest",
+  "nhom": "debt",
+  "cau_hoi": "How does credit card debt snowball?",
+  "y_chinh": "Unpaid interest gets added and then earns interest too.",
+  "vi_du": "Say $2,000 at 24% a year with no payments: after 12 months you owe about $2,536.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "payoff-momentum",
+  "nhom": "debt",
+  "cau_hoi": "Why does paying off debt speed up?",
+  "y_chinh": "Roll each cleared payment into the next debt.",
+  "vi_du": "Pay $100 on debt A. When it is gone, the next debt gets $200, then $300.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "payday-loan-fees",
+  "nhom": "debt",
+  "cau_hoi": "Why are quick cash loans so costly?",
+  "y_chinh": "Fees repeat every time you roll the loan over.",
+  "vi_du": "Borrow $300 and owe $345 in two weeks. Do that 6 times and you paid $270 in fees.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Very expensive short-term loans can trap you; look for cheaper options first."
+ },
+ {
+  "ma": "split-extra-cash-debt",
+  "nhom": "debt",
+  "cau_hoi": "What should you do with extra cash?",
+  "y_chinh": "Split it between debt and a safety cushion.",
+  "vi_du": "Say an extra $300: $200 to debt, $100 to savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "card-payment-pieces",
+  "nhom": "debt",
+  "cau_hoi": "Where does your card payment go?",
+  "y_chinh": "Part pays interest, the rest cuts the balance.",
+  "vi_du": "Balance $3,600 at 20%: a $200 payment is $60 interest and $140 off the balance.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "debt-paycheck-split",
+  "nhom": "debt",
+  "cau_hoi": "How do you fit debt into a budget?",
+  "y_chinh": "Give debt a fixed slice of the paycheck.",
+  "vi_du": "Say $3,000: $1,650 needs, $450 extra debt, $600 wants, $300 savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Debt has real interest costs; borrow only what you can repay."
+ },
+ {
+  "ma": "credit-vs-debit",
+  "nhom": "credit",
+  "cau_hoi": "Credit card or debit card?",
+  "y_chinh": "Credit borrows the bank's money; debit spends your own.",
+  "vi_du": "Spend $50 on debit and it leaves your account today. On credit, you owe it later; pay in full to avoid interest.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "paid-vs-carried",
+  "nhom": "credit",
+  "cau_hoi": "What is the difference between paying in full and carrying a balance?",
+  "y_chinh": "Pay in full and interest is $0; carry it and interest starts.",
+  "vi_du": "$1,000 balance paid by the due date costs $0. Carried at 20% a year, it costs about $17 a month.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "low-vs-high-apr",
+  "nhom": "credit",
+  "cau_hoi": "Does the interest rate matter?",
+  "y_chinh": "A lower APR means less cost on any balance you carry.",
+  "vi_du": "$2,000 balance: 15% costs about $300 a year, 25% costs about $500.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "hard-vs-soft-inquiry",
+  "nhom": "credit",
+  "cau_hoi": "Does checking your own score hurt it?",
+  "y_chinh": "Checking your own is a soft check; applying for credit is a hard one.",
+  "vi_du": "Check your own score 10 times: no effect. Apply for 5 cards in a month: 5 hard inquiries.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Do not apply for lots of credit at once."
+ },
+ {
+  "ma": "credit-score-factors",
+  "nhom": "credit",
+  "cau_hoi": "What goes into a credit score?",
+  "y_chinh": "Payment history and how much of your limit you use matter most.",
+  "vi_du": "Three big ones: pay on time, keep balances low, keep old accounts open.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "build-credit-steps",
+  "nhom": "credit",
+  "cau_hoi": "How do you build credit from nothing?",
+  "y_chinh": "Use credit lightly and pay on time.",
+  "vi_du": "Three steps: open one starter card, charge one small bill, pay it in full every month.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "check-credit-report",
+  "nhom": "credit",
+  "cau_hoi": "How do you check your credit report for errors?",
+  "y_chinh": "Review your report and dispute anything wrong.",
+  "vi_du": "Three steps: get your report, scan for accounts you do not know, dispute errors in writing.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "before-applying-card",
+  "nhom": "credit",
+  "cau_hoi": "What should you check before a new card?",
+  "y_chinh": "Look at fees and rates, not just rewards.",
+  "vi_du": "Three questions: is there an annual fee, what is the APR, will I pay in full each month?",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "account-age-grows",
+  "nhom": "credit",
+  "cau_hoi": "Why keep an old card open?",
+  "y_chinh": "Older accounts help your credit history length.",
+  "vi_du": "A card opened today is 0 years old. Kept open without fees, it is 5 years old in 5 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "cash-back-vs-interest",
+  "nhom": "credit",
+  "cau_hoi": "Does card cash back beat the interest?",
+  "y_chinh": "Rewards are small; interest on a carried balance is bigger.",
+  "vi_du": "2% cash back on $6,000 of yearly spending is $120. Carry a $1,000 balance at 24% and interest is about $240 a year.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "late-fees-add-up",
+  "nhom": "credit",
+  "cau_hoi": "Do late fees really matter?",
+  "y_chinh": "Repeated late fees add up and can hurt your score.",
+  "vi_du": "A $30 late fee 3 times a year for 3 years is $270.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "score-factor-weights",
+  "nhom": "credit",
+  "cau_hoi": "How is a score divided up?",
+  "y_chinh": "Payment history carries the most weight, utilization is next.",
+  "vi_du": "Rough guide out of 100 points of influence: about 35 on-time payments, 30 balances, 15 history length, 20 other.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Exact weights vary by scoring model."
+ },
+ {
+  "ma": "two-card-payments",
+  "nhom": "credit",
+  "cau_hoi": "How do you pay two cards?",
+  "y_chinh": "Pay both minimums, then put the rest on one.",
+  "vi_du": "Budget $400: $25 and $25 minimums, then $350 on the higher-rate card.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "limit-split",
+  "nhom": "credit",
+  "cau_hoi": "What does using your limit look like?",
+  "y_chinh": "Utilization is the part of your limit you use.",
+  "vi_du": "Limit $4,000: used $1,000 is 25%, free $3,000 is 75%.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "thirty-percent-rule",
+  "nhom": "credit",
+  "cau_hoi": "How much of your limit should you use?",
+  "y_chinh": "Many people keep usage under 30% of the limit.",
+  "vi_du": "Limit $3,000: keep the balance under $900.",
+  "kieu_hinh": "con_so",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "daily-interest-number",
+  "nhom": "credit",
+  "cau_hoi": "How much does a balance cost per day?",
+  "y_chinh": "Daily cost is balance times rate divided by 365.",
+  "vi_du": "$2,000 at 18% a year is about $1 a day.",
+  "kieu_hinh": "con_so",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "minimum-payment-time",
+  "nhom": "credit",
+  "cau_hoi": "How long do minimum payments take?",
+  "y_chinh": "Minimums can stretch a balance for years.",
+  "vi_du": "A $2,000 balance at 20% with $50 payments takes about 67 months, over 5 years.",
+  "kieu_hinh": "con_so",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "autopay-protects-score",
+  "nhom": "credit",
+  "cau_hoi": "What does autopay do for your score?",
+  "y_chinh": "Autopay prevents missed payments.",
+  "vi_du": "Before: 2 late payments a year. After: autopay for at least the minimum, and none are missed.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "pay-down-utilization",
+  "nhom": "credit",
+  "cau_hoi": "What if you pay a balance down before the statement?",
+  "y_chinh": "Lower reported balances can raise your score.",
+  "vi_du": "Before: $2,400 on a $3,000 limit is 80%. After: pay it to $750 and it is 25%.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "dispute-an-error",
+  "nhom": "credit",
+  "cau_hoi": "What if your report has a mistake?",
+  "y_chinh": "Dispute it and get it fixed.",
+  "vi_du": "Before: a wrong late mark on your report. After: a written dispute and it is removed.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Cards charge high interest if you carry a balance."
+ },
+ {
+  "ma": "compound-interest-basics",
+  "nhom": "investing-basics",
+  "cau_hoi": "What is compound interest?",
+  "y_chinh": "Your gains earn gains, so growth speeds up.",
+  "vi_du": "Say $1,000 grows 7% a year. After 10 years it is about $1,967.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "start-early",
+  "nhom": "investing-basics",
+  "cau_hoi": "Why does starting early matter?",
+  "y_chinh": "More years means more compounding.",
+  "vi_du": "Say $200 a month and 7% a year for 30 years: about $244,000, while you put in only $72,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "time-in-market",
+  "nhom": "investing-basics",
+  "cau_hoi": "How much does time change the result?",
+  "y_chinh": "The same money grows far more with more years.",
+  "vi_du": "Say $5,000 at 7%: $9,836 in 10 years, $19,348 in 20, $38,061 in 30.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "rule-of-72",
+  "nhom": "investing-basics",
+  "cau_hoi": "How fast does money double?",
+  "y_chinh": "Divide 72 by the rate to estimate doubling time.",
+  "vi_du": "At 6% a year, 72 / 6 = 12 years. $1,000 becomes about $2,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "asset-allocation",
+  "nhom": "investing-basics",
+  "cau_hoi": "What is asset allocation?",
+  "y_chinh": "It is how you divide money between stocks and bonds.",
+  "vi_du": "Say $10,000 at 60% stocks and 40% bonds: $6,000 in stocks, $4,000 in bonds.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "spread-your-risk",
+  "nhom": "investing-basics",
+  "cau_hoi": "Why not put everything in one place?",
+  "y_chinh": "Spreading money lowers the harm from any one failure.",
+  "vi_du": "Say $1,000 across 5 areas: $200 in each.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "invest-vs-save-split",
+  "nhom": "investing-basics",
+  "cau_hoi": "How do you split spare cash?",
+  "y_chinh": "Give long-term goals and short-term goals their own share.",
+  "vi_du": "Say $500 spare: $300 to long-term investing, $200 to savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "fees-take-a-share",
+  "nhom": "investing-basics",
+  "cau_hoi": "How much do fees take?",
+  "y_chinh": "Fees come out of your gain every year.",
+  "vi_du": "Say $10,000 gains $700 in a year and the fee is 1% ($100). You keep $600.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "one-company-vs-many",
+  "nhom": "investing-basics",
+  "cau_hoi": "Why do many people prefer broad funds?",
+  "y_chinh": "A broad fund spreads the risk across many companies.",
+  "vi_du": "One company falls 50% on $1,000: you lose $500. A fund of 100 companies where one falls 50%: you lose about $5.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "low-fee-vs-high-fee",
+  "nhom": "investing-basics",
+  "cau_hoi": "Do small fee differences matter?",
+  "y_chinh": "Fees compound against you over decades.",
+  "vi_du": "$10,000 for 30 years: at 6.8% a year (0.2% fee) it is about $71,968; at 5.8% (1.2% fee) it is about $54,271.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "stocks-vs-bonds",
+  "nhom": "investing-basics",
+  "cau_hoi": "Stocks or bonds?",
+  "y_chinh": "Stocks swing more; bonds are usually steadier.",
+  "vi_du": "In a bad year, say $1,000 in stocks falls 20% ($200) while bonds fall 3% ($30).",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "before-you-invest",
+  "nhom": "investing-basics",
+  "cau_hoi": "What comes before investing?",
+  "y_chinh": "Cover the basics so you do not have to sell at a bad time.",
+  "vi_du": "Three steps: starter emergency fund, pay off high-interest debt, then invest.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "dollar-cost-averaging",
+  "nhom": "investing-basics",
+  "cau_hoi": "How do you invest without timing the market?",
+  "y_chinh": "Invest the same amount on a schedule.",
+  "vi_du": "Three steps: pick $200, pick a day each month, automate it.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "invest-questions",
+  "nhom": "investing-basics",
+  "cau_hoi": "What should you ask before investing?",
+  "y_chinh": "Know your timeline, costs, and comfort with drops.",
+  "vi_du": "Three questions: when do I need this money, what are the fees, can I stay calm if it drops 20%?",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "loss-math",
+  "nhom": "investing-basics",
+  "cau_hoi": "Why are big losses so hard to recover from?",
+  "y_chinh": "A loss needs a bigger gain to break even.",
+  "vi_du": "$1,000 drops 50% to $500. To get back to $1,000, you need a 100% gain.",
+  "kieu_hinh": "con_so",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "fee-in-dollars",
+  "nhom": "investing-basics",
+  "cau_hoi": "What does 1% cost?",
+  "y_chinh": "Turn percentages into dollars.",
+  "vi_du": "1% of a $50,000 account is $500 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "short-time-horizon",
+  "nhom": "investing-basics",
+  "cau_hoi": "Can you invest money you need soon?",
+  "y_chinh": "Money needed soon should not ride on stocks.",
+  "vi_du": "$10,000 needed in 2 years: if stocks drop 30%, you have $7,000.",
+  "kieu_hinh": "con_so",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "inflation-eats-cash",
+  "nhom": "investing-basics",
+  "cau_hoi": "What does inflation do to cash?",
+  "y_chinh": "Prices rise, so idle cash buys less.",
+  "vi_du": "Say inflation is 3% a year. $1,000 today buys about $744 worth after 10 years.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Inflation varies; 3% is an assumption."
+ },
+ {
+  "ma": "set-it-and-forget-it",
+  "nhom": "investing-basics",
+  "cau_hoi": "What happens when investing is automatic?",
+  "y_chinh": "Automatic investing beats good intentions.",
+  "vi_du": "Before: $200 sits in checking. After: $200 goes in every month, $2,400 invested in a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Investments can lose value and returns are not guaranteed; growth rates here are only assumptions."
+ },
+ {
+  "ma": "panic-selling",
+  "nhom": "investing-basics",
+  "cau_hoi": "What happens if you sell in a panic?",
+  "y_chinh": "Selling after a drop turns a paper loss into a real one.",
+  "vi_du": "Before: $10,000 falls to $8,000 and you sell. After: you hold, and if it recovers it is back toward $10,000.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Recovery is not guaranteed."
+ },
+ {
+  "ma": "gross-vs-net-pay",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Why is your paycheck smaller than your salary?",
+  "y_chinh": "Gross is before taxes; net is what you take home.",
+  "vi_du": "Say $4,000 gross with $800 withheld means $3,200 net.",
+  "kieu_hinh": "con_so",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "refund-is-your-money",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Is a tax refund a gift?",
+  "y_chinh": "A refund is your own money coming back.",
+  "vi_du": "A $1,200 refund means about $100 a month was withheld too much.",
+  "kieu_hinh": "con_so",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "effective-tax-rate",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What is your real tax rate?",
+  "y_chinh": "Divide total tax paid by total income.",
+  "vi_du": "Say you paid $9,000 on $60,000 of income: 15%.",
+  "kieu_hinh": "con_so",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "side-income-set-aside",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What should you do with side income?",
+  "y_chinh": "Set aside a share for taxes right away.",
+  "vi_du": "Say $1,000 of side income: put 25% ($250) aside. Check what applies to you.",
+  "kieu_hinh": "con_so",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "tune-withholding",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What if you adjust your withholding?",
+  "y_chinh": "Withhold closer to the right amount.",
+  "vi_du": "Before: a $1,200 refund. After: about $100 more in each monthly paycheck.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "keep-records",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How should you keep tax records?",
+  "y_chinh": "Save receipts in one place all year.",
+  "vi_du": "Before: you cannot prove a $500 expense. After: a folder holds the receipt.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "file-even-if-broke",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Should you file if you cannot pay?",
+  "y_chinh": "File on time even if you cannot pay everything.",
+  "vi_du": "Before: ignoring a $1,000 bill and letting penalties grow. After: filing and asking about a payment plan.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "pre-tax-savings",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How do tax-advantaged accounts help?",
+  "y_chinh": "Money put in before tax lowers the tax you owe.",
+  "vi_du": "Say your rate is 20% and you put in $5,000 pre-tax: that lowers your tax by about $1,000.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Rules differ by account type."
+ },
+ {
+  "ma": "deduction-vs-credit",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Deduction or credit?",
+  "y_chinh": "A deduction lowers taxable income; a credit lowers the tax itself.",
+  "vi_du": "Say a 20% rate: a $1,000 deduction saves $200; a $1,000 credit saves $1,000.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "employee-vs-contractor",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Employee or self-employed?",
+  "y_chinh": "Employers withhold for you; contractors must set money aside.",
+  "vi_du": "Employee paid $5,000: tax is withheld. Contractor paid $5,000: you set some aside.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "refund-vs-owing",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Big refund or owing?",
+  "y_chinh": "A big refund means you lent money to the government.",
+  "vi_du": "A $2,400 refund means about $200 a month was withheld too much. Owing $1,200 means too little.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "tax-documents",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What papers do you need at tax time?",
+  "y_chinh": "Gather income statements and receipts first.",
+  "vi_du": "Three things: pay stubs or income forms, bank interest forms, receipts for expenses.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "filing-steps",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How do you file taxes?",
+  "y_chinh": "Gather, calculate, and submit.",
+  "vi_du": "Three steps: collect your forms, fill in your return, file by the deadline.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "tax-habits",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What habits make taxes easier?",
+  "y_chinh": "Small habits all year save stress.",
+  "vi_du": "Three habits: save receipts, track side income, check your withholding once a year.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "tax-drag-on-growth",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Why do taxes affect investment growth?",
+  "y_chinh": "Tax taken each year slows compounding.",
+  "vi_du": "Say $5,000 for 20 years: 7% grows to about $19,348; 6% after yearly tax drag, about $16,036.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Rates are made-up examples."
+ },
+ {
+  "ma": "tax-money-monthly",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How do you prepare for a yearly tax bill?",
+  "y_chinh": "Save a little each month.",
+  "vi_du": "Set aside $100 a month and you have $1,200 by tax day.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "refund-invested",
+  "nhom": "taxes-basics",
+  "cau_hoi": "What if you invest your refund?",
+  "y_chinh": "A yearly refund can compound.",
+  "vi_du": "Say $1,200 invested each year at 7% for 10 years: about $16,580.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Investments can lose value."
+ },
+ {
+  "ma": "paycheck-pieces",
+  "nhom": "taxes-basics",
+  "cau_hoi": "Where does your paycheck go?",
+  "y_chinh": "Taxes and benefits come out before you see it.",
+  "vi_du": "Say $4,000 gross: $800 taxes, $200 health benefits, $3,000 take-home.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "side-income-pieces",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How do you split side income?",
+  "y_chinh": "Set aside tax and expenses first.",
+  "vi_du": "Say $1,000: $250 tax, $150 expenses, $600 yours.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "refund-pieces",
+  "nhom": "taxes-basics",
+  "cau_hoi": "How do you split a refund?",
+  "y_chinh": "Give it a plan before it arrives.",
+  "vi_du": "Say $1,500: $750 to debt, $500 to savings, $250 for fun.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Tax rules vary by person and place; use these as simple examples."
+ },
+ {
+  "ma": "coffee-out-vs-home",
+  "nhom": "spending-habits",
+  "cau_hoi": "Is the daily coffee worth it?",
+  "y_chinh": "Small daily purchases add up.",
+  "vi_du": "$5 a day out vs $1 at home saves $4 a day, about $120 a month.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "eating-out-vs-home",
+  "nhom": "spending-habits",
+  "cau_hoi": "Eating out or cooking?",
+  "y_chinh": "Cooking at home usually costs less.",
+  "vi_du": "Say $15 out vs $4 at home: $11 saved a meal, $220 saved over 20 meals.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "cost-per-use",
+  "nhom": "spending-habits",
+  "cau_hoi": "Is cheap really cheaper?",
+  "y_chinh": "Divide the price by how many times you use it.",
+  "vi_du": "$100 boots worn 200 times cost $0.50 a use; $40 shoes worn 20 times cost $2.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "buy-vs-wait",
+  "nhom": "spending-habits",
+  "cau_hoi": "Buy now or wait?",
+  "y_chinh": "Waiting often kills the urge.",
+  "vi_du": "A $120 gadget today, or wait 30 days and see if you still want it.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "twenty-four-hour-rule",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do you stop impulse buys?",
+  "y_chinh": "Wait 24 hours before buying non-essentials.",
+  "vi_du": "Three steps: put it in the cart, wait a day, ask if you still want it.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "thirty-day-list",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do you beat impulse shopping?",
+  "y_chinh": "Write it down and wait 30 days.",
+  "vi_du": "Three steps: add it to a list, wait 30 days, buy only if it is still on your mind.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "spending-triggers",
+  "nhom": "spending-habits",
+  "cau_hoi": "What makes you overspend?",
+  "y_chinh": "Spot your triggers.",
+  "vi_du": "Three common ones: stress, boredom, and social media ads.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "subscription-audit",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do you clean up subscriptions?",
+  "y_chinh": "List them, rate them, cancel the extras.",
+  "vi_du": "Three steps: list every charge, mark which you used this month, cancel the rest.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "subscription-creep",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do subscriptions pile up?",
+  "y_chinh": "One small plan a year adds up.",
+  "vi_du": "Add one $10 plan each year: year 1 $120/year, year 5 $600 a year.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "costs-rise",
+  "nhom": "spending-habits",
+  "cau_hoi": "Why does your budget feel tighter every year?",
+  "y_chinh": "Prices drift up.",
+  "vi_du": "Say groceries of $400 rise 3% a year: after 5 years it is about $464.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "3% is just an assumption."
+ },
+ {
+  "ma": "spare-change",
+  "nhom": "spending-habits",
+  "cau_hoi": "Does spare change matter?",
+  "y_chinh": "Tiny habits compound into real money.",
+  "vi_du": "Save $2 a day and you have $730 in a year.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "grocery-budget",
+  "nhom": "spending-habits",
+  "cau_hoi": "How should groceries be split?",
+  "y_chinh": "Plan by category.",
+  "vi_du": "Say $400: produce $120, protein $140, staples $100, treats $40.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "fun-money",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do you spend guilt-free?",
+  "y_chinh": "Budget fun money on purpose.",
+  "vi_du": "Say $200 of fun money: $80 eating out, $70 hobbies, $50 outings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "holiday-budget",
+  "nhom": "spending-habits",
+  "cau_hoi": "How do you avoid holiday overspending?",
+  "y_chinh": "Spread seasonal costs across the year.",
+  "vi_du": "Say $600 a year: $250 gifts, $250 travel, $100 food.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "cost-in-work-hours",
+  "nhom": "spending-habits",
+  "cau_hoi": "What does an item really cost?",
+  "y_chinh": "Convert the price to hours of work.",
+  "vi_du": "At $15 an hour, a $60 item is 4 hours of work.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "true-subscription-cost",
+  "nhom": "spending-habits",
+  "cau_hoi": "What does a subscription cost a year?",
+  "y_chinh": "Multiply monthly by 12.",
+  "vi_du": "A $15 monthly plan is $180 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "daily-habit-cost",
+  "nhom": "spending-habits",
+  "cau_hoi": "What do small habits cost a year?",
+  "y_chinh": "Multiply by 365.",
+  "vi_du": "$7 a day is $2,555 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "grocery-list-effect",
+  "nhom": "spending-habits",
+  "cau_hoi": "Does a list save money?",
+  "y_chinh": "A list cuts impulse buys.",
+  "vi_du": "Before: $120 a week with no list. After: $95 with a list, saving $1,300 a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "unsubscribe-promos",
+  "nhom": "spending-habits",
+  "cau_hoi": "Do promo emails cost you?",
+  "y_chinh": "Fewer ads mean fewer impulse buys.",
+  "vi_du": "Before: 3 impulse buys a month at $30 each = $90. After: none.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "cash-envelope-effect",
+  "nhom": "spending-habits",
+  "cau_hoi": "What does cash change?",
+  "y_chinh": "Cash makes spending feel real.",
+  "vi_du": "Before: $200 a month of card fun spending. After: $200 in cash, and when it is gone, it is gone.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "apy-earnings",
+  "nhom": "banking",
+  "cau_hoi": "What does APY mean for you?",
+  "y_chinh": "APY is how much your balance grows in a year.",
+  "vi_du": "$5,000 at 4% earns about $200 in year 1, and about $5,624 after 3 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Rates change; 4% is only an assumption."
+ },
+ {
+  "ma": "monthly-fees-add-up",
+  "nhom": "banking",
+  "cau_hoi": "Why do bank fees matter?",
+  "y_chinh": "A small monthly fee costs real money over years.",
+  "vi_du": "A $12 monthly fee is $720 over 5 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "overdraft-fees-add-up",
+  "nhom": "banking",
+  "cau_hoi": "What do overdraft fees cost?",
+  "y_chinh": "Repeated fees stack up.",
+  "vi_du": "A $35 fee 4 times a year for 5 years is $700.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "rate-gap-over-time",
+  "nhom": "banking",
+  "cau_hoi": "Does a higher savings rate matter?",
+  "y_chinh": "The gap grows over time.",
+  "vi_du": "$10,000 for 5 years: at 0.5% about $10,253; at 4% about $12,167.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Rates change; these are assumptions."
+ },
+ {
+  "ma": "account-roles",
+  "nhom": "banking",
+  "cau_hoi": "Why use more than one account?",
+  "y_chinh": "Give each account a role.",
+  "vi_du": "Say $3,000 pay: $2,000 checking, $600 savings, $400 bills account.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "direct-deposit-split",
+  "nhom": "banking",
+  "cau_hoi": "How do you split a paycheck automatically?",
+  "y_chinh": "Send part of each paycheck straight to savings.",
+  "vi_du": "Say $2,500: 80% ($2,000) to checking, 20% ($500) to savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "checking-balance-split",
+  "nhom": "banking",
+  "cau_hoi": "How much belongs in checking?",
+  "y_chinh": "Keep a cushion above your bills.",
+  "vi_du": "Say $5,000 total: $2,900 checking (bills plus buffer), $2,100 savings.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "shared-account-split",
+  "nhom": "banking",
+  "cau_hoi": "How do couples share costs?",
+  "y_chinh": "Fund a shared account and keep the rest personal.",
+  "vi_du": "Each earns $3,000: $1,000 to shared bills, $2,000 stays personal.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "free-vs-fee-account",
+  "nhom": "banking",
+  "cau_hoi": "Free or fee account?",
+  "y_chinh": "Pick one without needless fees.",
+  "vi_du": "A $12 monthly fee is $144 a year; a free account is $0.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "own-atm-vs-other",
+  "nhom": "banking",
+  "cau_hoi": "Which ATM should you use?",
+  "y_chinh": "Use your own bank's ATM.",
+  "vi_du": "Say $3 fee twice a month is $72 a year; your own ATM is $0.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "online-vs-in-person",
+  "nhom": "banking",
+  "cau_hoi": "Online or in-person banking?",
+  "y_chinh": "Use what fits your needs, and watch for fees.",
+  "vi_du": "Mobile deposit takes 1 minute; a branch trip takes 30. Pick based on your needs.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "choose-account-checklist",
+  "nhom": "banking",
+  "cau_hoi": "How do you pick an account?",
+  "y_chinh": "Check fees, access, and protection.",
+  "vi_du": "Three checks: monthly fees, ease of access, deposit insurance.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "banking-safety",
+  "nhom": "banking",
+  "cau_hoi": "How do you stay safe online?",
+  "y_chinh": "Use strong passwords and alerts.",
+  "vi_du": "Three habits: unique passwords, two-step login, alerts on every transaction.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "set-up-alerts",
+  "nhom": "banking",
+  "cau_hoi": "What alerts should you turn on?",
+  "y_chinh": "Alerts catch problems early.",
+  "vi_du": "Three alerts: low balance, large purchase, and bill due.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "apy-in-dollars",
+  "nhom": "banking",
+  "cau_hoi": "What is 4% worth?",
+  "y_chinh": "Convert percent into dollars.",
+  "vi_du": "4% on $1,000 is $40 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": "Rates change; 4% is only an assumption."
+ },
+ {
+  "ma": "overdraft-fee-percent",
+  "nhom": "banking",
+  "cau_hoi": "What is an overdraft fee really?",
+  "y_chinh": "A fee on a small purchase is a huge percent.",
+  "vi_du": "A $35 fee on a $5 coffee is 700%.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "monthly-fee-yearly",
+  "nhom": "banking",
+  "cau_hoi": "What does a monthly fee cost a year?",
+  "y_chinh": "Multiply by 12.",
+  "vi_du": "A $5 monthly fee is $60 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "switch-to-free",
+  "nhom": "banking",
+  "cau_hoi": "What if you switch accounts?",
+  "y_chinh": "Free accounts keep your cash.",
+  "vi_du": "Before: $10 monthly fee ($120 a year). After: $0.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "balance-alert-effect",
+  "nhom": "banking",
+  "cau_hoi": "What do low-balance alerts do?",
+  "y_chinh": "Alerts help you avoid fees.",
+  "vi_du": "Before: a $35 overdraft. After: an alert, a transfer, no fee.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "autopay-effect",
+  "nhom": "banking",
+  "cau_hoi": "What does autopay do?",
+  "y_chinh": "Bills get paid on time.",
+  "vi_du": "Before: two $30 late fees a year ($60). After: $0.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "rent-income-rule",
+  "nhom": "housing",
+  "cau_hoi": "How much rent is too much?",
+  "y_chinh": "A common rule keeps rent near 30% of income.",
+  "vi_du": "Say $3,000 a month: 30% is $900 of rent.",
+  "kieu_hinh": "con_so",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "rent-yearly-cost",
+  "nhom": "housing",
+  "cau_hoi": "What does rent cost a year?",
+  "y_chinh": "Multiply monthly rent by 12.",
+  "vi_du": "$1,200 a month is $14,400 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "down-payment-number",
+  "nhom": "housing",
+  "cau_hoi": "How big is a down payment?",
+  "y_chinh": "20% is a common target, though not always required.",
+  "vi_du": "20% of a $250,000 home is $50,000.",
+  "kieu_hinh": "con_so",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "closing-costs-number",
+  "nhom": "housing",
+  "cau_hoi": "What are closing costs?",
+  "y_chinh": "Buying a home has fees beyond the price.",
+  "vi_du": "Say 3% of a $250,000 home is $7,500.",
+  "kieu_hinh": "con_so",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "roommate-effect",
+  "nhom": "housing",
+  "cau_hoi": "What if you share rent?",
+  "y_chinh": "Sharing cuts your housing cost.",
+  "vi_du": "Before: $1,800 alone. After: $900 with a roommate.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "negotiate-rent",
+  "nhom": "housing",
+  "cau_hoi": "Can you negotiate rent?",
+  "y_chinh": "Ask, especially when renewing.",
+  "vi_du": "Before: $1,200 a month. After: $1,150, saving $600 a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Landlords may say no."
+ },
+ {
+  "ma": "energy-savings",
+  "nhom": "housing",
+  "cau_hoi": "Can you cut utilities?",
+  "y_chinh": "Small habits reduce bills.",
+  "vi_du": "Before: $150 a month. After: $120, saving $360 a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "move-in-photos",
+  "nhom": "housing",
+  "cau_hoi": "How do you protect your deposit?",
+  "y_chinh": "Photograph the place on move-in day.",
+  "vi_du": "Before: no photos and a $500 deposit in dispute. After: dated photos, deposit returned.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "rent-vs-buy-costs",
+  "nhom": "housing",
+  "cau_hoi": "Is owning always cheaper?",
+  "y_chinh": "Owning has costs beyond the mortgage.",
+  "vi_du": "Rent $1,500. Owning: mortgage $1,300 + taxes and insurance $300 + upkeep $250 = $1,850.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "fixed-vs-adjustable",
+  "nhom": "housing",
+  "cau_hoi": "Fixed or adjustable rate?",
+  "y_chinh": "Fixed payments stay the same; adjustable can change.",
+  "vi_du": "Fixed: $1,200 every month. Adjustable: $1,100 now, could become $1,400 later.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Adjustable payments can rise."
+ },
+ {
+  "ma": "fifteen-vs-thirty-year",
+  "nhom": "housing",
+  "cau_hoi": "15-year or 30-year mortgage?",
+  "y_chinh": "A shorter loan has a higher payment but less interest.",
+  "vi_du": "$200,000 at 6%: 15 years is about $1,688 a month and $104,000 interest; 30 years is about $1,199 a month and $232,000 interest.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "before-buying-home",
+  "nhom": "housing",
+  "cau_hoi": "Are you ready to buy?",
+  "y_chinh": "Check savings, stability, and costs.",
+  "vi_du": "Three checks: down payment saved, steady income, emergency fund still intact.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "renting-checklist",
+  "nhom": "housing",
+  "cau_hoi": "What should you check before signing a lease?",
+  "y_chinh": "Read the lease and check the unit.",
+  "vi_du": "Three checks: total monthly cost, lease length and fees, condition of the unit.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "home-costs-beyond-mortgage",
+  "nhom": "housing",
+  "cau_hoi": "What does a home cost besides the mortgage?",
+  "y_chinh": "Taxes, insurance, and upkeep.",
+  "vi_du": "Three costs: property tax, homeowner's insurance, repairs.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "equity-builds",
+  "nhom": "housing",
+  "cau_hoi": "How does equity build?",
+  "y_chinh": "Each payment cuts the loan; equity is value minus debt.",
+  "vi_du": "Home $250,000, loan $200,000: equity $50,000. Paying the loan down to $180,000 makes equity $70,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Home values can fall as well as rise."
+ },
+ {
+  "ma": "rent-increases",
+  "nhom": "housing",
+  "cau_hoi": "How do rent increases add up?",
+  "y_chinh": "Small raises compound.",
+  "vi_du": "Say $1,200 rent rising 4% a year: after 5 years it is about $1,460.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "4% is an assumption."
+ },
+ {
+  "ma": "down-payment-saving",
+  "nhom": "housing",
+  "cau_hoi": "How long to save a down payment?",
+  "y_chinh": "Divide the target by monthly savings.",
+  "vi_du": "$500 a month for 5 years is $30,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "mortgage-payment-pieces",
+  "nhom": "housing",
+  "cau_hoi": "What is in a mortgage payment?",
+  "y_chinh": "Loan, taxes, and insurance.",
+  "vi_du": "Say $1,800: $1,200 loan, $400 taxes, $200 insurance.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "move-in-budget",
+  "nhom": "housing",
+  "cau_hoi": "How do you budget a move?",
+  "y_chinh": "Plan costs in advance.",
+  "vi_du": "Say $5,000: $2,000 deposit, $1,500 movers, $1,500 furniture.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "utilities-split",
+  "nhom": "housing",
+  "cau_hoi": "How do roommates split bills?",
+  "y_chinh": "Divide shared costs evenly.",
+  "vi_du": "$300 utilities among 3 roommates: $100 each.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Home prices, rates, and costs change; these numbers are examples only."
+ },
+ {
+  "ma": "effective-hourly-rate",
+  "nhom": "income",
+  "cau_hoi": "Which gig pays more?",
+  "y_chinh": "Compare pay per hour, not per job.",
+  "vi_du": "$100 for 5 hours is $20/hr; $60 for 2 hours is $30/hr.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "one-time-vs-recurring",
+  "nhom": "income",
+  "cau_hoi": "One-off or recurring income?",
+  "y_chinh": "Recurring income is easier to plan around.",
+  "vi_du": "A one-time $1,200 gig vs $200 a month for 6 months: same total, but recurring is more predictable.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "negotiate-offer",
+  "nhom": "income",
+  "cau_hoi": "Should you negotiate a job offer?",
+  "y_chinh": "Asking can raise your pay for years.",
+  "vi_du": "$60,000 vs asking for 5% more ($63,000): $3,000 a year, $15,000 over 5 years.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Results vary; negotiating is not guaranteed."
+ },
+ {
+  "ma": "raise-save-or-spend",
+  "nhom": "income",
+  "cau_hoi": "What should you do with a raise?",
+  "y_chinh": "Decide before it hits your account.",
+  "vi_du": "$200 raise: spend it all, or split $100 savings, $100 fun.",
+  "kieu_hinh": "so_sanh",
+  "can_than": ""
+ },
+ {
+  "ma": "ask-for-raise-steps",
+  "nhom": "income",
+  "cau_hoi": "How do you ask for a raise?",
+  "y_chinh": "Prepare evidence and ask clearly.",
+  "vi_du": "Three steps: list your wins, check market pay, book a meeting.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "start-side-hustle",
+  "nhom": "income",
+  "cau_hoi": "How do you start a side hustle?",
+  "y_chinh": "Pick a skill, a customer, and a price.",
+  "vi_du": "Three steps: choose a skill, find a first customer, set a price.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "income-types",
+  "nhom": "income",
+  "cau_hoi": "What kinds of income exist?",
+  "y_chinh": "Earned, investment, and other.",
+  "vi_du": "Three types: paychecks, investment returns, rent from property.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "skill-building-steps",
+  "nhom": "income",
+  "cau_hoi": "How do you raise your pay?",
+  "y_chinh": "Learn skills employers pay for.",
+  "vi_du": "Three steps: pick a skill, practice, show it at work.",
+  "kieu_hinh": "danh_sach",
+  "can_than": ""
+ },
+ {
+  "ma": "side-hustle-growth",
+  "nhom": "income",
+  "cau_hoi": "What does extra income add up to?",
+  "y_chinh": "A small side income is real money.",
+  "vi_du": "$300 a month for 12 months is $3,600.",
+  "kieu_hinh": "tang_truong",
+  "can_than": ""
+ },
+ {
+  "ma": "raises-compound",
+  "nhom": "income",
+  "cau_hoi": "What do yearly raises do?",
+  "y_chinh": "Small raises compound.",
+  "vi_du": "$50,000 with a 3% raise each year: after 5 years it is about $57,964.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "3% is an assumption."
+ },
+ {
+  "ma": "skill-pays-back",
+  "nhom": "income",
+  "cau_hoi": "Is training worth it?",
+  "y_chinh": "Compare cost with extra pay.",
+  "vi_du": "A $500 course that brings a $2,000 yearly raise pays back in 3 months and $6,000 in 3 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Raises are not guaranteed."
+ },
+ {
+  "ma": "irregular-income-split",
+  "nhom": "income",
+  "cau_hoi": "How do freelancers split income?",
+  "y_chinh": "Divide each payment as it arrives.",
+  "vi_du": "Say $1,000: $250 tax, $500 bills, $150 buffer, $100 yours.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "raise-split",
+  "nhom": "income",
+  "cau_hoi": "How should you split a raise?",
+  "y_chinh": "Pre-plan the extra.",
+  "vi_du": "Say $200: $100 savings, $50 debt, $50 fun.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "extra-income-goals",
+  "nhom": "income",
+  "cau_hoi": "What do you do with side income?",
+  "y_chinh": "Give it goals.",
+  "vi_du": "Say $400: $200 emergency fund, $100 debt, $100 fun.",
+  "kieu_hinh": "chia_phan",
+  "can_than": ""
+ },
+ {
+  "ma": "true-hourly-wage",
+  "nhom": "income",
+  "cau_hoi": "What is your real hourly wage?",
+  "y_chinh": "Include commute and unpaid time.",
+  "vi_du": "$3,200 take-home / 160 hours = $20/hr; add 40 hours of commute: $3,200 / 200 = $16.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "gross-needed",
+  "nhom": "income",
+  "cau_hoi": "How much gross pay gives your target take-home?",
+  "y_chinh": "Divide by one minus the tax rate.",
+  "vi_du": "Need $3,000 take-home at 20% tax: $3,000 / 0.8 = $3,750 gross.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "raise-in-dollars",
+  "nhom": "income",
+  "cau_hoi": "What is a 5% raise worth?",
+  "y_chinh": "Convert percent to dollars.",
+  "vi_du": "5% of $50,000 is $2,500.",
+  "kieu_hinh": "con_so",
+  "can_than": ""
+ },
+ {
+  "ma": "side-income-effect",
+  "nhom": "income",
+  "cau_hoi": "What happens when you add side income?",
+  "y_chinh": "Extra income speeds up goals.",
+  "vi_du": "Before: $300 savings a month. After: $300 plus $200 side income, $500 a month.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "skill-effect",
+  "nhom": "income",
+  "cau_hoi": "What happens after you learn a skill?",
+  "y_chinh": "New skills change what you earn.",
+  "vi_du": "Before: $20/hr. After: a certificate and $24/hr.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Pay differences vary."
+ },
+ {
+  "ma": "invoice-promptly",
+  "nhom": "income",
+  "cau_hoi": "What happens when you chase invoices?",
+  "y_chinh": "Prompt invoicing speeds payment.",
+  "vi_du": "Before: 3 unpaid invoices of $900 total. After: reminders sent, all paid.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": ""
+ },
+ {
+  "ma": "premiums-add-up",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What do premiums cost long term?",
+  "y_chinh": "Monthly premiums add up.",
+  "vi_du": "$120 a month is $7,200 over 5 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "bundle-savings",
+  "nhom": "insurance-basics",
+  "cau_hoi": "Does bundling help?",
+  "y_chinh": "Discounts compound each year.",
+  "vi_du": "A $300 yearly discount for 5 years is $1,500.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Discounts are not guaranteed."
+ },
+ {
+  "ma": "self-insure-deductible",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How can you prepare for a deductible?",
+  "y_chinh": "Save toward it.",
+  "vi_du": "$100 a month toward a $1,000 deductible is ready in 10 months.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "shop-around",
+  "nhom": "insurance-basics",
+  "cau_hoi": "Should you compare insurers?",
+  "y_chinh": "A small difference is big over time.",
+  "vi_du": "Save $15 a month by switching: $900 in 5 years.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "insurance-budget-split",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How much of income goes to insurance?",
+  "y_chinh": "Plan all policies together.",
+  "vi_du": "Say $240 a month: health $120, auto $80, renters $20, life $20.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "deductible-and-coinsurance",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How does a bill get split?",
+  "y_chinh": "You pay the deductible, then a share.",
+  "vi_du": "Bill $10,000, deductible $1,000, insurer pays 80% of the rest: you pay $2,800, insurer $7,200.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "out-of-pocket-max",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What is an out-of-pocket maximum?",
+  "y_chinh": "A cap on your yearly share.",
+  "vi_du": "Bill $20,000, cap $5,000: you pay $5,000, insurer $15,000.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "claim-payout",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How does a claim pay?",
+  "y_chinh": "The insurer pays above your deductible.",
+  "vi_du": "Repair $3,000, deductible $500: insurer pays $2,500.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "high-vs-low-deductible",
+  "nhom": "insurance-basics",
+  "cau_hoi": "High or low deductible?",
+  "y_chinh": "A higher deductible lowers the premium but raises risk.",
+  "vi_du": "$500 deductible at $100/month vs $1,000 at $85/month: save $180 a year but risk $500 more.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "renters-insurance-value",
+  "nhom": "insurance-basics",
+  "cau_hoi": "Is renters insurance worth it?",
+  "y_chinh": "It protects your belongings.",
+  "vi_du": "$15 a month is $180 a year; losing $8,000 of belongings is far worse.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "in-network-vs-out",
+  "nhom": "insurance-basics",
+  "cau_hoi": "In-network or out?",
+  "y_chinh": "Network matters.",
+  "vi_du": "An in-network visit might cost $100; out-of-network might cost $250.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "insurance-checklist",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What should you check in a policy?",
+  "y_chinh": "Know what is covered.",
+  "vi_du": "Three checks: what is covered, the deductible, what is excluded.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "claim-steps",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How do you file a claim?",
+  "y_chinh": "Document, report, follow up.",
+  "vi_du": "Three steps: take photos, call your insurer, keep records.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "annual-review",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How do you review coverage?",
+  "y_chinh": "Check yearly.",
+  "vi_du": "Three checks: life changes, price compared with other insurers, coverage amounts.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "deductible-number",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What is your deductible?",
+  "y_chinh": "The amount you pay first.",
+  "vi_du": "A $1,000 deductible means you need $1,000 ready.",
+  "kieu_hinh": "con_so",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "premium-yearly",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What is a premium a year?",
+  "y_chinh": "Multiply by 12.",
+  "vi_du": "$150 a month is $1,800 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "replacement-value",
+  "nhom": "insurance-basics",
+  "cau_hoi": "How much coverage do you need?",
+  "y_chinh": "Total what you would replace.",
+  "vi_du": "Laptop $1,000 + phone $800 + furniture $3,000 + clothes $1,200 = $6,000.",
+  "kieu_hinh": "con_so",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "no-insurance-shock",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What happens without insurance?",
+  "y_chinh": "One event can wreck a budget.",
+  "vi_du": "Before: a $10,000 bill hits all at once. After: with coverage, say $2,800.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "policy-review-effect",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What does a review do?",
+  "y_chinh": "It trims what you do not need.",
+  "vi_du": "Before: paying for coverage you do not use. After: $20 a month saved.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Coverage and costs vary; read your own policy."
+ },
+ {
+  "ma": "bundle-effect",
+  "nhom": "insurance-basics",
+  "cau_hoi": "What does bundling change?",
+  "y_chinh": "One company, one discount.",
+  "vi_du": "Before: two policies for $1,800. After: bundled for $1,600.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Discounts vary."
+ },
+ {
+  "ma": "retirement-number",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How much do you need to retire?",
+  "y_chinh": "A rule of thumb is about 25 times yearly spending.",
+  "vi_du": "Spend $40,000 a year: 25 x $40,000 = $1,000,000.",
+  "kieu_hinh": "con_so",
+  "can_than": "It is a rough rule, not a promise."
+ },
+ {
+  "ma": "retirement-savings-rate",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How much should you save for retirement?",
+  "y_chinh": "Many aim for about 15% of income.",
+  "vi_du": "15% of $4,000 a month is $600.",
+  "kieu_hinh": "con_so",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "employer-match",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What is an employer match?",
+  "y_chinh": "Free money for saving.",
+  "vi_du": "Say you earn $60,000 and put in 6% ($3,600): a 50% match adds $1,800.",
+  "kieu_hinh": "con_so",
+  "can_than": "Match rules differ by employer."
+ },
+ {
+  "ma": "retirement-income-need",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How much income do you need?",
+  "y_chinh": "Many people need 70% to 80% of their pre-retirement income.",
+  "vi_du": "Earning $60,000, you may need $42,000 to $48,000 a year.",
+  "kieu_hinh": "con_so",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "start-at-25-vs-35",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What does waiting cost?",
+  "y_chinh": "Ten years later costs a lot.",
+  "vi_du": "Say $300 a month at 7% to age 65: starting at 25 gives about $787,000; at 35, about $366,000.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "7% is an assumption."
+ },
+ {
+  "ma": "one-percent-more",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What if you save 1% more?",
+  "y_chinh": "Small bumps matter.",
+  "vi_du": "Before: 5% of $50,000 is $2,500. After: 6% is $3,000, $500 more a year.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "consolidate-old-accounts",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What about old accounts?",
+  "y_chinh": "Keep track of them.",
+  "vi_du": "Before: three old accounts of $4,000, $6,000, $2,000. After: one account of $12,000.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "auto-escalate",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What if you raise it each year?",
+  "y_chinh": "Grow your savings as you grow.",
+  "vi_du": "Before: $200 a month forever. After: add $25 each year; by year 5, $300 a month.",
+  "kieu_hinh": "truoc_sau",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "pre-tax-vs-roth",
+  "nhom": "retirement-basics",
+  "cau_hoi": "Pay tax now or later?",
+  "y_chinh": "The tax timing differs.",
+  "vi_du": "Say a 20% tax rate: $1,000 taxed now leaves $800 to invest; $1,000 invested pre-tax is taxed later.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Tax rates change; this is only an example."
+ },
+ {
+  "ma": "match-vs-no-match",
+  "nhom": "retirement-basics",
+  "cau_hoi": "Why take the match?",
+  "y_chinh": "It is free.",
+  "vi_du": "Employer adds $3,000 on top of your $6,000 savings.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "work-longer",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What if you work longer?",
+  "y_chinh": "More time to save, fewer years to fund.",
+  "vi_du": "Two more years of $20,000 saved adds $40,000 and cuts $80,000 of withdrawals.",
+  "kieu_hinh": "so_sanh",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "retirement-account-types",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What types of accounts exist?",
+  "y_chinh": "Workplace plan, individual account, taxable account.",
+  "vi_du": "Three types: a workplace plan, an individual retirement account, a regular brokerage.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "retirement-checkup",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How do you check progress?",
+  "y_chinh": "Review yearly.",
+  "vi_du": "Three checks: balance, savings rate, and the plan.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "catch-up-plan",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How do you catch up?",
+  "y_chinh": "Raise savings and trim costs.",
+  "vi_du": "Three steps: raise contributions, cut spending, delay retirement.",
+  "kieu_hinh": "danh_sach",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "retirement-compound",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How does retirement saving grow?",
+  "y_chinh": "Time does the work.",
+  "vi_du": "$300 a month at 7% for 35 years: about $540,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "7% is an assumption."
+ },
+ {
+  "ma": "one-time-growth",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What if you invest once and wait?",
+  "y_chinh": "A single sum can grow.",
+  "vi_du": "$10,000 at 7% for 40 years: about $150,000.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "7% is an assumption."
+ },
+ {
+  "ma": "retirement-inflation",
+  "nhom": "retirement-basics",
+  "cau_hoi": "What does inflation do?",
+  "y_chinh": "Costs rise over decades.",
+  "vi_du": "$40,000 today at 3% inflation for 25 years is about $83,751.",
+  "kieu_hinh": "tang_truong",
+  "can_than": "3% is an assumption."
+ },
+ {
+  "ma": "paycheck-to-retirement",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How much goes to retirement?",
+  "y_chinh": "Make it automatic.",
+  "vi_du": "Say $4,000: $600 to retirement, $3,400 for everything else.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "retirement-buckets",
+  "nhom": "retirement-basics",
+  "cau_hoi": "How do you divide a nest egg?",
+  "y_chinh": "Divide by time horizon.",
+  "vi_du": "Say $500,000: $40,000 cash, $160,000 bonds, $300,000 stocks.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ },
+ {
+  "ma": "match-pieces",
+  "nhom": "retirement-basics",
+  "cau_hoi": "Where does the money come from?",
+  "y_chinh": "You and your employer.",
+  "vi_du": "6% of $60,000 is $3,600 from you; the employer adds $1,800.",
+  "kieu_hinh": "chia_phan",
+  "can_than": "Rules and returns vary; these figures are simple examples."
+ }
+]
