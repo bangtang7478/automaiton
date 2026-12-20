@@ -1,0 +1,11 @@
+[Unit]
+Description=Kenh tin_viet: dang video
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/automaiton
+ExecStart=%h/automaiton/.venv/bin/python -m kenh_chung chay tin_viet dang
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=infinity
+Nice=5
