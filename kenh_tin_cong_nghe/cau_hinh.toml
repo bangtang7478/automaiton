@@ -55,6 +55,10 @@ gio_giu = 36                # giữ bài thô N giờ để gom với bài của
 ky_tu_toi_thieu = 1500      # tổng văn bản nguồn của một chuyện ngắn hơn thì bỏ
 diem_short = 9              # điểm từ mức này mới làm Short (thường là chuyện 3 báo trở lên cùng đưa)
 so_short_toi_da_ngay = 3
+dang_ngay = true            # có tin nóng là làm Short và đăng công khai ngay (false = hẹn khung gio_short)
+dang_ngay_tu_gio = 7        # chỉ đăng ngay trong giờ người xem thức (giờ New York)
+dang_ngay_den_gio = 23
+cach_short_phut = 60        # hai Short cách nhau tối thiểu
 short_truoc_gio = 3         # bắt đầu làm Short trước khung đăng N giờ, để tin còn mới
 diem_ban_tin = 2
 ban_tin_so_tin = 5

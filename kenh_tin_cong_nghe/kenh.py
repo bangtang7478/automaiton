@@ -165,11 +165,28 @@ def khung_short(cfg: dict, tt, bay_gio: datetime | None = None) -> datetime | No
     return gio if gio and gio - bay_gio <= timedelta(hours=float(cfg["tin"]["short_truoc_gio"])) else None
 
 
+def duoc_dang_ngay(cfg: dict, tt, bay_gio: datetime | None = None) -> bool:
+    """Chế độ đăng ngay: chỉ trong giờ người xem thức (giờ New York) và cách Short trước tối thiểu `cach_short_phut`."""
+    bay_gio = bay_gio or datetime.now(timezone.utc)
+    c = cfg["tin"]
+    gio_nguoi_xem = bay_gio.astimezone(ZoneInfo(cfg["youtube"]["mui_gio"])).hour
+    if not int(c.get("dang_ngay_tu_gio", 7)) <= gio_nguoi_xem < int(c.get("dang_ngay_den_gio", 23)):
+        return False
+    cuoi = tt.lay_tien_do("short_cuoi")["meta"].get("luc")
+    return not (cuoi and bay_gio - datetime.fromisoformat(cuoi) < timedelta(minutes=float(c.get("cach_short_phut", 60))))
+
+
 def lam_short_nong(cfg: dict, tt, kho: dict, ung: list[dict], nhuong=None, bay_gio: datetime | None = None) -> int:
-    """Làm Short cho chuyện đủ nóng chưa làm, hẹn vào khung giờ kế tiếp. Mỗi lượt săn tối đa 1 Short."""
-    gio = khung_short(cfg, tt, bay_gio)
-    if gio is None:
-        return 0
+    """Làm Short cho chuyện đủ nóng chưa làm. Mỗi lượt săn tối đa 1 Short.
+    `[tin] dang_ngay = true`: có tin là làm và đăng công khai ngay; false: hẹn vào khung `gio_short` kế tiếp."""
+    if cfg["tin"].get("dang_ngay"):
+        if not duoc_dang_ngay(cfg, tt, bay_gio):
+            return 0
+        gio = None
+    else:
+        gio = khung_short(cfg, tt, bay_gio)
+        if gio is None:
+            return 0
     for t in ung:
         n = so_short_hom_nay(cfg, tt, bay_gio)
         if t["diem"] < cfg["tin"]["diem_short"] or n >= cfg["tin"]["so_short_toi_da_ngay"] or not _du_o_dia(cfg):
@@ -193,6 +210,7 @@ def lam_short_nong(cfg: dict, tt, kho: dict, ung: list[dict], nhuong=None, bay_g
         (thu_muc / "short.wav").unlink(missing_ok=True)
         danh_dau(kho, t, "short")
         tt.dat_tien_do("short_ngay", n + 1, {"ngay": _ngay(cfg, bay_gio)})
+        tt.dat_tien_do("short_cuoi", n + 1, {"luc": (bay_gio or datetime.now(timezone.utc)).isoformat()})
         return 1
     return 0
 

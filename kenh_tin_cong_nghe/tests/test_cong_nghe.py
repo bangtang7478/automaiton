@@ -292,3 +292,15 @@ def test_dang_ky_lich():
     assert dang_ky.nap("tin_cong_nghe") is kenh
     dv = lich.sinh_don_vi(cau_hinh.doc("kenh_tin_cong_nghe"))
     assert any("san-tin.timer" in k for k in dv) and any("03:00:00 America/New_York" in v for k, v in dv.items() if k.endswith("dung-nen.timer"))
+
+
+def test_dang_ngay_trong_gio_nguoi_xem_va_gian_cach(cfg, luong):
+    goi, _, _ = luong
+    cfg["tin"]["dang_ngay"] = True
+    tt, kho = trang_thai.mo(cfg), kho_mau()
+    dem = datetime(2026, 12, 17, 8, 0, tzinfo=timezone.utc)                        # 03:00 New York: không đăng
+    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=dem) == 0
+    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO) == 1
+    h = tt.hang_doi()[-1]
+    assert h["gio_dang"] in (None, "")                                              # đăng công khai ngay
+    assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO + timedelta(minutes=30)) == 0
