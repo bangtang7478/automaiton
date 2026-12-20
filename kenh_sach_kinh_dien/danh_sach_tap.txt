@@ -1,0 +1,163 @@
+# so | ID Gutenberg | Ten sach | Tac gia | trang Wikipedia tieng Anh cua sach ; trang cua tac gia
+# Chi chon sach xuat ban truoc 1929 (pham vi cong cong o My). ID dung de lay trich dan ngan; ten Gutenberg khong bao gio len video.
+1 | 84 | Frankenstein | Mary Shelley | https://en.wikipedia.org/wiki/Frankenstein ; https://en.wikipedia.org/wiki/Mary_Shelley
+2 | 1342 | Pride and Prejudice | Jane Austen | https://en.wikipedia.org/wiki/Pride_and_Prejudice ; https://en.wikipedia.org/wiki/Jane_Austen
+3 | 345 | Dracula | Bram Stoker | https://en.wikipedia.org/wiki/Dracula ; https://en.wikipedia.org/wiki/Bram_Stoker
+4 | 11 | Alice's Adventures in Wonderland | Lewis Carroll | https://en.wikipedia.org/wiki/Alice's_Adventures_in_Wonderland ; https://en.wikipedia.org/wiki/Lewis_Carroll
+5 | 2701 | Moby-Dick | Herman Melville | https://en.wikipedia.org/wiki/Moby-Dick ; https://en.wikipedia.org/wiki/Herman_Melville
+6 | 1260 | Jane Eyre | Charlotte Brontë | https://en.wikipedia.org/wiki/Jane_Eyre ; https://en.wikipedia.org/wiki/Charlotte_Brontë
+7 | 174 | The Picture of Dorian Gray | Oscar Wilde | https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray ; https://en.wikipedia.org/wiki/Oscar_Wilde
+8 | 43 | Strange Case of Dr Jekyll and Mr Hyde | Robert Louis Stevenson | https://en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde ; https://en.wikipedia.org/wiki/Robert_Louis_Stevenson
+9 | 98 | A Tale of Two Cities | Charles Dickens | https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities ; https://en.wikipedia.org/wiki/Charles_Dickens
+10 | 768 | Wuthering Heights | Emily Brontë | https://en.wikipedia.org/wiki/Wuthering_Heights ; https://en.wikipedia.org/wiki/Emily_Brontë
+11 | 1661 | The Adventures of Sherlock Holmes | Arthur Conan Doyle | https://en.wikipedia.org/wiki/The_Adventures_of_Sherlock_Holmes ; https://en.wikipedia.org/wiki/Arthur_Conan_Doyle
+12 | 36 | The War of the Worlds | H. G. Wells | https://en.wikipedia.org/wiki/The_War_of_the_Worlds ; https://en.wikipedia.org/wiki/H._G._Wells
+13 | 164 | Twenty Thousand Leagues Under the Seas | Jules Verne | https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas ; https://en.wikipedia.org/wiki/Jules_Verne
+14 | 120 | Treasure Island | Robert Louis Stevenson | https://en.wikipedia.org/wiki/Treasure_Island ; https://en.wikipedia.org/wiki/Robert_Louis_Stevenson
+15 | 1400 | Great Expectations | Charles Dickens | https://en.wikipedia.org/wiki/Great_Expectations ; https://en.wikipedia.org/wiki/Charles_Dickens
+16 | 74 | The Adventures of Tom Sawyer | Mark Twain | https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer ; https://en.wikipedia.org/wiki/Mark_Twain
+17 | 2600 | War and Peace | Leo Tolstoy | https://en.wikipedia.org/wiki/War_and_Peace ; https://en.wikipedia.org/wiki/Leo_Tolstoy
+18 | 35 | The Time Machine | H. G. Wells | https://en.wikipedia.org/wiki/The_Time_Machine ; https://en.wikipedia.org/wiki/H._G._Wells
+19 | 103 | Around the World in Eighty Days | Jules Verne | https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days_(novel) ; https://en.wikipedia.org/wiki/Jules_Verne
+20 | 2554 | Crime and Punishment | Fyodor Dostoevsky | https://en.wikipedia.org/wiki/Crime_and_Punishment ; https://en.wikipedia.org/wiki/Fyodor_Dostoevsky
+21 | 46 | A Christmas Carol | Charles Dickens | https://en.wikipedia.org/wiki/A_Christmas_Carol ; https://en.wikipedia.org/wiki/Charles_Dickens
+22 | 76 | Adventures of Huckleberry Finn | Mark Twain | https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn ; https://en.wikipedia.org/wiki/Mark_Twain
+23 | 1399 | Anna Karenina | Leo Tolstoy | https://en.wikipedia.org/wiki/Anna_Karenina ; https://en.wikipedia.org/wiki/Leo_Tolstoy
+24 | 159 | The Island of Doctor Moreau | H. G. Wells | https://en.wikipedia.org/wiki/The_Island_of_Doctor_Moreau ; https://en.wikipedia.org/wiki/H._G._Wells
+25 | 135 | Les Misérables | Victor Hugo | https://en.wikipedia.org/wiki/Les_Misérables ; https://en.wikipedia.org/wiki/Victor_Hugo
+26 | 2638 | The Idiot | Fyodor Dostoevsky | https://en.wikipedia.org/wiki/The_Idiot ; https://en.wikipedia.org/wiki/Fyodor_Dostoevsky
+27 | 1184 | The Count of Monte Cristo | Alexandre Dumas | https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo ; https://en.wikipedia.org/wiki/Alexandre_Dumas
+28 | 2413 | Madame Bovary | Gustave Flaubert | https://en.wikipedia.org/wiki/Madame_Bovary ; https://en.wikipedia.org/wiki/Gustave_Flaubert
+29 | 1232 | The Prince | Niccolò Machiavelli | https://en.wikipedia.org/wiki/The_Prince ; https://en.wikipedia.org/wiki/Niccolò_Machiavelli
+30 | 5230 | The Invisible Man | H. G. Wells | https://en.wikipedia.org/wiki/The_Invisible_Man ; https://en.wikipedia.org/wiki/H._G._Wells
+31 | 996 | Don Quixote | Miguel de Cervantes | https://en.wikipedia.org/wiki/Don_Quixote ; https://en.wikipedia.org/wiki/Miguel_de_Cervantes
+32 | 28054 | The Brothers Karamazov | Fyodor Dostoevsky | https://en.wikipedia.org/wiki/The_Brothers_Karamazov ; https://en.wikipedia.org/wiki/Fyodor_Dostoevsky
+33 | 1257 | The Three Musketeers | Alexandre Dumas | https://en.wikipedia.org/wiki/The_Three_Musketeers ; https://en.wikipedia.org/wiki/Alexandre_Dumas
+34 | 1524 | Hamlet | William Shakespeare | https://en.wikipedia.org/wiki/Hamlet ; https://en.wikipedia.org/wiki/William_Shakespeare
+35 | 1727 | The Odyssey | Homer | https://en.wikipedia.org/wiki/Odyssey ; https://en.wikipedia.org/wiki/Homer
+36 | 228 | The Aeneid | Virgil | https://en.wikipedia.org/wiki/Aeneid ; https://en.wikipedia.org/wiki/Virgil
+37 | 1001 | The Divine Comedy | Dante Alighieri | https://en.wikipedia.org/wiki/Divine_Comedy ; https://en.wikipedia.org/wiki/Dante_Alighieri
+38 | 600 | Notes from Underground | Fyodor Dostoevsky | https://en.wikipedia.org/wiki/Notes_from_Underground ; https://en.wikipedia.org/wiki/Fyodor_Dostoevsky
+39 | 26 | Paradise Lost | John Milton | https://en.wikipedia.org/wiki/Paradise_Lost ; https://en.wikipedia.org/wiki/John_Milton
+40 | 2264 | Macbeth | William Shakespeare | https://en.wikipedia.org/wiki/Macbeth ; https://en.wikipedia.org/wiki/William_Shakespeare
+41 | 6130 | The Iliad | Homer | https://en.wikipedia.org/wiki/Iliad ; https://en.wikipedia.org/wiki/Homer
+42 | 1497 | The Republic | Plato | https://en.wikipedia.org/wiki/Republic_(Plato) ; https://en.wikipedia.org/wiki/Plato
+43 | 2680 | Meditations | Marcus Aurelius | https://en.wikipedia.org/wiki/Meditations ; https://en.wikipedia.org/wiki/Marcus_Aurelius
+44 | 132 | The Art of War | Sun Tzu | https://en.wikipedia.org/wiki/The_Art_of_War ; https://en.wikipedia.org/wiki/Sun_Tzu
+45 | 3207 | Leviathan | Thomas Hobbes | https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book) ; https://en.wikipedia.org/wiki/Thomas_Hobbes
+46 | 1513 | Romeo and Juliet | William Shakespeare | https://en.wikipedia.org/wiki/Romeo_and_Juliet ; https://en.wikipedia.org/wiki/William_Shakespeare
+47 | 1998 | Thus Spake Zarathustra | Friedrich Nietzsche | https://en.wikipedia.org/wiki/Thus_Spoke_Zarathustra ; https://en.wikipedia.org/wiki/Friedrich_Nietzsche
+48 | 1228 | On the Origin of Species | Charles Darwin | https://en.wikipedia.org/wiki/On_the_Origin_of_Species ; https://en.wikipedia.org/wiki/Charles_Darwin
+49 | 34901 | On Liberty | John Stuart Mill | https://en.wikipedia.org/wiki/On_Liberty ; https://en.wikipedia.org/wiki/John_Stuart_Mill
+50 | 3300 | The Wealth of Nations | Adam Smith | https://en.wikipedia.org/wiki/The_Wealth_of_Nations ; https://en.wikipedia.org/wiki/Adam_Smith
+51 | 61 | The Communist Manifesto | Karl Marx and Friedrich Engels | https://en.wikipedia.org/wiki/The_Communist_Manifesto ; https://en.wikipedia.org/wiki/Karl_Marx
+52 | 1531 | Othello | William Shakespeare | https://en.wikipedia.org/wiki/Othello ; https://en.wikipedia.org/wiki/William_Shakespeare
+53 | 4363 | Beyond Good and Evil | Friedrich Nietzsche | https://en.wikipedia.org/wiki/Beyond_Good_and_Evil ; https://en.wikipedia.org/wiki/Friedrich_Nietzsche
+54 | 45 | Anne of Green Gables | L. M. Montgomery | https://en.wikipedia.org/wiki/Anne_of_Green_Gables ; https://en.wikipedia.org/wiki/L._M._Montgomery
+55 | 113 | The Secret Garden | Frances Hodgson Burnett | https://en.wikipedia.org/wiki/The_Secret_Garden ; https://en.wikipedia.org/wiki/Frances_Hodgson_Burnett
+56 | 55 | The Wonderful Wizard of Oz | L. Frank Baum | https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz ; https://en.wikipedia.org/wiki/L._Frank_Baum
+57 | 16 | Peter Pan | J. M. Barrie | https://en.wikipedia.org/wiki/Peter_and_Wendy ; https://en.wikipedia.org/wiki/J._M._Barrie
+58 | 1532 | King Lear | William Shakespeare | https://en.wikipedia.org/wiki/King_Lear ; https://en.wikipedia.org/wiki/William_Shakespeare
+59 | 289 | The Wind in the Willows | Kenneth Grahame | https://en.wikipedia.org/wiki/The_Wind_in_the_Willows ; https://en.wikipedia.org/wiki/Kenneth_Grahame
+60 | 521 | Robinson Crusoe | Daniel Defoe | https://en.wikipedia.org/wiki/Robinson_Crusoe ; https://en.wikipedia.org/wiki/Daniel_Defoe
+61 | 829 | Gulliver's Travels | Jonathan Swift | https://en.wikipedia.org/wiki/Gulliver's_Travels ; https://en.wikipedia.org/wiki/Jonathan_Swift
+62 | 2852 | The Hound of the Baskervilles | Arthur Conan Doyle | https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles ; https://en.wikipedia.org/wiki/Arthur_Conan_Doyle
+63 | 215 | The Call of the Wild | Jack London | https://en.wikipedia.org/wiki/The_Call_of_the_Wild ; https://en.wikipedia.org/wiki/Jack_London
+64 | 1514 | A Midsummer Night's Dream | William Shakespeare | https://en.wikipedia.org/wiki/A_Midsummer_Night's_Dream ; https://en.wikipedia.org/wiki/William_Shakespeare
+65 | 4517 | Ethan Frome | Edith Wharton | https://en.wikipedia.org/wiki/Ethan_Frome ; https://en.wikipedia.org/wiki/Edith_Wharton
+66 | 64317 | The Great Gatsby | F. Scott Fitzgerald | https://en.wikipedia.org/wiki/The_Great_Gatsby ; https://en.wikipedia.org/wiki/F._Scott_Fitzgerald
+67 | 233 | Sister Carrie | Theodore Dreiser | https://en.wikipedia.org/wiki/Sister_Carrie ; https://en.wikipedia.org/wiki/Theodore_Dreiser
+68 | 244 | A Study in Scarlet | Arthur Conan Doyle | https://en.wikipedia.org/wiki/A_Study_in_Scarlet ; https://en.wikipedia.org/wiki/Arthur_Conan_Doyle
+69 | 910 | White Fang | Jack London | https://en.wikipedia.org/wiki/White_Fang ; https://en.wikipedia.org/wiki/Jack_London
+70 | 23042 | The Tempest | William Shakespeare | https://en.wikipedia.org/wiki/The_Tempest ; https://en.wikipedia.org/wiki/William_Shakespeare
+71 | 541 | The Age of Innocence | Edith Wharton | https://en.wikipedia.org/wiki/The_Age_of_Innocence ; https://en.wikipedia.org/wiki/Edith_Wharton
+72 | 140 | The Jungle | Upton Sinclair | https://en.wikipedia.org/wiki/The_Jungle ; https://en.wikipedia.org/wiki/Upton_Sinclair
+73 | 543 | Main Street | Sinclair Lewis | https://en.wikipedia.org/wiki/Main_Street_(novel) ; https://en.wikipedia.org/wiki/Sinclair_Lewis
+74 | 416 | Winesburg, Ohio | Sherwood Anderson | https://en.wikipedia.org/wiki/Winesburg,_Ohio ; https://en.wikipedia.org/wiki/Sherwood_Anderson
+75 | 242 | My Ántonia | Willa Cather | https://en.wikipedia.org/wiki/My_Ántonia ; https://en.wikipedia.org/wiki/Willa_Cather
+76 | 160 | The Awakening | Kate Chopin | https://en.wikipedia.org/wiki/The_Awakening_(Chopin_novel) ; https://en.wikipedia.org/wiki/Kate_Chopin
+77 | 284 | The House of Mirth | Edith Wharton | https://en.wikipedia.org/wiki/The_House_of_Mirth ; https://en.wikipedia.org/wiki/Edith_Wharton
+78 | 203 | Uncle Tom's Cabin | Harriet Beecher Stowe | https://en.wikipedia.org/wiki/Uncle_Tom's_Cabin ; https://en.wikipedia.org/wiki/Harriet_Beecher_Stowe
+79 | 33 | The Scarlet Letter | Nathaniel Hawthorne | https://en.wikipedia.org/wiki/The_Scarlet_Letter ; https://en.wikipedia.org/wiki/Nathaniel_Hawthorne
+80 | 205 | Walden | Henry David Thoreau | https://en.wikipedia.org/wiki/Walden ; https://en.wikipedia.org/wiki/Henry_David_Thoreau
+81 | 24 | O Pioneers! | Willa Cather | https://en.wikipedia.org/wiki/O_Pioneers! ; https://en.wikipedia.org/wiki/Willa_Cather
+82 | 1322 | Leaves of Grass | Walt Whitman | https://en.wikipedia.org/wiki/Leaves_of_Grass ; https://en.wikipedia.org/wiki/Walt_Whitman
+83 | 514 | Little Women | Louisa May Alcott | https://en.wikipedia.org/wiki/Little_Women ; https://en.wikipedia.org/wiki/Louisa_May_Alcott
+84 | 271 | Black Beauty | Anna Sewell | https://en.wikipedia.org/wiki/Black_Beauty ; https://en.wikipedia.org/wiki/Anna_Sewell
+85 | 77 | The House of the Seven Gables | Nathaniel Hawthorne | https://en.wikipedia.org/wiki/The_House_of_the_Seven_Gables ; https://en.wikipedia.org/wiki/Nathaniel_Hawthorne
+86 | 219 | Heart of Darkness | Joseph Conrad | https://en.wikipedia.org/wiki/Heart_of_Darkness ; https://en.wikipedia.org/wiki/Joseph_Conrad
+87 | 110 | Tess of the d'Urbervilles | Thomas Hardy | https://en.wikipedia.org/wiki/Tess_of_the_d'Urbervilles ; https://en.wikipedia.org/wiki/Thomas_Hardy
+88 | 145 | Middlemarch | George Eliot | https://en.wikipedia.org/wiki/Middlemarch ; https://en.wikipedia.org/wiki/George_Eliot
+89 | 599 | Vanity Fair | William Makepeace Thackeray | https://en.wikipedia.org/wiki/Vanity_Fair_(novel) ; https://en.wikipedia.org/wiki/William_Makepeace_Thackeray
+90 | 82 | Ivanhoe | Walter Scott | https://en.wikipedia.org/wiki/Ivanhoe ; https://en.wikipedia.org/wiki/Walter_Scott
+91 | 940 | The Last of the Mohicans | James Fenimore Cooper | https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans ; https://en.wikipedia.org/wiki/James_Fenimore_Cooper
+92 | 5658 | Lord Jim | Joseph Conrad | https://en.wikipedia.org/wiki/Lord_Jim ; https://en.wikipedia.org/wiki/Joseph_Conrad
+93 | 153 | Jude the Obscure | Thomas Hardy | https://en.wikipedia.org/wiki/Jude_the_Obscure ; https://en.wikipedia.org/wiki/Thomas_Hardy
+94 | 550 | Silas Marner | George Eliot | https://en.wikipedia.org/wiki/Silas_Marner ; https://en.wikipedia.org/wiki/George_Eliot
+95 | 2610 | The Hunchback of Notre-Dame | Victor Hugo | https://en.wikipedia.org/wiki/The_Hunchback_of_Notre-Dame ; https://en.wikipedia.org/wiki/Victor_Hugo
+96 | 19942 | Candide | Voltaire | https://en.wikipedia.org/wiki/Candide ; https://en.wikipedia.org/wiki/Voltaire
+97 | 2814 | Dubliners | James Joyce | https://en.wikipedia.org/wiki/Dubliners ; https://en.wikipedia.org/wiki/James_Joyce
+98 | 217 | Sons and Lovers | D. H. Lawrence | https://en.wikipedia.org/wiki/Sons_and_Lovers ; https://en.wikipedia.org/wiki/D._H._Lawrence
+99 | 107 | Far from the Madding Crowd | Thomas Hardy | https://en.wikipedia.org/wiki/Far_from_the_Madding_Crowd ; https://en.wikipedia.org/wiki/Thomas_Hardy
+100 | 5200 | Metamorphosis | Franz Kafka | https://en.wikipedia.org/wiki/The_Metamorphosis ; https://en.wikipedia.org/wiki/Franz_Kafka
+101 | 30723 | Fathers and Sons | Ivan Turgenev | https://en.wikipedia.org/wiki/Fathers_and_Sons_(novel) ; https://en.wikipedia.org/wiki/Ivan_Turgenev
+102 | 1081 | Dead Souls | Nikolai Gogol | https://en.wikipedia.org/wiki/Dead_Souls ; https://en.wikipedia.org/wiki/Nikolai_Gogol
+103 | 4217 | A Portrait of the Artist as a Young Man | James Joyce | https://en.wikipedia.org/wiki/A_Portrait_of_the_Artist_as_a_Young_Man ; https://en.wikipedia.org/wiki/James_Joyce
+104 | 14591 | Faust | Johann Wolfgang von Goethe | https://en.wikipedia.org/wiki/Faust_(Goethe) ; https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe
+105 | 143 | The Mayor of Casterbridge | Thomas Hardy | https://en.wikipedia.org/wiki/The_Mayor_of_Casterbridge ; https://en.wikipedia.org/wiki/Thomas_Hardy
+106 | 500 | The Adventures of Pinocchio | Carlo Collodi | https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio ; https://en.wikipedia.org/wiki/Carlo_Collodi
+107 | 1448 | Heidi | Johanna Spyri | https://en.wikipedia.org/wiki/Heidi ; https://en.wikipedia.org/wiki/Johanna_Spyri
+108 | 2591 | Grimms' Fairy Tales | Brothers Grimm | https://en.wikipedia.org/wiki/Grimms'_Fairy_Tales ; https://en.wikipedia.org/wiki/Brothers_Grimm
+109 | 4300 | Ulysses | James Joyce | https://en.wikipedia.org/wiki/Ulysses_(novel) ; https://en.wikipedia.org/wiki/James_Joyce
+110 | 2527 | The Sorrows of Young Werther | Johann Wolfgang von Goethe | https://en.wikipedia.org/wiki/The_Sorrows_of_Young_Werther ; https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe
+111 | 246 | The Rubaiyat of Omar Khayyam | Omar Khayyam | https://en.wikipedia.org/wiki/Rubaiyat_of_Omar_Khayyam ; https://en.wikipedia.org/wiki/Omar_Khayyam
+112 | 16328 | Beowulf | Anonymous | https://en.wikipedia.org/wiki/Beowulf ; https://en.wikipedia.org/wiki/Beowulf
+113 | 2383 | The Canterbury Tales | Geoffrey Chaucer | https://en.wikipedia.org/wiki/The_Canterbury_Tales ; https://en.wikipedia.org/wiki/Geoffrey_Chaucer
+114 | 2130 | Utopia | Thomas More | https://en.wikipedia.org/wiki/Utopia_(book) ; https://en.wikipedia.org/wiki/Thomas_More
+115 | 131 | The Pilgrim's Progress | John Bunyan | https://en.wikipedia.org/wiki/The_Pilgrim's_Progress ; https://en.wikipedia.org/wiki/John_Bunyan
+116 | 23700 | The Decameron | Giovanni Boccaccio | https://en.wikipedia.org/wiki/The_Decameron ; https://en.wikipedia.org/wiki/Giovanni_Boccaccio
+117 | 621 | The Varieties of Religious Experience | William James | https://en.wikipedia.org/wiki/The_Varieties_of_Religious_Experience ; https://en.wikipedia.org/wiki/William_James
+118 | 408 | The Souls of Black Folk | W. E. B. Du Bois | https://en.wikipedia.org/wiki/The_Souls_of_Black_Folk ; https://en.wikipedia.org/wiki/W._E._B._Du_Bois
+119 | 2376 | Up from Slavery | Booker T. Washington | https://en.wikipedia.org/wiki/Up_from_Slavery ; https://en.wikipedia.org/wiki/Booker_T._Washington
+120 | 23 | Narrative of the Life of Frederick Douglass | Frederick Douglass | https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave ; https://en.wikipedia.org/wiki/Frederick_Douglass
+121 | 148 | The Autobiography of Benjamin Franklin | Benjamin Franklin | https://en.wikipedia.org/wiki/The_Autobiography_of_Benjamin_Franklin ; https://en.wikipedia.org/wiki/Benjamin_Franklin
+122 | 147 | Common Sense | Thomas Paine | https://en.wikipedia.org/wiki/Common_Sense_(pamphlet) ; https://en.wikipedia.org/wiki/Thomas_Paine
+123 | 1404 | The Federalist Papers | Hamilton, Madison and Jay | https://en.wikipedia.org/wiki/The_Federalist_Papers ; https://en.wikipedia.org/wiki/Alexander_Hamilton
+124 | 3704 | The Voyage of the Beagle | Charles Darwin | https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle ; https://en.wikipedia.org/wiki/Charles_Darwin
+125 | 834 | The Memoirs of Sherlock Holmes | Arthur Conan Doyle | https://en.wikipedia.org/wiki/The_Memoirs_of_Sherlock_Holmes ; https://en.wikipedia.org/wiki/Arthur_Conan_Doyle
+126 | 421 | Kidnapped | Robert Louis Stevenson | https://en.wikipedia.org/wiki/Kidnapped_(novel) ; https://en.wikipedia.org/wiki/Robert_Louis_Stevenson
+127 | 95 | The Prisoner of Zenda | Anthony Hope | https://en.wikipedia.org/wiki/The_Prisoner_of_Zenda ; https://en.wikipedia.org/wiki/Anthony_Hope
+128 | 3155 | She | H. Rider Haggard | https://en.wikipedia.org/wiki/She_(Haggard_novel) ; https://en.wikipedia.org/wiki/H._Rider_Haggard
+129 | 558 | The Thirty-Nine Steps | John Buchan | https://en.wikipedia.org/wiki/The_Thirty-Nine_Steps ; https://en.wikipedia.org/wiki/John_Buchan
+130 | 1695 | The Man Who Was Thursday | G. K. Chesterton | https://en.wikipedia.org/wiki/The_Man_Who_Was_Thursday ; https://en.wikipedia.org/wiki/G._K._Chesterton
+131 | 139 | The Lost World | Arthur Conan Doyle | https://en.wikipedia.org/wiki/The_Lost_World_(Doyle_novel) ; https://en.wikipedia.org/wiki/Arthur_Conan_Doyle
+132 | 236 | The Jungle Book | Rudyard Kipling | https://en.wikipedia.org/wiki/The_Jungle_Book ; https://en.wikipedia.org/wiki/Rudyard_Kipling
+133 | 308 | Three Men in a Boat | Jerome K. Jerome | https://en.wikipedia.org/wiki/Three_Men_in_a_Boat ; https://en.wikipedia.org/wiki/Jerome_K._Jerome
+134 | 2166 | King Solomon's Mines | H. Rider Haggard | https://en.wikipedia.org/wiki/King_Solomon's_Mines ; https://en.wikipedia.org/wiki/H._Rider_Haggard
+135 | 844 | The Importance of Being Earnest | Oscar Wilde | https://en.wikipedia.org/wiki/The_Importance_of_Being_Earnest ; https://en.wikipedia.org/wiki/Oscar_Wilde
+136 | 3825 | Pygmalion | George Bernard Shaw | https://en.wikipedia.org/wiki/Pygmalion_(play) ; https://en.wikipedia.org/wiki/George_Bernard_Shaw
+137 | 2542 | A Doll's House | Henrik Ibsen | https://en.wikipedia.org/wiki/A_Doll's_House ; https://en.wikipedia.org/wiki/Henrik_Ibsen
+138 | 2226 | Kim | Rudyard Kipling | https://en.wikipedia.org/wiki/Kim_(novel) ; https://en.wikipedia.org/wiki/Rudyard_Kipling
+139 | 209 | The Turn of the Screw | Henry James | https://en.wikipedia.org/wiki/The_Turn_of_the_Screw ; https://en.wikipedia.org/wiki/Henry_James
+140 | 73 | The Red Badge of Courage | Stephen Crane | https://en.wikipedia.org/wiki/The_Red_Badge_of_Courage ; https://en.wikipedia.org/wiki/Stephen_Crane
+141 | 78 | Tarzan of the Apes | Edgar Rice Burroughs | https://en.wikipedia.org/wiki/Tarzan_of_the_Apes ; https://en.wikipedia.org/wiki/Edgar_Rice_Burroughs
+142 | 12 | Through the Looking-Glass | Lewis Carroll | https://en.wikipedia.org/wiki/Through_the_Looking-Glass ; https://en.wikipedia.org/wiki/Lewis_Carroll
+143 | 10007 | Carmilla | Sheridan Le Fanu | https://en.wikipedia.org/wiki/Carmilla ; https://en.wikipedia.org/wiki/Sheridan_Le_Fanu
+144 | 175 | The Phantom of the Opera | Gaston Leroux | https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(novel) ; https://en.wikipedia.org/wiki/Gaston_Leroux
+145 | 2833 | The Portrait of a Lady | Henry James | https://en.wikipedia.org/wiki/The_Portrait_of_a_Lady ; https://en.wikipedia.org/wiki/Henry_James
+146 | 696 | The Castle of Otranto | Horace Walpole | https://en.wikipedia.org/wiki/The_Castle_of_Otranto ; https://en.wikipedia.org/wiki/Horace_Walpole
+147 | 62 | A Princess of Mars | Edgar Rice Burroughs | https://en.wikipedia.org/wiki/A_Princess_of_Mars ; https://en.wikipedia.org/wiki/Edgar_Rice_Burroughs
+148 | 158 | Emma | Jane Austen | https://en.wikipedia.org/wiki/Emma_(novel) ; https://en.wikipedia.org/wiki/Jane_Austen
+149 | 730 | Oliver Twist | Charles Dickens | https://en.wikipedia.org/wiki/Oliver_Twist ; https://en.wikipedia.org/wiki/Charles_Dickens
+150 | 1074 | The Sea-Wolf | Jack London | https://en.wikipedia.org/wiki/The_Sea-Wolf ; https://en.wikipedia.org/wiki/Jack_London
+151 | 624 | Looking Backward | Edward Bellamy | https://en.wikipedia.org/wiki/Looking_Backward ; https://en.wikipedia.org/wiki/Edward_Bellamy
+152 | 1906 | Erewhon | Samuel Butler | https://en.wikipedia.org/wiki/Erewhon ; https://en.wikipedia.org/wiki/Samuel_Butler_(novelist)
+153 | 1952 | The Yellow Wallpaper | Charlotte Perkins Gilman | https://en.wikipedia.org/wiki/The_Yellow_Wallpaper ; https://en.wikipedia.org/wiki/Charlotte_Perkins_Gilman
+154 | 161 | Sense and Sensibility | Jane Austen | https://en.wikipedia.org/wiki/Sense_and_Sensibility ; https://en.wikipedia.org/wiki/Jane_Austen
+155 | 766 | David Copperfield | Charles Dickens | https://en.wikipedia.org/wiki/David_Copperfield_(novel) ; https://en.wikipedia.org/wiki/Charles_Dickens
+156 | 1156 | Babbitt | Sinclair Lewis | https://en.wikipedia.org/wiki/Babbitt_(novel) ; https://en.wikipedia.org/wiki/Sinclair_Lewis
+157 | 1237 | Père Goriot | Honoré de Balzac | https://en.wikipedia.org/wiki/Père_Goriot ; https://en.wikipedia.org/wiki/Honoré_de_Balzac
+158 | 44747 | The Red and the Black | Stendhal | https://en.wikipedia.org/wiki/The_Red_and_the_Black ; https://en.wikipedia.org/wiki/Stendhal
+159 | 1450 | Pollyanna | Eleanor H. Porter | https://en.wikipedia.org/wiki/Pollyanna ; https://en.wikipedia.org/wiki/Eleanor_H._Porter
+160 | 141 | Mansfield Park | Jane Austen | https://en.wikipedia.org/wiki/Mansfield_Park ; https://en.wikipedia.org/wiki/Jane_Austen
+161 | 105 | Persuasion | Jane Austen | https://en.wikipedia.org/wiki/Persuasion_(novel) ; https://en.wikipedia.org/wiki/Jane_Austen

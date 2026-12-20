@@ -1,0 +1,66 @@
+# Kênh Classic Books Explained (EN). Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "sach_kinh_dien"
+ten = "Classic Books Explained"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"   # Wikipedia/Commons yêu cầu User-Agent có liên hệ
+
+[ollama]
+model = "qwen2.5:7b"
+nhiet_do = 0.5
+
+[giong]
+lang = "en"
+voice = "bm_lewis"          # giọng nam Anh; am_michael (tin), bm_george (lịch sử) đã có kênh dùng
+toc_do = 1.0
+khoang_lang_giay = 0.32
+phat_am = {}
+
+[mau]                       # nâu giấy cũ + vàng đồng
+nhan = [214, 163, 74]
+the_nen = [52, 34, 22]
+the_vien = [214, 163, 74]
+the_chu = [245, 232, 207]
+hop_am = [98.0, 146.83, 196.0, 246.94]
+
+[thumbnail]
+toi_da_tu = 8               # tên sách (tối đa 4 từ) + 3-4 chữ hook
+
+[youtube]
+danh_muc = "27"             # Education
+mui_gio = "America/New_York"   # giờ người xem; mùa đông 11:00 = 23:00 VN
+gio_dang = ["11:00"]        # 1 tập mỗi ngày
+the_mac_dinh = ["books", "classic literature", "book summary", "book analysis", "literature explained"]
+
+[lich]
+giu_khoa_uu_tien = false    # việc nền: luôn nhường các kênh tin
+san_tin_bat = false
+dung_nen_bat = true
+dung_nen_luc = "17:30"      # giờ New York (= 05:30 giờ VN mùa đông)
+mui_gio = "America/New_York"
+dang_bat = true
+
+# ---- riêng của kênh ----
+[tap]
+lam_truoc_ngay = 2          # luôn có sẵn video cho N ngày tới (N x số giờ đăng = 2 tập); đủ rồi thì lần đó nghỉ
+tap_moi_dem = 2             # tối đa N tập mỗi lần dựng
+hong_toi_da = 3             # một tập hỏng N lần thì bỏ qua, ghi lại trong trạng thái
+
+[kich_ban]
+tu_mo_dau = 100
+tu_boi_canh = 220
+tu_cot_truyen = 190         # x 3 hồi
+tu_chu_de = 130             # x 3 chủ đề
+tu_hom_nay = 150
+tu_ket = 80
+so_trich_dan = 3            # tối đa 2-3 câu ngắn nguyên văn từ sách
+tu_trich_toi_da = 34        # mỗi câu trích tối đa N từ
+tu_toi_da = 1650
+so_lan_viet = 4
+phut_toi_thieu = 8          # ngắn hơn thì coi như hỏng
+
+[hinh]
+anh_toi_da = 26             # số ảnh tư liệu tối đa mỗi tập
