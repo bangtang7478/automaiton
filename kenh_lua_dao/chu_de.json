@@ -1,0 +1,2109 @@
+[
+ {
+  "id": "texts-001",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Unpaid toll text scam",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam",
+   "https://www.ic3.gov/PSA/2024/PSA240412"
+  ]
+ },
+ {
+  "id": "texts-002",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Overdue traffic ticket text",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/text-about-traffic-violation-probably-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam"
+  ]
+ },
+ {
+  "id": "texts-003",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Fake package delivery text",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam",
+   "https://www.ic3.gov/PSA/2025/PSA250731"
+  ]
+ },
+ {
+  "id": "texts-004",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Unexpected text from a stranger",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+  ]
+ },
+ {
+  "id": "texts-005",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Expiring reward points text",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/got-text-about-expiring-reward-points-look-closer"
+  ]
+ },
+ {
+  "id": "texts-006",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Fake loan offer text",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/can-you-spot-fake-loan-text-scam"
+  ]
+ },
+ {
+  "id": "texts-007",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Wrong-number 'hi, how are you' texts",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/05/why-its-not-rude-ignore-hi-how-are-you-text-messages-strangers"
+  ]
+ },
+ {
+  "id": "texts-008",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Fake tax refund text or email",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/text-or-email-about-your-tax-refund-scam"
+  ]
+ },
+ {
+  "id": "texts-009",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Fake Amazon refund texts",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/07/scammy-texts-offering-refunds-amazon-purchases"
+  ]
+ },
+ {
+  "id": "texts-010",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Random job offer text",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2024/11/random-text-offering-you-job-its-probably-scam"
+  ]
+ },
+ {
+  "id": "texts-011",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Spam texts and how to report them",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/lets-talk-about-spam-texts-emails"
+  ]
+ },
+ {
+  "id": "texts-012",
+  "nhom": "texts",
+  "kenh": "sms",
+  "ten": "Text scams and your kids",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/03/parents-talking-your-kids-about-text-scams"
+  ]
+ },
+ {
+  "id": "calls-013",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Fake bank fraud department call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"
+  ]
+ },
+ {
+  "id": "calls-014",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Calls claiming your money is at risk",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk"
+  ]
+ },
+ {
+  "id": "calls-015",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Back taxes arrest threat call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/hang-unexpected-calls-saying-you-owe-back-taxes-those-are-scams"
+  ]
+ },
+ {
+  "id": "calls-016",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Social Security number suspended call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/05/no-one-using-your-social-security-number-commit-crimes-its-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2025/04/scammers-impersonate-social-security-administration"
+  ]
+ },
+ {
+  "id": "calls-017",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Jury duty scam call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/03/call-or-email-saying-you-missed-jury-duty-and-need-pay-its-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/scammers-are-using-fake-websites-twist-jury-duty-scams"
+  ]
+ },
+ {
+  "id": "calls-018",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Fake prize winner call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/random-call-saying-youve-won-prize-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/dont-pay-prize-scam"
+  ]
+ },
+ {
+  "id": "calls-019",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Unwanted loan offer calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/09/ignore-unexpected-calls-about-loans-you-didnt-apply",
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/hang-unwanted-calls-about-loans"
+  ]
+ },
+ {
+  "id": "calls-020",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Unclaimed funds calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds"
+  ]
+ },
+ {
+  "id": "calls-021",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Fake FTC agent calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/no-ftc-agents-badge-numbers-arent-calling-you",
+   "https://consumer.ftc.gov/consumer-alerts/2026/10/ftc-not-calling-deactivate-your-phone-number"
+  ]
+ },
+ {
+  "id": "calls-022",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Robocalls and how to stop them",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2023/02/ftc-voice-service-provider-give-robocalls-rest",
+   "https://consumer.ftc.gov/articles/how-block-unwanted-calls"
+  ]
+ },
+ {
+  "id": "calls-023",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Don't trust caller ID",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-phone-scams-dont-trust-caller-id-infographic",
+   "https://consumer.ftc.gov/articles/phone-scams"
+  ]
+ },
+ {
+  "id": "calls-024",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Unpaid college tuition call",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/got-call-about-unpaid-college-tuition-it-could-be-scam"
+  ]
+ },
+ {
+  "id": "calls-025",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Law enforcement impersonator calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/scammers-are-impersonating-local-law-enforcement",
+   "https://www.ic3.gov/PSA/2026/PSA260917"
+  ]
+ },
+ {
+  "id": "calls-026",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "Voice cloning scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/fighting-back-against-harmful-voice-cloning",
+   "https://www.ic3.gov/PSA/2024/PSA241203"
+  ]
+ },
+ {
+  "id": "calls-027",
+  "nhom": "calls",
+  "kenh": "call",
+  "ten": "How to stop unwanted calls on a cell phone",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-stop-unwanted-calls-cell-phone",
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/five-ways-help-you-cut-down-unwanted-calls"
+  ]
+ },
+ {
+  "id": "email-028",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "How to recognize phishing emails",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+   "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+  ]
+ },
+ {
+  "id": "email-029",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "Phishing scams that are hard to spot",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/phishing-scams-can-be-hard-spot",
+   "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+  ]
+ },
+ {
+  "id": "email-030",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "Fake party invite asking for your password",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+  ]
+ },
+ {
+  "id": "email-031",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "Fake cloud storage full warning",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/07/are-you-really-out-cloud-storage-or-message-scam"
+  ]
+ },
+ {
+  "id": "email-032",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "Holiday phishing messages",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/scammers-are-delivering-phishing-messages-holiday-season"
+  ]
+ },
+ {
+  "id": "email-033",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "Fake security alert that leads to tech support scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams"
+  ]
+ },
+ {
+  "id": "email-034",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "CAPTCHA scam",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"
+  ]
+ },
+ {
+  "id": "email-035",
+  "nhom": "email",
+  "kenh": "email",
+  "ten": "How to get less spam email",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-get-less-spam-your-email"
+  ]
+ },
+ {
+  "id": "tech-036",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Tech support scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+   "https://www.ic3.gov/PSA/2023/PSA230718"
+  ]
+ },
+ {
+  "id": "tech-037",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Hacked email or social media account",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/10/email-or-social-media-hacked-heres-what-do",
+   "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+  ]
+ },
+ {
+  "id": "tech-038",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Strong passwords and account protection",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/creating-strong-passwords-and-other-ways-protect-your-accounts",
+   "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+  ]
+ },
+ {
+  "id": "tech-039",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Two-factor authentication",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "https://www.cisa.gov/secure-our-world/turn-mfa"
+  ]
+ },
+ {
+  "id": "tech-040",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Public Wi-Fi safety",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+  ]
+ },
+ {
+  "id": "tech-041",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Securing your home Wi-Fi",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network"
+  ]
+ },
+ {
+  "id": "tech-042",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Malware and how to remove it",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+  ]
+ },
+ {
+  "id": "tech-043",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Protect your phone from hackers",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-protect-your-phone-hackers"
+  ]
+ },
+ {
+  "id": "tech-044",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Stalkerware",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/stalkerware-what-know"
+  ]
+ },
+ {
+  "id": "tech-045",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Securing smart home cameras",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-secure-your-home-security-cameras"
+  ]
+ },
+ {
+  "id": "tech-046",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Connected devices at home",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home"
+  ]
+ },
+ {
+  "id": "tech-047",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Wiping your phone before you sell it",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+  ]
+ },
+ {
+  "id": "tech-048",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "People search sites that sell your information",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-people-search-sites-sell-your-information"
+  ]
+ },
+ {
+  "id": "tech-049",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Five ways to keep scammers and hackers away",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/five-ways-keep-scammers-hackers-away"
+  ]
+ },
+ {
+  "id": "tech-050",
+  "nhom": "tech",
+  "kenh": "web",
+  "ten": "Protect your personal information from hackers",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers"
+  ]
+ },
+ {
+  "id": "shopping-051",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Holiday online shopping scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/11/how-avoid-online-shopping-scam-holiday-season",
+   "https://www.ic3.gov/PSA/2023/PSA231115"
+  ]
+ },
+ {
+  "id": "shopping-052",
+  "nhom": "shopping",
+  "kenh": "social",
+  "ten": "Social media ads with super low prices",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam"
+  ]
+ },
+ {
+  "id": "shopping-053",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake brand sale impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/avoid-online-joann-impersonators-their-fake-sales"
+  ]
+ },
+ {
+  "id": "shopping-054",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Brushing scam: unexpected packages",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2025/01/got-package-you-didnt-order-its-probably-scam"
+  ]
+ },
+ {
+  "id": "shopping-055",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "QR code on an unexpected package",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/01/scam-alert-qr-code-unexpected-package",
+   "https://www.ic3.gov/PSA/2025/PSA250731"
+  ]
+ },
+ {
+  "id": "shopping-056",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Parked QR code scam",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet"
+  ]
+ },
+ {
+  "id": "shopping-057",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake online search results",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/04/online-search-results-good-bad-scammy"
+  ]
+ },
+ {
+  "id": "shopping-058",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake car dealership websites",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/09/scammers-are-spoofing-car-dealership-websites-what-you-need-know"
+  ]
+ },
+ {
+  "id": "shopping-059",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Buying from an online marketplace",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/buying-online-marketplace"
+  ]
+ },
+ {
+  "id": "shopping-060",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Gift cards: check before you buy",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them"
+  ]
+ },
+ {
+  "id": "shopping-061",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake reviews",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-evaluate-online-reviews",
+   "https://consumer.ftc.gov/articles/how-report-suspicious-online-reviews"
+  ]
+ },
+ {
+  "id": "shopping-062",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake concert ticket scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/successfully-scoring-summer-concert-tickets"
+  ]
+ },
+ {
+  "id": "shopping-063",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Online shopping basics",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/online-shopping"
+  ]
+ },
+ {
+  "id": "shopping-064",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Billed for things you never ordered",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products"
+  ]
+ },
+ {
+  "id": "shopping-065",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Free trials and subscription traps",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions"
+  ]
+ },
+ {
+  "id": "shopping-066",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Mobile payment app scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one"
+  ]
+ },
+ {
+  "id": "shopping-067",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake check scam when you sell a car online",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/02/fake-check-scam-targets-online-car-sellers"
+  ]
+ },
+ {
+  "id": "shopping-068",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "How fake check scams work",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+  ]
+ },
+ {
+  "id": "shopping-069",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Buy-now-pay-later and rent-to-own",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/buy-now-pay-later-rent-own-lease-own-and-layaway"
+  ]
+ },
+ {
+  "id": "shopping-070",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Home security system sales scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-scams-when-you-shop-home-security-system"
+  ]
+ },
+ {
+  "id": "shopping-071",
+  "nhom": "shopping",
+  "kenh": "web",
+  "ten": "Fake wire transfer requests",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-you-wire-money"
+  ]
+ },
+ {
+  "id": "jobs-072",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "How to spot a job scam",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/09/how-spot-job-scam",
+   "https://consumer.ftc.gov/articles/job-scams"
+  ]
+ },
+ {
+  "id": "jobs-073",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Work-from-home job scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-work-home-job-scams",
+   "https://www.ic3.gov/PSA/2024/PSA240604"
+  ]
+ },
+ {
+  "id": "jobs-074",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Task scams that fake easy money",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-avoid-task-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/11/task-scams-create-illusion-making-money"
+  ]
+ },
+ {
+  "id": "jobs-075",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Boss impersonator and gift card requests",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/no-thats-not-your-boss-asking-you-buy-gift-cards",
+   "https://consumer.ftc.gov/consumer-alerts/2025/07/new-job-how-spot-boss-imposter-scams"
+  ]
+ },
+ {
+  "id": "jobs-076",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Mystery shopper scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/mystery-shopping-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/mystery-shopping-fake-checks-gift-cards"
+  ]
+ },
+ {
+  "id": "jobs-077",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Fake virtual casting calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/12/lights-camera-scam-spot-virtual-casting-call-scams"
+  ]
+ },
+ {
+  "id": "jobs-078",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Reshipping scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/12/can-you-unbox-signs-reshipping-scam"
+  ]
+ },
+ {
+  "id": "jobs-079",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Nanny and caregiver job scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/nanny-and-caregiver-job-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/03/it-caregiving-job-or-scam"
+  ]
+ },
+ {
+  "id": "jobs-080",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Job scams on social media: appointment setters",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/job-scams-start-social-media-appointment-setters"
+  ]
+ },
+ {
+  "id": "jobs-081",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "SSN request from a fake employer",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/dont-send-your-social-security-number-employer-whatsapp-its-scam"
+  ]
+ },
+ {
+  "id": "jobs-082",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Scams aimed at college students job hunting",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt",
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/college-students-are-targeted-jobs-scams-too-0"
+  ]
+ },
+ {
+  "id": "jobs-083",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Side hustle scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/02/how-avoid-side-hustle-scam"
+  ]
+ },
+ {
+  "id": "jobs-084",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Business coaching scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/how-spot-and-avoid-business-coaching-scams",
+   "https://consumer.ftc.gov/articles/when-business-offer-or-coaching-program-scam"
+  ]
+ },
+ {
+  "id": "jobs-085",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Modeling scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/modeling-scams"
+  ]
+ },
+ {
+  "id": "jobs-086",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Pyramid schemes and multi-level marketing",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/multi-level-marketing-businesses-and-pyramid-schemes"
+  ]
+ },
+ {
+  "id": "jobs-087",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Government grant scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/government-grant-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/how-avoid-government-grant-scams-offer-free-money-personal-expenses"
+  ]
+ },
+ {
+  "id": "jobs-088",
+  "nhom": "jobs",
+  "kenh": "web",
+  "ten": "Invention marketing scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/invention-marketing-scams"
+  ]
+ },
+ {
+  "id": "romance-089",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Romance scams: what to know",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-romance-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2025/02/looking-love-watch-out-scammers"
+  ]
+ },
+ {
+  "id": "romance-090",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "New online friend asks for money",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/did-new-online-friend-ask-money-odds-are-its-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/does-friend-you-met-online-need-money-emergency-thats-scam"
+  ]
+ },
+ {
+  "id": "romance-091",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Fake military servicemember online",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/person-you-met-online-really-military-servicememberor-scammer"
+  ]
+ },
+ {
+  "id": "romance-092",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Online love interest teaches you to invest",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/what-do-if-your-online-love-interest-offers-teach-you-how-invest-your-money"
+  ]
+ },
+ {
+  "id": "romance-093",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Long-lost friend coffee message",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/when-are-you-free-coffee-long-lost-friend-or-scammer-trying-get-you-respond"
+  ]
+ },
+ {
+  "id": "romance-094",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Top scams that start on social media",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/how-spot-top-scams-started-social-media"
+  ]
+ },
+ {
+  "id": "romance-095",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Free money on social media",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/05/free-money-social-media-nah-its-scam"
+  ]
+ },
+ {
+  "id": "romance-096",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Social media ads and scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/are-ads-social-media-vetted-or-checked-scams-heres-what-know"
+  ]
+ },
+ {
+  "id": "romance-097",
+  "nhom": "romance",
+  "kenh": "social",
+  "ten": "Social media bank fraud trend",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-trend-thats-actually-bank-fraud"
+  ]
+ },
+ {
+  "id": "investment-098",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Investment scams on social media",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/can-you-spot-investment-scam-social-media",
+   "https://www.ic3.gov/PSA/2025/PSA250703"
+  ]
+ },
+ {
+  "id": "investment-099",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Investment scams: how to spot them",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/investment-scams",
+   "https://www.ic3.gov/PSA/2026/PSA261201"
+  ]
+ },
+ {
+  "id": "investment-100",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Cryptocurrency scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams",
+   "https://www.ic3.gov/PSA/2023/PSA230314"
+  ]
+ },
+ {
+  "id": "investment-101",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Bitcoin ATM scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/09/scammers-use-bitcoin-atms-steal-your-money",
+   "https://consumer.ftc.gov/consumer-alerts/2024/03/did-someone-send-you-bitcoin-atm-its-scam"
+  ]
+ },
+ {
+  "id": "investment-102",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Investment training scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/how-spot-investment-training-scams-social-media"
+  ]
+ },
+ {
+  "id": "investment-103",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Investment fraud in familiar places",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/when-investment-fraud-happens-familiar-places"
+  ]
+ },
+ {
+  "id": "investment-104",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "How scammers ask you to pay",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay"
+  ]
+ },
+ {
+  "id": "investment-105",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Scams that promise to lower your interest rate",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/11/how-spot-scams-offer-lower-your-interest-rate",
+   "https://consumer.ftc.gov/articles/how-recognize-scams-lower-your-credit-card-interest-rate"
+  ]
+ },
+ {
+  "id": "investment-106",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Advance-fee loan scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-advance-fee-loans"
+  ]
+ },
+ {
+  "id": "investment-107",
+  "nhom": "investment",
+  "kenh": "web",
+  "ten": "Payday and car title loans",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-payday-and-car-title-loans"
+  ]
+ },
+ {
+  "id": "impersonation-108",
+  "nhom": "impersonation",
+  "kenh": "call",
+  "ten": "Government impersonation scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+  ]
+ },
+ {
+  "id": "impersonation-109",
+  "nhom": "impersonation",
+  "kenh": "call",
+  "ten": "New trends in impostor scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/new-trends-reports-imposter-scams"
+  ]
+ },
+ {
+  "id": "impersonation-110",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Fake FTC websites and impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+   "https://www.ic3.gov/PSA/2026/PSA260720"
+  ]
+ },
+ {
+  "id": "impersonation-111",
+  "nhom": "impersonation",
+  "kenh": "call",
+  "ten": "Real FTC staff will not text you their ID",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/06/real-ftc-employee-wont-text-you-their-photo-id-verify-their-identity"
+  ]
+ },
+ {
+  "id": "impersonation-112",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Impostors who pose as charities and sweepstakes",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/10/spot-scammers-impersonating-well-known-charities-and-sweepstakes"
+  ]
+ },
+ {
+  "id": "impersonation-113",
+  "nhom": "impersonation",
+  "kenh": "call",
+  "ten": "Airline customer service impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives"
+  ]
+ },
+ {
+  "id": "impersonation-114",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Bill pay impersonators in search results",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/searching-online-bill-pay-impersonators",
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/pay-your-bills-not-impersonators"
+  ]
+ },
+ {
+  "id": "impersonation-115",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Utility company impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/scammers-pretend-be-your-utility-company",
+   "https://consumer.ftc.gov/consumer-alerts/2024/07/got-barcode-your-utility-company-make-payment-thats-scam"
+  ]
+ },
+ {
+  "id": "impersonation-116",
+  "nhom": "impersonation",
+  "kenh": "call",
+  "ten": "Three ways scammers steal your money",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/10/three-ways-scammers-try-steal-your-money"
+  ]
+ },
+ {
+  "id": "impersonation-117",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "How are scammers trying to reach you?",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/how-are-scammers-trying-reach-you",
+   "https://consumer.ftc.gov/consumer-alerts/2025/03/what-are-signs-scam"
+  ]
+ },
+ {
+  "id": "impersonation-118",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "How to avoid a scam: the basics",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-scams-after-weather-emergencies-and-natural-disasters",
+   "https://consumer.ftc.gov/consumer-alerts/2025/11/use-action-plan-avoid-scams"
+  ]
+ },
+ {
+  "id": "impersonation-119",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "What to do if you were scammed",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/did-you-spot-scam-heres-what-do-next"
+  ]
+ },
+ {
+  "id": "impersonation-120",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "How scammers steal life savings",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-scammers-try-steal-your-life-savings-infographic",
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/business-and-government-impersonators-go-after-older-adults-life-savings"
+  ]
+ },
+ {
+  "id": "impersonation-121",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Gift card scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/10/only-scammers-tell-you-buy-gift-card-pay-them"
+  ]
+ },
+ {
+  "id": "impersonation-122",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Fake emergencies to steal your money",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money"
+  ]
+ },
+ {
+  "id": "impersonation-123",
+  "nhom": "impersonation",
+  "kenh": "web",
+  "ten": "Top scams of 2024",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/03/top-scams-2024"
+  ]
+ },
+ {
+  "id": "family-124",
+  "nhom": "family",
+  "kenh": "call",
+  "ten": "Grandparent scam",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+   "https://www.ic3.gov/PSA/2023/PSA231117"
+  ]
+ },
+ {
+  "id": "family-125",
+  "nhom": "family",
+  "kenh": "call",
+  "ten": "Help someone who paid a scammer",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/if-someone-you-care-about-paid-scammer-heres-how-help"
+  ]
+ },
+ {
+  "id": "family-126",
+  "nhom": "family",
+  "kenh": "call",
+  "ten": "Talk to family to fight fraud",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/07/talk-your-friends-and-family-fight-fraud",
+   "https://consumer.ftc.gov/consumer-alerts/2026/06/help-fight-imposter-scams-world-elder-abuse-awareness-day"
+  ]
+ },
+ {
+  "id": "family-127",
+  "nhom": "family",
+  "kenh": "web",
+  "ten": "Deepfakes and online safety for families",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/09/talking-parents-and-kids-about-deepfakes-online-safety-and-take-it-down-act"
+  ]
+ },
+ {
+  "id": "family-128",
+  "nhom": "family",
+  "kenh": "web",
+  "ten": "Image-based abuse and sextortion",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/image-based-abuse-what-know-and-do"
+  ]
+ },
+ {
+  "id": "family-129",
+  "nhom": "family",
+  "kenh": "web",
+  "ten": "Kids and video games safety",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/kids-and-video-games"
+  ]
+ },
+ {
+  "id": "housing-130",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Rental listing scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/rental-listing-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/07/avoiding-rental-listing-scams"
+  ]
+ },
+ {
+  "id": "housing-131",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Moving company scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/09/avoid-scams-when-you-hire-moving-company"
+  ]
+ },
+ {
+  "id": "housing-132",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Fake rental listings during a move",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/moving-summer-watch-rental-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2026/07/how-spot-fake-rental-listings-during-military-move"
+  ]
+ },
+ {
+  "id": "housing-133",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Mortgage relief scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/mortgage-relief-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2026/04/could-mortgage-relief-offer-be-scam"
+  ]
+ },
+ {
+  "id": "housing-134",
+  "nhom": "housing",
+  "kenh": "mail",
+  "ten": "Property notice scams in the mail",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/notice-mail-about-your-property-heres-what-know"
+  ]
+ },
+ {
+  "id": "housing-135",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Home improvement scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
+  ]
+ },
+ {
+  "id": "housing-136",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Solar energy scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/09/solar-energy-rising-popularity-so-are-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/how-avoid-getting-burned-solar-or-clean-energy-scams"
+  ]
+ },
+ {
+  "id": "housing-137",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Timeshare resale scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/timeshares-vacation-clubs-and-related-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2025/09/thinking-about-selling-your-timeshare-key-steps-avoid-scams"
+  ]
+ },
+ {
+  "id": "housing-138",
+  "nhom": "housing",
+  "kenh": "web",
+  "ten": "Foreclosure rescue scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/04/skip-scams-you-look-options-avoid-foreclosure"
+  ]
+ },
+ {
+  "id": "charity-139",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Charity scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday",
+   "https://www.ic3.gov/PSA/2025/PSA250116"
+  ]
+ },
+ {
+  "id": "charity-140",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Disaster relief scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-scams-after-weather-emergencies-and-natural-disasters",
+   "https://consumer.ftc.gov/consumer-alerts/2025/01/four-ways-avoid-scams-after-weather-related-disaster"
+  ]
+ },
+ {
+  "id": "charity-141",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Hurricane season scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/hurricane-season-prepare-avoid-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/10/recovery-scams-will-follow-hurricane-helene-heres-how-spot-them"
+  ]
+ },
+ {
+  "id": "charity-143",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Weather-related utility scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/01/avoid-weather-related-utility-scams-after-recent-winter-storm"
+  ]
+ },
+ {
+  "id": "charity-144",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Crowdfunding scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms"
+  ]
+ },
+ {
+  "id": "charity-145",
+  "nhom": "charity",
+  "kenh": "web",
+  "ten": "Gift card scams at the church",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/09/gift-card-helping-your-congregation-or-paying-scammer"
+  ]
+ },
+ {
+  "id": "health-146",
+  "nhom": "health",
+  "kenh": "call",
+  "ten": "Medicare scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/11/avoid-scams-during-medicares-open-enrollment-period",
+   "https://www.ic3.gov/PSA/2025/PSA250430"
+  ]
+ },
+ {
+  "id": "health-147",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Health insurance scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/12/how-avoid-health-insurance-scams-open-enrollment-season",
+   "https://www.ic3.gov/PSA/2025/PSA250627"
+  ]
+ },
+ {
+  "id": "health-148",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Medicare fraud",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/medicare-fraud-affects-everyone-so-heres-what-know-and-do"
+  ]
+ },
+ {
+  "id": "health-149",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Common health scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/common-health-scams"
+  ]
+ },
+ {
+  "id": "health-150",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Miracle weight-loss ads",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/truth-behind-weight-loss-ads"
+  ]
+ },
+ {
+  "id": "health-151",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Treatment center search scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/08/how-avoid-scams-when-looking-drug-treatment"
+  ]
+ },
+ {
+  "id": "health-152",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Unclaimed life insurance scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/07/unclaimed-life-insurance-money-its-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/contacted-about-long-lost-relatives-life-insurance-policy-or-inheritance-its-scam"
+  ]
+ },
+ {
+  "id": "health-153",
+  "nhom": "health",
+  "kenh": "web",
+  "ten": "Hospice fraud",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/you-heard-correctly-scammers-are-committing-hospice-fraud",
+   "https://www.ic3.gov/PSA/2026/PSA260603"
+  ]
+ },
+ {
+  "id": "debt-154",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Debt relief scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/looking-debt-relief-heres-how-avoid-scam",
+   "https://consumer.ftc.gov/consumer-alerts/2024/03/carrying-credit-card-debt-how-avoid-debt-relief-scams"
+  ]
+ },
+ {
+  "id": "debt-155",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Student loan scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/spotting-student-loan-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/student-loan-scammers-wont-offer-relief"
+  ]
+ },
+ {
+  "id": "debt-156",
+  "nhom": "debt",
+  "kenh": "call",
+  "ten": "Fake debt collectors",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/fake-abusive-debt-collectors",
+   "https://consumer.ftc.gov/consumer-alerts/2025/05/getting-calls-debt-collector-you-have-rights"
+  ]
+ },
+ {
+  "id": "debt-157",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Credit repair scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/12/looking-fix-your-credit-illegal-credit-repair-scam-isnt-answer",
+   "https://consumer.ftc.gov/consumer-alerts/2024/08/only-scammers-say-theyll-remove-all-negative-information-your-credit-report"
+  ]
+ },
+ {
+  "id": "debt-158",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Tax relief company scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/tax-relief-companies",
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know"
+  ]
+ },
+ {
+  "id": "debt-159",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Refund and recovery scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/refund-and-recovery-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/have-you-lost-money-scam-watch-scammers-who-say-they-can-help"
+  ]
+ },
+ {
+  "id": "debt-160",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Auto loan refinancing scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/auto-loan-refinancing-scams"
+  ]
+ },
+ {
+  "id": "debt-161",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Unemployment benefit identity theft letters",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/02/got-letter-about-unemployment-benefits-you-didnt-file-thats-identity-theft"
+  ]
+ },
+ {
+  "id": "debt-162",
+  "nhom": "debt",
+  "kenh": "web",
+  "ten": "Scholarship and financial aid scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams"
+  ]
+ },
+ {
+  "id": "identity-163",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "What to know about identity theft",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+  ]
+ },
+ {
+  "id": "identity-164",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Credit freeze",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/09/get-credit-freeze-stop-identity-thieves",
+   "https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts"
+  ]
+ },
+ {
+  "id": "identity-165",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "How to recover from identity theft",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/09/how-recover-identity-theft"
+  ]
+ },
+ {
+  "id": "identity-166",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Tax identity theft",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-tax-identity-theft",
+   "https://www.ic3.gov/PSA/2025/PSA250402"
+  ]
+ },
+ {
+  "id": "identity-167",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Child identity theft",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-protect-your-child-identity-theft"
+  ]
+ },
+ {
+  "id": "identity-168",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Medical identity theft",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/what-know-about-medical-identity-theft"
+  ]
+ },
+ {
+  "id": "identity-169",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Lost or stolen cards",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+  ]
+ },
+ {
+  "id": "identity-170",
+  "nhom": "identity",
+  "kenh": "web",
+  "ten": "Credit report errors",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports"
+  ]
+ },
+ {
+  "id": "travel-171",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "Summer travel scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/06/how-avoid-travel-scam-summer",
+   "https://consumer.ftc.gov/articles/avoid-scams-when-you-travel"
+  ]
+ },
+ {
+  "id": "travel-172",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "Fake travel website scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-travel-website-scams"
+  ]
+ },
+ {
+  "id": "travel-173",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "World Cup ticket and travel scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/how-make-your-world-cup-experience-scam-free"
+  ]
+ },
+ {
+  "id": "travel-174",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "ESTA and visa application scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/03/how-avoid-scams-while-applying-esta"
+  ]
+ },
+ {
+  "id": "travel-175",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "TSA PreCheck scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/10/how-avoid-tsa-precheck-scams"
+  ]
+ },
+ {
+  "id": "travel-176",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "Passport website scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/07/avoid-scam-websites-offer-help-you-get-or-renew-your-passport"
+  ]
+ },
+ {
+  "id": "travel-177",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "REAL ID scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/yes-going-dmv-only-way-avoid-real-id-scam"
+  ]
+ },
+ {
+  "id": "travel-178",
+  "nhom": "travel",
+  "kenh": "web",
+  "ten": "Fake rental car and international driving permit scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/06/planning-drive-another-country-heres-how-avoid-international-drivers-permit-scams"
+  ]
+ },
+ {
+  "id": "pets-179",
+  "nhom": "pets",
+  "kenh": "web",
+  "ten": "Pet and puppy scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/06/animal-lovers-learn-spot-and-avoid-breed-pet-scams",
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams"
+  ]
+ },
+ {
+  "id": "pets-180",
+  "nhom": "pets",
+  "kenh": "web",
+  "ten": "Exotic pet scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/05/looking-buy-exotic-pet-scammers-are-hoping-hear-you"
+  ]
+ },
+ {
+  "id": "pets-181",
+  "nhom": "pets",
+  "kenh": "web",
+  "ten": "Fake animal welfare staff calls",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/scammers-posing-spca-animal-welfare-staff"
+  ]
+ },
+ {
+  "id": "veterans-182",
+  "nhom": "veterans",
+  "kenh": "mail",
+  "ten": "VA benefit scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/11/three-new-tactics-scammers-use-go-after-va-benefits",
+   "https://consumer.ftc.gov/consumer-alerts/2026/08/how-spot-postcard-scam-targeting-veterans"
+  ]
+ },
+ {
+  "id": "veterans-183",
+  "nhom": "veterans",
+  "kenh": "web",
+  "ten": "Military bank scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/12/stolen-funds-holidays-spot-military-bank-scam"
+  ]
+ },
+ {
+  "id": "veterans-184",
+  "nhom": "veterans",
+  "kenh": "web",
+  "ten": "GI Bill scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/06/using-your-gi-bill-college-fall-get-real-help-avoid-scams"
+  ]
+ },
+ {
+  "id": "veterans-185",
+  "nhom": "veterans",
+  "kenh": "web",
+  "ten": "Veterans pension and disability benefit scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/veterans-pension-and-disability-benefits",
+   "https://consumer.ftc.gov/consumer-alerts/2025/02/sign-over-portion-your-va-benefits-nope-thats-scam"
+  ]
+ },
+ {
+  "id": "business-186",
+  "nhom": "business",
+  "kenh": "web",
+  "ten": "Small business scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/run-small-business-pay-your-bills-not-scammers"
+  ]
+ },
+ {
+  "id": "business-187",
+  "nhom": "business",
+  "kenh": "web",
+  "ten": "Farm equipment impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/09/scammers-are-impersonating-farm-equipment-businesses"
+  ]
+ },
+ {
+  "id": "business-188",
+  "nhom": "business",
+  "kenh": "web",
+  "ten": "Fake check scam targets childcare providers",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2026/05/fake-check-scam-targets-childcare-providers"
+  ]
+ },
+ {
+  "id": "business-189",
+  "nhom": "business",
+  "kenh": "web",
+  "ten": "Patent and trademark office impersonators",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2025/09/scammers-are-impersonating-united-states-patent-and-trademark-office"
+  ]
+ },
+ {
+  "id": "business-190",
+  "nhom": "business",
+  "kenh": "web",
+  "ten": "Franchise and business opportunity scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/when-business-offer-or-coaching-program-scam"
+  ]
+ },
+ {
+  "id": "other-191",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "Fake prizes, sweepstakes and lotteries",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"
+  ]
+ },
+ {
+  "id": "other-192",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "Free credit report scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/free-credit-reports"
+  ]
+ },
+ {
+  "id": "other-193",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "Immigration scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/how-avoid-immigration-scams-and-get-real-help",
+   "https://consumer.ftc.gov/consumer-alerts/2024/12/detect-immigration-scams-start-social-media"
+  ]
+ },
+ {
+  "id": "other-194",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "Funeral home scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/11/calling-funeral-home-about-prices-services"
+  ]
+ },
+ {
+  "id": "other-195",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "High school diploma and college degree scams",
+  "nguon": [
+   "https://consumer.ftc.gov/articles/high-school-diploma-scams",
+   "https://consumer.ftc.gov/articles/college-degree-scams"
+  ]
+ },
+ {
+  "id": "other-196",
+  "nhom": "other",
+  "kenh": "web",
+  "ten": "Car wrap scams",
+  "nguon": [
+   "https://consumer.ftc.gov/consumer-alerts/2024/03/how-avoid-getting-wrapped-car-wrap-scam"
+  ]
+ },
+ {
+  "id": "ic3-197",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Scammers who say they can recover your lost crypto",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA240624",
+   "https://www.ic3.gov/PSA/2023/PSA230811"
+  ]
+ },
+ {
+  "id": "ic3-198",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Cryptocurrency couriers collecting cash",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA260615"
+  ]
+ },
+ {
+  "id": "ic3-199",
+  "nhom": "ic3",
+  "kenh": "call",
+  "ten": "Virtual kidnapping scams",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA251205"
+  ]
+ },
+ {
+  "id": "ic3-200",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Account takeover through fake bank support",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA251125"
+  ]
+ },
+ {
+  "id": "ic3-201",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Mail theft and check fraud",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250127"
+  ]
+ },
+ {
+  "id": "ic3-202",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Fake health insurance providers and fraud investigators",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA251113",
+   "https://www.ic3.gov/PSA/2025/PSA250627"
+  ]
+ },
+ {
+  "id": "ic3-203",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Discount medical insurance scams",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250430"
+  ]
+ },
+ {
+  "id": "ic3-204",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Fake weight loss drugs",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250228"
+  ]
+ },
+ {
+  "id": "ic3-205",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Generative AI used in financial fraud",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA241203"
+  ]
+ },
+ {
+  "id": "ic3-206",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Scammers spoofing World Cup websites",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA260527"
+  ]
+ },
+ {
+  "id": "ic3-207",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Election-related fraud schemes",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA261015-3",
+   "https://www.ic3.gov/PSA/2024/PSA241029"
+  ]
+ },
+ {
+  "id": "ic3-208",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Scammers impersonating the FBI IC3",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA260720",
+   "https://www.ic3.gov/PSA/2025/PSA250418"
+  ]
+ },
+ {
+  "id": "ic3-209",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Parcel owner impersonation and illegal property sales",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA260616"
+  ]
+ },
+ {
+  "id": "ic3-210",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Consent phishing and account access",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2026/PSA260901"
+  ]
+ },
+ {
+  "id": "ic3-211",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Collectible coin scams",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA240625"
+  ]
+ },
+ {
+  "id": "ic3-212",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Scammers impersonating crypto exchanges",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA240801"
+  ]
+ },
+ {
+  "id": "ic3-213",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Fake humanitarian donations",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA231024"
+  ]
+ },
+ {
+  "id": "ic3-214",
+  "nhom": "ic3",
+  "kenh": "call",
+  "ten": "Phantom hacker scams",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230929"
+  ]
+ },
+ {
+  "id": "ic3-215",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Sextortion and altered explicit content",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230605",
+   "https://www.ic3.gov/PSA/2026/PSA260810"
+  ]
+ },
+ {
+  "id": "ic3-216",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Timeshare scams targeting owners",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230302"
+  ]
+ },
+ {
+  "id": "ic3-217",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Play-to-earn game crypto theft",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230309"
+  ]
+ },
+ {
+  "id": "ic3-218",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Fake job ads linked to scam compounds",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230522"
+  ]
+ },
+ {
+  "id": "ic3-219",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Fictitious law firms offering fund recovery",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250813"
+  ]
+ },
+ {
+  "id": "ic3-220",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Employee self-service website impersonation",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250424-2"
+  ]
+ },
+ {
+  "id": "ic3-221",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Stock investment clubs on social media",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2025/PSA250703"
+  ]
+ },
+ {
+  "id": "ic3-222",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Banking fraud trend targeting customers",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA240802"
+  ]
+ },
+ {
+  "id": "ic3-223",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Couriers sent to pick up cash from victims",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2024/PSA240129"
+  ]
+ },
+ {
+  "id": "ic3-224",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Cryptocurrency investment schemes spike",
+  "nguon": [
+   "https://www.ic3.gov/PSA/2023/PSA230314"
+  ]
+ },
+ {
+  "id": "ic3-225",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Social engineering and phishing basics",
+  "nguon": [
+   "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+  ]
+ },
+ {
+  "id": "ic3-226",
+  "nhom": "ic3",
+  "kenh": "web",
+  "ten": "Keep your software updated",
+  "nguon": [
+   "https://www.cisa.gov/secure-our-world/update-software"
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+# Kênh cảnh báo lừa đảo và an toàn mạng, tiếng Anh, cho người dùng phổ thông ở Mỹ. Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "lua_dao"
+ten = "Scam Check"                     # tên tạm, chờ chốt
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"
+
+[ollama]
+model = "qwen2.5:7b"
+
+[giong]
+lang = "en"
+voice = "am_adam"                      # giọng nam Mỹ chưa dùng (am_michael: tài chính, tin AI; bm_george: lịch sử)
+toc_do = 0.98
+khoang_lang_giay = 0.22
+phat_am = { "FTC" = "F T C", "FBI" = "F B I", "IC3" = "I C 3", "CISA" = "see-sah", "CFPB" = "C F P B", "SMS" = "S M S", "QR" = "Q R", "SSN" = "S S N", "ATM" = "A T M", "VPN" = "V P N", "AI" = "A I", "IRS" = "I R S", "USPS" = "U S P S", "reportfraud.ftc.gov" = "report fraud dot F T C dot gov", "ic3.gov" = "I C 3 dot gov", "identitytheft.gov" = "identity theft dot gov", "7726" = "7 7 2 6" }
+
+[mau]                                  # xanh đậm + đỏ cảnh báo + vàng
+nhan = [255, 200, 40]
+the_nen = [22, 48, 104]
+the_vien = [232, 56, 56]
+the_chu = [255, 255, 255]
+hop_am = [110.0, 130.81, 164.81, 196.0]
+
+[thumbnail]
+toi_da_tu = 4
+
+[phong_cach]
+anh_tran = false                       # đồ hoạ vẽ sẵn đúng khổ khung: không lia/cắt cận làm mất chữ
+chuyen_canh = true
+
+[youtube]
+danh_muc = "27"                        # Education
+mui_gio = "America/New_York"           # giờ người xem, tự đổi mùa hè
+gio_dang = ["12:00"]                   # video dài
+gio_short = ["21:00"]                  # Short, luôn sau video dài cùng chủ đề
+the_mac_dinh = ["scam alert", "how to avoid scams", "online safety", "fraud prevention", "phishing", "cybersecurity for beginners"]
+
+[lich]                                 # các giờ dưới đây là giờ New York
+mui_gio = "America/New_York"
+giu_khoa_uu_tien = false               # săn tin chỉ tải RSS, nhẹ, không gấp: không giữ khoá ưu tiên
+san_tin_bat = true
+san_tin_moi_phut = 60
+san_tin_tu_gio = 6
+san_tin_den_gio = 22
+dung_nen_bat = true
+dung_nen_luc = "19:30"                 # 07:30 giờ VN mùa đông; mỗi lần 1 chủ đề (bản dài + Short), ưu tiên thấp
+dang_bat = true
+dang_moi_phut = 15
+
+# ---- riêng của kênh ----
+[tin]
+gio_toi_da = 72                        # cảnh báo mới trong N giờ qua
+gio_giu = 96                           # giữ bài thô trong kho N giờ
+ky_tu_toi_thieu = 1200                 # văn bản nguồn ngắn hơn thì không đủ dữ kiện làm video dài
+so_lan_viet_lai = 2                    # kiểm định sai: viết lại tối đa N lần rồi bỏ chủ đề
+so_chu_de_thu = 3                      # mỗi lượt dựng thử tối đa N chủ đề trước khi bỏ cuộc
+
+[dai]
+tu_toi_thieu = 900                     # ~6 phút
+tu_toi_da = 1250                       # ~8 phút
+giay_toi_thieu = 330
+giay_toi_da = 500
+
+[short]
+tu_toi_thieu = 70
+tu_toi_da = 120
+giay_toi_da = 50
+cau_moi = "The full walkthrough is on this channel. Watch it before you or someone you love gets this message."
+
+[lua_dao]
+mien_tru = "General information based on official U.S. government sources. Not legal or financial advice. The messages shown are made-up examples."
