@@ -4,6 +4,7 @@ soxr>=0.3
 requests>=2.31
 Pillow>=10.0
 opencv-python-headless>=4.9
+cairocffi>=1.6                # kênh tài chính: vẽ hình động (cần libcairo2, libfreetype6)
 kokoro-onnx>=0.4
 vieneu>=3.8
 tokenizers<1                  # bản 1.0 bỏ hàm mà VieNeu đang dùng

@@ -1,0 +1,5 @@
+{"kieu": "dao_thu_tu", "luong": 2000, "de_danh": 400,
+ "tieu_de": [{"chu": "WHY IS YOUR", "co": 92}, {"chu": "PAYCHECK GONE", "co": 97, "nhan": true}, {"chu": "BY FRIDAY?", "co": 92}],
+ "cau": ["Why is your paycheck gone by Friday?", "Because you save what's left.", "Rent. Food. Fun. Nothing's left.", "So flip the order.", "Save first. Then spend the rest.", "Same paycheck. Now you keep some.", "How much? Full video."],
+ "chi": [{"mon": "RENT", "truoc": 1200, "sau": 1200}, {"mon": "FOOD", "truoc": 500, "sau": 300}, {"mon": "FUN", "truoc": 300, "sau": 100}],
+ "nhan": {"luong": "PAYCHECK", "tieu": "SPEND", "de": "SAVE", "ngay": ["MON", "TUE", "WED", "THU", "FRI"], "truoc": "BEFORE", "sau": "AFTER", "ky": "PAYDAY", "hoi": "HOW MUCH FIRST?", "ket": "Watch the full video"}}

@@ -11,7 +11,7 @@ SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
 echo "==> Cài gói hệ thống (ffmpeg, font có dấu, python venv, git)"
 $SUDO apt-get update -y
-$SUDO apt-get install -y ffmpeg fonts-dejavu python3-venv python3-pip git curl
+$SUDO apt-get install -y ffmpeg fonts-dejavu libcairo2 libfreetype6 python3-venv python3-pip git curl
 
 if [ -d "$THU_MUC/.git" ]; then
   echo "==> Đã có code ở $THU_MUC, cập nhật"
