@@ -1,0 +1,84 @@
+# Kênh Earth Today (EN): động đất, núi lửa, cháy rừng, bão, giải thích bằng dữ liệu và bản đồ.
+# Chỉ ghi mục khác kenh_chung/mac_dinh.toml. Giờ trong [youtube] và [lich] là giờ New York.
+
+[kenh]
+ma = "trai_dat"
+ten = "Earth Today"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"
+
+[ollama]
+model = "qwen2.5:7b"
+
+[giong]
+lang = "en"
+voice = "am_onyx"
+toc_do = 1.0
+khoang_lang_giay = 0.22
+phat_am = { "USGS" = "U S G S", "NOAA" = "no-uh", "NASA" = "nass-uh", "NHC" = "N H C", "UTC" = "U T C", "EONET" = "E O net", "PAGER" = "pay-jer", "ENSO" = "en-so", "GPS" = "G P S", "Mw" = "M W" }
+
+[mau]                       # xanh biển đêm + cam dung nham
+nhan = [255, 122, 40]
+the_nen = [8, 26, 52]
+the_vien = [255, 150, 70]
+the_chu = [236, 244, 255]
+hop_am = [73.42, 110.0, 146.83, 220.0]
+
+[thumbnail]
+toi_da_tu = 4
+
+[youtube]
+danh_muc = "28"             # Science & Technology
+mui_gio = "America/New_York"
+gio_dang = ["18:30"]        # video dài (mùa đông = 06:30 sáng VN hôm sau)
+gio_short = ["13:00"]       # Short
+the_mac_dinh = ["earthquake today", "volcano", "earth science", "natural disasters explained", "plate tectonics"]
+
+[lich]                      # các giờ dưới đây là giờ New York
+mui_gio = "America/New_York"
+giu_khoa_uu_tien = false    # săn tin chỉ tải dữ liệu, nhẹ: không cần chặn các kênh khác
+san_tin_bat = true
+san_tin_moi_phut = 60
+san_tin_tu_gio = 0
+san_tin_den_gio = 23
+dung_nen_bat = true
+dung_nen_luc = "07:00"      # = 19:00 VN mùa đông; nice 19, nhường kênh có ưu tiên cao hơn
+dang_bat = true
+dang_moi_phut = 15
+
+# ---- riêng của kênh ----
+[nguon]
+usgs_ngay = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson"
+usgs_quan_trong = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson"
+eonet = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=2"
+nhc = "https://www.nhc.noaa.gov/index-at.xml"
+nhc_dong = "https://www.nhc.noaa.gov/index-ep.xml"
+gio_cho_tai = 40            # giây chờ mỗi lần tải
+nen_loai = { quake = "https://pubs.usgs.gov/gip/earthq1/how.html", volcano = "https://earthobservatory.nasa.gov/features/Volcano", storm = "https://oceanservice.noaa.gov/facts/hurricane.html", wildfire = "https://earthobservatory.nasa.gov/features/Fire" }
+
+[su_kien]
+gio_toi_da = 48             # chỉ lấy sự kiện trong N giờ qua
+gio_giu = 72                # giữ trong kho N giờ
+diem_dong_dat = 400         # USGS "sig": ~M5.0 trở lên
+dong_dat_toi_thieu_mag = 4.5
+bao_toi_thieu_nut = 35      # gió tối thiểu (knots) để kể về bão
+chay_toi_thieu_acre = 10000
+ban_kinh_gop_km = 150       # động đất gần nhau trong ngày gộp thành một sự kiện
+ban_tin_toi_thieu = 3       # ít hơn thì làm video chủ đề dự phòng
+ban_tin_toi_da = 5
+dung_anh_nasa = false       # true: tìm thêm ảnh NASA/Wikimedia PD cho bão, núi lửa, cháy rừng
+
+[kich_ban]
+so_lan_viet_lai = 2
+tu_moi_su_kien = 170        # lời giải thích khoa học + bối cảnh mỗi sự kiện (chưa kể câu số liệu)
+tu_chu_de = 800             # video chủ đề dự phòng
+tu_giai_thich = 140         # mục "Earth explained"
+ky_tu_chu_de_toi_thieu = 1000
+dong_ten = "Earth Today"
+
+[short]
+giay_toi_thieu = 30
+giay_toi_da = 50
+cau_moi = "Follow for Earth Today, every day."
