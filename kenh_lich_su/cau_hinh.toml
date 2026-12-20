@@ -1,0 +1,66 @@
+# Kênh World History in Order (EN). Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "lich_su"
+ten = "World History in Order"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"   # Wikipedia/Commons yêu cầu User-Agent có liên hệ
+
+[ollama]
+model = "qwen2.5:7b"
+nhiet_do = 0.5
+
+[giong]
+lang = "en"
+voice = "bm_george"
+toc_do = 1.0
+khoang_lang_giay = 0.32
+phat_am = { "BC" = "B C", "BCE" = "B C E", "AD" = "A D", "CE" = "C E" }
+
+[mau]                       # xanh lục đậm + san hô: khác hẳn hai kênh tin
+nhan = [255, 150, 104]
+the_nen = [13, 38, 42]
+the_vien = [255, 150, 104]
+the_chu = [244, 240, 230]
+hop_am = [87.31, 130.81, 174.61, 220.0]
+
+[thumbnail]
+toi_da_tu = 6
+
+[youtube]
+danh_muc = "27"             # Education
+mui_gio = "America/New_York"   # giờ người xem; mùa đông 08:30 = 20:30 VN, 14:30 = 02:30 VN hôm sau
+gio_dang = ["08:30", "14:30"]  # 2 tập mỗi ngày
+the_mac_dinh = ["history", "world history", "history documentary", "ancient history", "history explained"]
+
+[lich]
+giu_khoa_uu_tien = false    # việc nền: luôn nhường hai kênh tin
+san_tin_bat = false
+dung_nen_bat = true
+dung_nen_luc = "21:00"
+dang_bat = true
+
+# ---- riêng của kênh ----
+[tap]
+lam_truoc_ngay = 2          # luôn có sẵn video cho N ngày tới (N x số giờ đăng); đủ rồi thì đêm đó nghỉ
+tap_moi_dem = 3             # tối đa N tập mỗi đêm (mỗi ngày đăng 2, dư 1 để dồn sẵn)
+co_short = false            # kênh này không đăng Short; true thì làm Short cùng tập
+hong_toi_da = 3             # một tập hỏng N đêm thì bỏ qua, ghi lại trong trạng thái
+short_lech_gio = 12         # chỉ dùng khi co_short = true: Short đăng sau video dài N giờ
+
+[kich_ban]
+so_chuong = 5               # số chương thân bài (chưa tính mở đầu và kết)
+tu_mo_dau = 100
+tu_moi_chuong = 200
+tu_ket = 110
+tu_toi_da = 1230
+so_lan_viet = 4
+phut_toi_thieu = 8          # ngắn hơn thì coi như hỏng
+giay_short_toi_thieu = 30
+giay_short_toi_da = 45
+cau_moi_short = "The full story is on our channel."
+
+[hinh]
+anh_toi_da = 34             # số ảnh tư liệu tối đa mỗi tập
