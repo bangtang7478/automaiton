@@ -1,0 +1,11 @@
+[Unit]
+Description=Kenh audio truyen trung sinh - lam va dang video
+
+[Service]
+Type=oneshot
+WorkingDirectory=__REPO__
+ExecStart=__REPO__/.venv/bin/python -m kenh_audio lam
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=infinity
+Nice=5

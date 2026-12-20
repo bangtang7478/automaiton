@@ -1,0 +1,7 @@
+du_lieu/
+dau_ra/
+.venv/
+__pycache__/
+kenh_audio/fonts/
+*.pyc
+.pytest_cache/
