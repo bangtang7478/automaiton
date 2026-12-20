@@ -1,0 +1,72 @@
+# Kênh tin AI, công nghệ và an ninh mạng (EN). Chỉ ghi mục khác kenh_chung/mac_dinh.toml.
+
+[kenh]
+ma = "tin_cong_nghe"
+ten = "Neural Desk"
+ngon_ngu = "en"
+
+[chung]
+email_lien_he = "bangtang7478@users.noreply.github.com"
+
+[ollama]
+model = "qwen2.5:7b"
+
+[giong]
+lang = "en"
+voice = "am_michael"
+toc_do = 1.0
+khoang_lang_giay = 0.22
+# chữ hiển thị -> chữ đọc
+phat_am = { "GPU" = "G P U", "GPUs" = "G P Us", "API" = "A P I", "FTC" = "F T C", "DOJ" = "D O J", "VPN" = "V P N", "LLM" = "L L M", "LLMs" = "L L Ms", "TSMC" = "T S M C", "CES" = "C E S", "xAI" = "ex A I", "iOS" = "eye O S" }
+
+[mau]                       # tím đêm + xanh ngọc
+nhan = [94, 234, 203]
+the_nen = [30, 20, 66]
+the_vien = [94, 234, 203]
+the_chu = [240, 247, 255]
+hop_am = [110.0, 164.81, 220.0, 277.18]
+
+[thumbnail]
+toi_da_tu = 4
+
+[youtube]
+danh_muc = "28"             # Science & Technology
+mui_gio = "America/New_York"   # giờ người xem, tự đổi mùa hè
+gio_dang = ["08:15"]        # bản tổng hợp (mùa đông = 20:15 VN)
+gio_short = ["16:45", "18:15", "19:45"]   # Short (mùa đông = 04:45, 06:15, 07:45 VN)
+the_mac_dinh = ["tech news", "AI news", "artificial intelligence", "technology news today", "cybersecurity news"]
+
+[lich]                      # các giờ dưới đây cũng là giờ New York
+mui_gio = "America/New_York"
+giu_khoa_uu_tien = true     # săn tin giữ khoá ưu tiên, các kênh dựng nền nhường
+san_tin_bat = true
+san_tin_moi_phut = 30
+san_tin_tu_gio = 0
+san_tin_den_gio = 23
+dung_nen_bat = true
+dung_nen_luc = "03:00"      # cần 1-2 giờ; xong trước khi Tin Việt dựng (17:15 giờ VN), hẹn 08:15
+dang_bat = true
+dang_moi_phut = 15
+
+# ---- riêng của kênh ----
+[tin]
+gio_toi_da = 24             # chỉ tin trong N giờ qua
+gio_giu = 36                # giữ bài thô N giờ để gom với bài của báo khác đăng sau
+ky_tu_toi_thieu = 1500      # tổng văn bản nguồn của một chuyện ngắn hơn thì bỏ
+diem_short = 9              # điểm từ mức này mới làm Short (thường là chuyện 3 báo trở lên cùng đưa)
+so_short_toi_da_ngay = 3
+short_truoc_gio = 3         # bắt đầu làm Short trước khung đăng N giờ, để tin còn mới
+diem_ban_tin = 2
+ban_tin_so_tin = 5
+ban_tin_toi_thieu = 2
+tu_moi_tin = 215            # số từ mỗi tin khi đủ 5 tin; ít tin thì tăng dần
+tu_moi_tin_toi_da = 420
+so_lan_viet_lai = 2         # kiểm định sai: viết lại tối đa N lần rồi bỏ tin
+dong_ten = "AI and Tech News, Explained"
+
+[short]
+tu_toi_thieu = 75
+tu_toi_da = 145
+giay_toi_thieu = 30
+giay_toi_da = 60
+cau_moi = "Follow for the full roundup, every day."
