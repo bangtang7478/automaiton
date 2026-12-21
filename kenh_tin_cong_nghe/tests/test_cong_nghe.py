@@ -304,3 +304,10 @@ def test_dang_ngay_trong_gio_nguoi_xem_va_gian_cach(cfg, luong):
     h = tt.hang_doi()[-1]
     assert h["gio_dang"] in (None, "")                                              # đăng công khai ngay
     assert kenh.lam_short_nong(cfg, tt, kho, kenh.ung_vien(cfg, kho, BAY), bay_gio=GIO + timedelta(minutes=30)) == 0
+
+
+def test_cho_tin_mot_bao():
+    from kenh_tin_cong_nghe import loc_tin
+    cum = [{"nguon": "Wired", "nhom": "bao", "tieu_de": "x", "url": "u", "ngay": "2026-12-21T10:00:00Z"}]
+    assert not loc_tin.dat_quy_tac_nguon(cum)
+    assert loc_tin.dat_quy_tac_nguon(cum, True)

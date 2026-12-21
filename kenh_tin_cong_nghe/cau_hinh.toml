@@ -63,6 +63,7 @@ short_truoc_gio = 3         # bắt đầu làm Short trước khung đăng N gi
 diem_ban_tin = 2
 ban_tin_so_tin = 5
 ban_tin_toi_thieu = 2
+cho_tin_mot_bao = true
 tu_moi_tin = 215            # số từ mỗi tin khi đủ 5 tin; ít tin thì tăng dần
 tu_moi_tin_toi_da = 420
 so_lan_viet_lai = 2         # kiểm định sai: viết lại tối đa N lần rồi bỏ tin

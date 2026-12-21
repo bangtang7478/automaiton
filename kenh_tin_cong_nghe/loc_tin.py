@@ -135,8 +135,11 @@ def gom_cum(ds: list[dict], nguong: float = NGUONG) -> list[list[dict]]:
     return cum
 
 
-def dat_quy_tac_nguon(cum: list[dict]) -> bool:
-    return any(t.get("nhom") == "hang" for t in cum) or len({t["nguon"] for t in cum}) >= 2
+def dat_quy_tac_nguon(cum: list[dict], cho_mot_bao: bool = False) -> bool:
+    """Đạt khi có thông báo gốc của hãng hoặc từ 2 báo trở lên; `cho_mot_bao` nhận cả tin chỉ một báo uy tín trong danh sách đưa."""
+    if any(t.get("nhom") == "hang" for t in cum) or len({t["nguon"] for t in cum}) >= 2:
+        return True
+    return cho_mot_bao and any(t.get("nhom") == "bao" for t in cum)
 
 
 # ---------------------------------------------------------------- chấm điểm

@@ -84,7 +84,7 @@ def ung_vien(cfg: dict, kho: dict, bay_gio: datetime | None = None) -> list[dict
     bai = [b for b in kho["bai"] if bay_gio - _luc(b["ngay"]) <= timedelta(hours=cfg["tin"]["gio_toi_da"])]
     ra = []
     for cum in loc_tin.gom_cum(bai):
-        if not loc_tin.dat_quy_tac_nguon(cum):
+        if not loc_tin.dat_quy_tac_nguon(cum, bool(cfg["tin"].get("cho_tin_mot_bao"))):
             continue
         diem, ly = loc_tin.cham_diem(cum, bay_gio)
         chinh = loc_tin.bai_chinh(cum)
