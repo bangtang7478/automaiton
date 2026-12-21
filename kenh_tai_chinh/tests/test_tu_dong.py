@@ -58,7 +58,8 @@ def test_chia_phan_vuot_tong_bi_bat():
     assert "more than the total" in kich_ban.kiem(r, "meo", {2000.0, 400.0, 1600.0, 1900.0})
 
 
-def test_tin_so_lieu_phai_co_trong_nguon():
+def test_tin_so_lieu_phai_co_trong_nguon(monkeypatch):
+    monkeypatch.setattr(kich_ban, "SO_CAU", {"meo": (4, 7), "tin": (4, 6)}); monkeypatch.setattr(kich_ban, "SO_TU", (24, 125))
     nguon = "[CBS News] Mortgage rates fall to 6.1%\nThe average 30-year mortgage rate fell to 6.1% this week, Freddie Mac said. A year ago it was 6.9%."
     r = kich_ban._chuan(tra_loi(title="Mortgage rates fall to 6.1% this week", sentences=[
         {"say": "Did mortgage rates just drop again this week?", "show": {}},
@@ -154,7 +155,8 @@ def test_gan_hinh_va_sua_chu_hoa():
     assert loai == ["number", "number", "word", "word"] and r["sentences"][2]["show"]["value"] == "$2,400" and r["sentences"][1]["show"]["value"] == "$200"
 
 
-def test_tin_khong_bia_so_khong_chinh_tri():
+def test_tin_khong_bia_so_khong_chinh_tri(monkeypatch):
+    monkeypatch.setattr(kich_ban, "SO_CAU", {"meo": (4, 7), "tin": (4, 6)}); monkeypatch.setattr(kich_ban, "SO_TU", (24, 125))
     from kenh_tai_chinh import kich_ban as kb, tin
     nguon = "The minimum wage has been $7.25 since 2009. A bill would raise it to $25 by 2031."
     def r(cau2, hinh2):
@@ -168,3 +170,8 @@ def test_tin_khong_bia_so_khong_chinh_tri():
     assert "politic" in kb.kiem(r("Democrats back the plan.", {}), "tin", nguon=nguon)
     assert kb.kiem(r("It has been flat since 2009.", {"type": "word", "text": "SINCE 2009"}), "tin", nguon=nguon) is None
     assert not tin.la_tin({"tieu_de": "Democrats push $25 minimum wage", "tom_tat": "", "nhom": "lon"})
+
+
+def test_short_du_dai():
+    assert kich_ban.SO_TU[0] >= 70 and kich_ban.SO_CAU["meo"][0] >= 6
+    assert kich_ban.KHUNG_MEO.count('"say"') == 8 and kich_ban.KHUNG_TIN.count('"say"') == 7

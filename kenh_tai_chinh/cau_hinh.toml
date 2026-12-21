@@ -7,7 +7,7 @@ ngon_ngu = "en"
 [giong]
 lang = "en"
 voice = "am_michael"
-toc_do = 1.2
+toc_do = 1.1
 khoang_lang_giay = 0.12
 
 [youtube]

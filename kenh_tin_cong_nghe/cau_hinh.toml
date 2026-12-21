@@ -53,7 +53,7 @@ dang_moi_phut = 15
 gio_toi_da = 24             # chỉ tin trong N giờ qua
 gio_giu = 36                # giữ bài thô N giờ để gom với bài của báo khác đăng sau
 ky_tu_toi_thieu = 1500      # tổng văn bản nguồn của một chuyện ngắn hơn thì bỏ
-diem_short = 9              # điểm từ mức này mới làm Short (thường là chuyện 3 báo trở lên cùng đưa)
+diem_short = 5              # điểm từ mức này mới làm Short (thường là chuyện 3 báo trở lên cùng đưa)
 so_short_toi_da_ngay = 3
 dang_ngay = true            # có tin nóng là làm Short và đăng công khai ngay (false = hẹn khung gio_short)
 dang_ngay_tu_gio = 7        # chỉ đăng ngay trong giờ người xem thức (giờ New York)

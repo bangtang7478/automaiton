@@ -171,15 +171,19 @@ def cac_chu_so(van: str) -> list[str]:
     return re.findall(r"\$?\d[\d,.]*%?", van)
 
 
+SO_CAU = {"meo": (6, 9), "tin": (5, 8)}
+SO_TU = (70, 160)                               # khoảng 40–60 giây mỗi Short
+
+
 def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
     """Lỗi đầu tiên (câu tiếng Anh để gửi lại cho mô hình) hoặc None nếu đạt. Hình growth được gắn `final`."""
     cau = r["sentences"]
-    lo, hi = (4, 7) if loai == "meo" else (4, 6)
+    lo, hi = SO_CAU[loai]
     if not (lo <= len(cau) <= hi):
         return f"write {lo} to {hi} sentences"
     tong = sum(dem_tu(c["say"]) for c in cau)
-    if not (24 <= tong <= 125):                  # video mẫu đã duyệt: 31 từ nội dung, 18 giây
-        return f"the sentences have {tong} words in total; write 45 to 100 words"
+    if not (SO_TU[0] <= tong <= SO_TU[1]):
+        return f"the sentences have {tong} words in total; write 90 to 140 words"
     for i, c in enumerate(cau):
         if not 3 <= dem_tu(c["say"]) <= 24:
             return f"sentence {i + 1} must be 3 to 22 words"
@@ -271,11 +275,13 @@ KHUNG_MEO = """{
  "thumb": "<max 4 words>",
  "sentences": [
   {"say": "<1. the question, as a hook, 6 to 12 words, ends with ?>", "key": ""},
-  {"say": "<2. start the example with its first number, 8 to 16 words>", "key": "<2 or 3 words>"},
-  {"say": "<3. the example's next numbers, 8 to 16 words>", "key": "<2 or 3 words>"},
-  {"say": "<4. why it works, 8 to 16 words>", "key": "<2 or 3 words>"},
-  {"say": "<5. CAUTION_OR_TIP, 8 to 16 words>", "key": "<2 or 3 words>"},
-  {"say": "<6. one action the viewer can take today, 8 to 16 words>", "key": "<2 or 3 words>"}
+  {"say": "<2. start the example with its first number, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<3. the example's next numbers, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<4. what the numbers add up to, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<5. why it works, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<6. a simple everyday picture of the idea, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<7. CAUTION_OR_TIP, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<8. one action the viewer can take today, 10 to 18 words>", "key": "<2 or 3 words>"}
  ]
 }"""
 
@@ -289,7 +295,7 @@ Main idea: {cd['y_chinh']}
 Worked example (use ONLY these numbers, written with digits like $400 and 7%): {cd['vi_du']}
 Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments. No goodbye line.
 
-Fill in every field of this JSON, keep all 6 sentences:
+Fill in every field of this JSON, keep all 8 sentences:
 {khung}"""
     nguon = " ".join([cd["cau_hoi"], cd["y_chinh"], cd["vi_du"]])
     r = _goi(cfg, prompt, "meo", set(cac_so(nguon)), chinh=cd.get("hinh_chinh"), cau_hoi=cd["cau_hoi"])
@@ -307,8 +313,10 @@ KHUNG_TIN = """{
   {"say": "<1. a short question about the news, 6 to 12 words, ends with ?>", "key": ""},
   {"say": "<2. what happened, with the key number, 10 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<3. more detail from the sources, 10 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<4. what it means for your money, use the word you, 10 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<5. what to watch next, 8 to 16 words>", "key": "<2 or 3 words>"}
+  {"say": "<4. why it happened or who is affected, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<5. what it means for your money, use the word you, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<6. one practical thing to check or do, no buy or sell advice, 10 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<7. what to watch next, 10 to 18 words>", "key": "<2 or 3 words>"}
  ]
 }"""
 
@@ -320,7 +328,7 @@ Headline: {tin['tieu_de']}
 Every number, name and date must appear in the sources; write numbers with digits. Keep the same certainty: a proposal or forecast is not a done deal.
 Give no advice to buy or sell any investment.
 
-Fill in every field of this JSON, keep all 5 sentences:
+Fill in every field of this JSON, keep all 7 sentences:
 {KHUNG_TIN}
 
 SOURCES:
