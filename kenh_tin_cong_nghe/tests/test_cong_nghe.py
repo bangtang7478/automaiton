@@ -311,3 +311,8 @@ def test_cho_tin_mot_bao():
     cum = [{"nguon": "Wired", "nhom": "bao", "tieu_de": "x", "url": "u", "ngay": "2026-12-21T10:00:00Z"}]
     assert not loc_tin.dat_quy_tac_nguon(cum)
     assert loc_tin.dat_quy_tac_nguon(cum, True)
+
+
+def test_short_khoang_90_giay():
+    c = cau_hinh.doc("kenh_tin_cong_nghe")["short"]
+    assert c["tu_toi_thieu"] <= c["tu_muc_tieu"] <= c["tu_toi_da"] and 85 <= c["giay_toi_da"] <= 120

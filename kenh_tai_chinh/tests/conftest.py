@@ -47,3 +47,11 @@ def co_kokoro():
 def can_kokoro(co_kokoro):
     if not co_kokoro:
         pytest.skip("Không có model Kokoro")
+
+
+@pytest.fixture(autouse=True)
+def gioi_han_cu(monkeypatch):
+    """Kịch bản mẫu trong test là bản ngắn; độ dài thật kiểm ở test_short_du_dai."""
+    from kenh_tai_chinh import kich_ban
+    monkeypatch.setattr(kich_ban, "SO_CAU", {"meo": (4, 13), "tin": (4, 12)})
+    monkeypatch.setattr(kich_ban, "SO_TU", (24, 230))

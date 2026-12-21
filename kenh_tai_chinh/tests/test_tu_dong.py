@@ -9,6 +9,8 @@ import pytest
 from kenh_chung import ollama, trang_thai
 from kenh_tai_chinh import canh, dung, kenh, kich_ban, tin
 
+SO_CAU_THAT, SO_TU_THAT = kich_ban.SO_CAU, kich_ban.SO_TU
+
 NY = ZoneInfo("America/New_York")
 CD = {"ma": "pay-first", "nhom": "saving", "cau_hoi": "Why is your paycheck gone by Friday?", "y_chinh": "Save first, then spend the rest.",
       "vi_du": "Paycheck $2,000: save $400 first, spend $1,600.", "kieu_hinh": "chia_phan", "can_than": ""}
@@ -173,5 +175,5 @@ def test_tin_khong_bia_so_khong_chinh_tri(monkeypatch):
 
 
 def test_short_du_dai():
-    assert kich_ban.SO_TU[0] >= 70 and kich_ban.SO_CAU["meo"][0] >= 6
-    assert kich_ban.KHUNG_MEO.count('"say"') == 8 and kich_ban.KHUNG_TIN.count('"say"') == 7
+    assert SO_TU_THAT[0] >= 140 and SO_CAU_THAT["meo"][0] >= 10
+    assert kich_ban.KHUNG_MEO.count('"say"') == 12 and kich_ban.KHUNG_TIN.count('"say"') == 11

@@ -28,6 +28,7 @@ def cfg():
     from kenh_chung import cau_hinh
     c = cau_hinh.doc("kenh_tin_cong_nghe")
     c["chung"]["email_lien_he"] = "test@example.com"
+    c["short"].update(tu_toi_thieu=75, tu_toi_da=145)   # kịch bản mẫu trong test là bản ngắn
     return c
 
 

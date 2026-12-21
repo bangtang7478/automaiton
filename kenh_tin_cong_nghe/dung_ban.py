@@ -69,7 +69,7 @@ def tieu_de_ngan(t: str, toi_da: int = 70) -> str:
 
 # ---------------------------------------------------------------- Short
 def lam_short(cfg: dict, tin: dict, kb: dict, thu_muc: Path, nhuong=None) -> dict:
-    """Dựng Short 1080x1920 45-60 giây. Trả về dict gồm video, thumbnail, tieu_de, mo_ta, the, thoi_luong."""
+    """Dựng Short 1080x1920, dài tối đa `short.giay_toi_da` giây. Trả về dict gồm video, thumbnail, tieu_de, mo_ta, the, thoi_luong."""
     thu_muc.mkdir(parents=True, exist_ok=True)
     cau = kich_ban.cau_cua(kb) + [cfg["short"]["cau_moi"]]
     g = cfg["giong"]
@@ -93,7 +93,7 @@ def lam_short(cfg: dict, tin: dict, kb: dict, thu_muc: Path, nhuong=None) -> dic
             nhuong()
     noi_dung = {m: list(kb.get(m, [])) for m in kich_ban.MUC}
     con = cau[:-1]
-    for m in kich_ban.MUC:                     # câu đã bị bớt cho vừa 60 giây thì bỏ khỏi kế hoạch cảnh
+    for m in kich_ban.MUC:                     # câu đã bị bớt cho vừa giới hạn giây thì bỏ khỏi kế hoạch cảnh
         noi_dung[m] = [c for c in noi_dung[m] if c in con]
     canh = canh_cua_tin({**kb, **noi_dung}, tin.get("mang", "TECH"), NHAN_MANG.get(tin.get("mang"), "TECH NEWS"), them_cau=[cau[-1]])
     out = thu_muc / "short.mp4"

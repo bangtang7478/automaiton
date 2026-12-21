@@ -70,8 +70,9 @@ so_lan_viet_lai = 2         # kiểm định sai: viết lại tối đa N lần
 dong_ten = "AI and Tech News, Explained"
 
 [short]
-tu_toi_thieu = 75
-tu_toi_da = 145
-giay_toi_thieu = 30
-giay_toi_da = 60
+tu_muc_tieu = 200             # khoảng 85–90 giây
+tu_toi_thieu = 150
+tu_toi_da = 250
+giay_toi_thieu = 60
+giay_toi_da = 95
 cau_moi = "Follow for the full roundup, every day."

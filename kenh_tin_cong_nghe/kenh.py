@@ -128,7 +128,7 @@ def tao_short(cfg: dict, tin: dict, thu_muc: Path, tt, nhuong=None) -> dict | No
         return None
     _, mo_dau = kich_ban.chon_mo_dau(tt, "mo_dau_short")
     with ollama.ollama(cfg):
-        kb = kich_ban.viet_muc(cfg, tin, tin["van_ban"], 125, mo_dau, "short", _cho_phep(cfg))
+        kb = kich_ban.viet_muc(cfg, tin, tin["van_ban"], int(cfg["short"].get("tu_muc_tieu", 125)), mo_dau, "short", _cho_phep(cfg))
     if not kb:
         return None
     if nhuong:
