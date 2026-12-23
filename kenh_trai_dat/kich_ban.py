@@ -141,7 +141,7 @@ def viet_su_kien(cfg: dict, e: dict, nguon: str, so_tu: int, mo_dau: str, loai: 
             log.warning("Kịch bản '%s' lần %d: hook có số", e["ten"][:50], lan + 1)
             continue
         n = dem_tu(cau)
-        lo, hi = int(so_tu * 0.4), int(so_tu * 1.6)
+        lo, hi = int(so_tu * 0.25), int(so_tu * 1.6)          # mô hình 7B hay viết chỉ 30–50% số từ nhắm tới
         if not lo <= n <= hi:
             loi_txt = f"The script had {n} words but must have between {lo} and {hi} words (aim for about {so_tu})."
             cu = kb

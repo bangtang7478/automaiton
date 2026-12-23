@@ -291,7 +291,7 @@ def viet_muc(cfg: dict, tin: dict, van_ban: str, so_tu: int, mo_dau: str, loai: 
             kb = sua_tung_cau(cfg, kb, van_ban, cho_phep, chua_phan_xu(tin, van_ban))
         kb = don_tieu_de(kb, van_ban, cho_phep)
         n = dem_tu(kb)
-        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.38), int(so_tu * 1.5))   # mô hình 7B hay viết ngắn; ngắn mà đúng tốt hơn viết lại nhiều lần
+        lo, hi = (cfg["short"]["tu_toi_thieu"], cfg["short"]["tu_toi_da"]) if loai == "short" else (int(so_tu * 0.18), int(so_tu * 1.5))   # mô hình 7B hay viết ngắn; ngắn mà đúng tốt hơn viết lại nhiều lần
         loi = _do_du_kien({"tieu_de": kb["title"], "thumb": kb["thumb_words"].lower(), "kb": cau_cua(kb),
                                           "so": kb["key_number"]}, van_ban, cho_phep)
         if loi:

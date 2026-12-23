@@ -172,7 +172,7 @@ def cac_chu_so(van: str) -> list[str]:
 
 
 SO_CAU = {"meo": (10, 13), "tin": (9, 12)}
-SO_TU = (140, 230)                              # khoảng 80–95 giây mỗi Short
+SO_TU = (60, 230)                               # nhắm 160–200 từ (~90 giây); qwen2.5:7b thường chỉ viết 70–110 từ, ngắn mà đúng vẫn đăng
 
 
 def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
