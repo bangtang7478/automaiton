@@ -1,4 +1,4 @@
-"""Ollama: bật `ollama serve` khi cần, tắt khi xong; gọi /api/generate (có JSON mode).
+"""Ollama: bật `ollama serve` khi cần, tắt khi không kênh nào còn dùng; gọi /api/generate (có JSON mode).
 
 Test không cần Ollama: đặt KENH_LLM_GIA=1. Khi đó `ollama(cfg)` không bật gì và `sinh*` trả về
 phản hồi giả: lần lượt từ hàng đợi `dat_phan_hoi_gia([...])`, hoặc biến KENH_LLM_GIA_TRA (chuỗi/JSON),
@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import time
+from pathlib import Path
 
 import requests
 
@@ -60,42 +61,104 @@ def _dam_bao_model(url: str, model: str) -> None:
             pass
 
 
+DON_VI = "kenh-ollama"            # Ollama do các kênh bật chạy thành một đơn vị systemd riêng, không thuộc việc nào
+
+
+def _khoa_file(ten: str) -> int:
+    from . import khoa
+    return os.open(khoa.thu_muc() / f"ollama.{ten}.lock", os.O_RDWR | os.O_CREAT, 0o666)
+
+
+def _co_systemd_run() -> bool:
+    return bool(shutil.which("systemd-run")) and subprocess.run(
+        ["systemctl", "--user", "is-system-running"], capture_output=True).returncode in (0, 1)
+
+
+def _dau() -> Path:
+    from . import khoa
+    return khoa.thu_muc() / "ollama.cua_kenh"          # có file này = Ollama đang chạy là do các kênh bật
+
+
+def _bat(url: str) -> None:
+    """Bật `ollama serve` ngoài nhóm tiến trình của việc hiện tại (systemd-run), để việc này xong
+    thì Ollama không chết theo khi kênh khác còn đang dùng."""
+    env = {"OLLAMA_KEEP_ALIVE": "10m", "OLLAMA_NUM_PARALLEL": "1", "OLLAMA_MAX_LOADED_MODELS": "1"}
+    tien_trinh = None
+    if _co_systemd_run():
+        subprocess.run(["systemctl", "--user", "reset-failed", DON_VI + ".service"], capture_output=True)
+        subprocess.run(["systemd-run", "--user", f"--unit={DON_VI}", "--collect", "-p", "KillMode=mixed",
+                        *[f"--setenv={k}={v}" for k, v in env.items()], shutil.which("ollama"), "serve"],
+                       capture_output=True, check=False)
+        _dau().write_text("systemd")
+    else:
+        tien_trinh = subprocess.Popen(["ollama", "serve"], env=dict(os.environ, **env),
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        _dau().write_text(str(tien_trinh.pid))
+    for _ in range(120):
+        if dang_chay(url):
+            return
+        time.sleep(1)
+    raise RuntimeError("Ollama không khởi động được sau 120 giây")
+
+
+def _tat() -> None:
+    """Tắt Ollama do các kênh bật (theo file dấu); Ollama hệ thống thì không đụng."""
+    dau = _dau()
+    if not dau.exists():
+        return
+    log.info("Không kênh nào còn dùng Ollama: tắt để trả RAM")
+    ghi = dau.read_text().strip()
+    if ghi == "systemd":
+        subprocess.run(["systemctl", "--user", "stop", DON_VI + ".service"], capture_output=True)
+    elif ghi.isdigit():
+        import signal
+        with contextlib.suppress(OSError):
+            os.kill(int(ghi), signal.SIGTERM)
+    dau.unlink(missing_ok=True)
+
+
 @contextlib.contextmanager
 def ollama(cfg: dict):
-    """`with ollama(cfg) as url:` — trong khối này Ollama sẵn sàng; thoát khối thì tắt (nếu do mình bật
-    và cfg["ollama"]["tu_bat_tat"])."""
+    """`with ollama(cfg) as url:` — trong khối này Ollama sẵn sàng.
+
+    Nhiều kênh chạy song song dùng chung một Ollama: mỗi kênh giữ khoá chia sẻ "dung" suốt khối.
+    Ra khỏi khối, kênh nào thấy không còn ai giữ khoá đó (lấy được khoá độc quyền) thì mới tắt
+    Ollama, và chỉ tắt Ollama do các kênh bật (không đụng Ollama hệ thống)."""
+    import fcntl
     oc = cfg["ollama"]
     url = oc["url"].rstrip("/")
     if che_do_gia():
         yield url
         return
-    tien_trinh = None
-    if dang_chay(url):
-        log.info("Ollama đã chạy sẵn, dùng luôn")
-    else:
-        if not shutil.which("ollama"):
-            raise RuntimeError("Chưa cài Ollama. Xem HUONG_DAN.md (curl -fsSL https://ollama.com/install.sh | sh).")
-        log.info("Bật Ollama")
-        env = dict(os.environ, OLLAMA_KEEP_ALIVE="30m", OLLAMA_NUM_PARALLEL="1")
-        tien_trinh = subprocess.Popen(["ollama", "serve"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(120):
-            if dang_chay(url):
-                break
-            time.sleep(1)
-        else:
-            tien_trinh.terminate()
-            raise RuntimeError("Ollama không khởi động được sau 120 giây")
+    if not dang_chay(url) and not shutil.which("ollama"):
+        raise RuntimeError("Chưa cài Ollama. Xem HUONG_DAN.md (curl -fsSL https://ollama.com/install.sh | sh).")
+    dung, bat = _khoa_file("dung"), _khoa_file("bat")
     try:
+        fcntl.flock(dung, fcntl.LOCK_SH)              # chờ nếu có kênh đang tắt Ollama
+        fcntl.flock(bat, fcntl.LOCK_EX)
+        try:
+            if dang_chay(url):
+                log.info("Ollama đã chạy sẵn, dùng chung")
+            else:
+                log.info("Bật Ollama")
+                _bat(url)
+        finally:
+            fcntl.flock(bat, fcntl.LOCK_UN)
         _dam_bao_model(url, oc["model"])
         yield url
     finally:
-        if tien_trinh and oc.get("tu_bat_tat", True):
-            log.info("Tắt Ollama để trả RAM")
-            tien_trinh.terminate()
+        fcntl.flock(dung, fcntl.LOCK_UN)
+        if oc.get("tu_bat_tat", True):
             try:
-                tien_trinh.wait(30)
-            except subprocess.TimeoutExpired:
-                tien_trinh.kill()
+                fcntl.flock(dung, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                log.info("Kênh khác còn dùng Ollama, để nguyên")
+            else:
+                try:
+                    _tat()
+                finally:
+                    fcntl.flock(dung, fcntl.LOCK_UN)
+        os.close(dung); os.close(bat)
 
 
 def sinh(cfg: dict, prompt: str, he_thong: str | None = None, *, json_mode: bool = False,
