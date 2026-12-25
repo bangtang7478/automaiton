@@ -7,7 +7,8 @@ ngon_ngu = "en"
 [giong]
 lang = "en"
 voice = "am_michael"
-toc_do = 1.1
+toc_do = 1.0                   # Short ~1 phút (110–150 từ)
+toc_do_dai = 0.95              # bản dài đọc chậm hơn chút cho dễ theo
 khoang_lang_giay = 0.12
 
 [youtube]
@@ -37,5 +38,6 @@ gio_toi_da = 24
 khung_tin = 0                  # khung 16:00 là tin tài chính; không có tin đạt thì làm mẹo
 tin_truoc_gio = 3              # tin làm sát giờ để còn mới
 lam_truoc_gio = 20             # mẹo làm trước tối đa N giờ
-dai_toi_thieu = 3              # dưới N Short thì không ghép video dài
+dai_toi_thieu = 3              # dưới N chủ đề thì không ghép video dài
+phan_toi_thieu = 4             # bản dài (~5 phút) viết 7 phần; dưới N phần đạt thì video dài dùng Short thay
 mien_tru = "For education only, not financial advice. Numbers are examples; your situation may differ."

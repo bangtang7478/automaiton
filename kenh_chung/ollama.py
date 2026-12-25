@@ -70,8 +70,10 @@ def _khoa_file(ten: str) -> int:
 
 
 def _co_systemd_run() -> bool:
-    return bool(shutil.which("systemd-run")) and subprocess.run(
-        ["systemctl", "--user", "is-system-running"], capture_output=True).returncode in (0, 1)
+    if not shutil.which("systemd-run"):
+        return False
+    kq = subprocess.run(["systemctl", "--user", "is-system-running"], capture_output=True, text=True)
+    return kq.stdout.strip() in ("running", "degraded", "starting")
 
 
 def _dau() -> Path:
@@ -84,13 +86,18 @@ def _bat(url: str) -> None:
     thì Ollama không chết theo khi kênh khác còn đang dùng."""
     env = {"OLLAMA_KEEP_ALIVE": "10m", "OLLAMA_NUM_PARALLEL": "1", "OLLAMA_MAX_LOADED_MODELS": "1"}
     tien_trinh = None
+    chay_systemd = False
     if _co_systemd_run():
         subprocess.run(["systemctl", "--user", "reset-failed", DON_VI + ".service"], capture_output=True)
-        subprocess.run(["systemd-run", "--user", f"--unit={DON_VI}", "--collect", "-p", "KillMode=mixed",
-                        *[f"--setenv={k}={v}" for k, v in env.items()], shutil.which("ollama"), "serve"],
-                       capture_output=True, check=False)
-        _dau().write_text("systemd")
-    else:
+        kq = subprocess.run(["systemd-run", "--user", f"--unit={DON_VI}", "--collect", "-p", "KillMode=mixed",
+                             *[f"--setenv={k}={v}" for k, v in env.items()], shutil.which("ollama"), "serve"],
+                            capture_output=True, text=True, check=False)
+        chay_systemd = kq.returncode == 0
+        if chay_systemd:
+            _dau().write_text("systemd")
+        else:
+            log.warning("systemd-run không bật được Ollama (%s), bật trực tiếp", (kq.stderr or "").strip()[:200])
+    if not chay_systemd:
         tien_trinh = subprocess.Popen(["ollama", "serve"], env=dict(os.environ, **env),
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         _dau().write_text(str(tien_trinh.pid))

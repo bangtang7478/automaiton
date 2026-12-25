@@ -20,7 +20,8 @@ log = logging.getLogger("kenh_tai_chinh.kich_ban")
 
 KIEU_HINH = {"so_sanh": "compare", "danh_sach": "list", "tang_truong": "growth", "chia_phan": "split", "con_so": "number", "truoc_sau": "compare"}
 LOAI_HINH = ("number", "compare", "list", "split", "growth", "word", "headline")
-CAU_KET = {"meo": "Follow for a new money tip every day.", "tin": "Follow for more money news that hits your wallet."}
+CAU_KET = {"meo": "The full breakdown is in tomorrow's long video. Follow so you don't miss it.",
+           "tin": "The full story is in tomorrow's long video. Follow so you don't miss it."}
 
 HE_THONG = ("You write scripts for short vertical personal finance videos for an American audience. Plain spoken English, short sentences, "
             "warm and direct, no hype. Write every number with digits and symbols, like $400, 7%, 30 years. Reply with JSON only.")
@@ -172,21 +173,23 @@ def cac_chu_so(van: str) -> list[str]:
 
 
 SO_CAU = {"meo": (10, 13), "tin": (9, 12)}
-SO_TU = (60, 230)                               # nhắm 160–200 từ (~90 giây); qwen2.5:7b thường chỉ viết 70–110 từ, ngắn mà đúng vẫn đăng
+SO_TU = (90, 240)                               # Short ~1 phút: viết 2 lượt (mỗi lượt 6 câu) vì qwen2.5:7b mỗi lượt chỉ viết 50–80 từ
 
 
-def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None) -> str | None:
-    """Lỗi đầu tiên (câu tiếng Anh để gửi lại cho mô hình) hoặc None nếu đạt. Hình growth được gắn `final`."""
+def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str | None = None,
+         gioi_han: tuple[int, int, int, int] | None = None, can_you: bool = True) -> str | None:
+    """Lỗi đầu tiên (câu tiếng Anh để gửi lại cho mô hình) hoặc None nếu đạt. Hình growth được gắn `final`.
+    `gioi_han` = (số câu ít nhất, nhiều nhất, số từ ít nhất, nhiều nhất); mặc định là của Short."""
     cau = r["sentences"]
-    lo, hi = SO_CAU[loai]
+    lo, hi, tu_lo, tu_hi = gioi_han or (*SO_CAU[loai], *SO_TU)
     if not (lo <= len(cau) <= hi):
         return f"write {lo} to {hi} sentences"
     tong = sum(dem_tu(c["say"]) for c in cau)
-    if not (SO_TU[0] <= tong <= SO_TU[1]):
-        return f"the sentences have {tong} words in total; write 160 to 200 words"
+    if not (tu_lo <= tong <= tu_hi):
+        return f"the sentences have {tong} words in total; write longer sentences, 12 to 18 words each"
     for i, c in enumerate(cau):
-        if not 3 <= dem_tu(c["say"]) <= 24:
-            return f"sentence {i + 1} must be 3 to 22 words"
+        if not 3 <= dem_tu(c["say"]) <= 30:
+            return f"sentence {i + 1} must be 3 to 26 words"
         if i and c["show"] and (e := _kiem_hinh(c["show"], i)):
             return e
     if not r["title"] or len(r["title"]) > 70:
@@ -225,7 +228,7 @@ def kiem(r: dict, loai: str, so_duoc_phep: set[float] | None = None, nguon: str 
         loi = kiem_dinh.kiem_tra_du_kien([r["title"]] + [c["say"] for c in cau] + so_hinh, viet_ro_so(nguon or ""))       # chữ trên hình chỉ dò số
         if loi:
             return "these facts are not in the sources, remove or fix them: " + kiem_dinh.tom_tat_loi(loi)[:300]
-        if not any(re.search(r"\byou(r)?\b", c["say"], re.I) for c in cau[1:]):
+        if can_you and not any(re.search(r"\byou(r)?\b", c["say"], re.I) for c in cau[1:]):
             return "one sentence must tell the viewer what this means for their money, using the word you"
     return None
 
@@ -238,13 +241,24 @@ def viet_ro_so(s: str) -> str:
     return re.sub(r"(?<=\d)\s?([KMBT])\b(?!\w)", lambda m: " " + _TAT[m[1]], s)
 
 
-def _goi(cfg: dict, prompt: str, loai: str, so_duoc_phep=None, nguon=None, lan: int = 3, chinh: dict | None = None, cau_hoi: str = "") -> dict | None:
+def _hai_luot(cfg: dict, prompt, loi: str | None) -> dict:
+    """`prompt` là chuỗi (một lượt) hoặc (lượt 1, hàm(lượt 1) -> lượt 2): Short viết 2 nửa rồi ghép cho đủ ~1 phút."""
+    them = f"\n\nYour previous answer had a problem: {loi}. Fix it and answer again." if loi else ""
+    if isinstance(prompt, str):
+        return _chuan(ollama.sinh_json(cfg, prompt + them, HE_THONG, toi_da_token=1800))
+    p1, p2 = prompt
+    a = _chuan(ollama.sinh_json(cfg, p1 + them, HE_THONG, toi_da_token=1200))
+    b = _chuan(ollama.sinh_json(cfg, p2(a) + them, HE_THONG, toi_da_token=1200))
+    a["sentences"] += b["sentences"]
+    return a
+
+
+def _goi(cfg: dict, prompt, loai: str, so_duoc_phep=None, nguon=None, lan: int = 3, chinh: dict | None = None, cau_hoi: str = "") -> dict | None:
     loi = None
     for k in range(lan):
-        p = prompt + (f"\n\nYour previous answer had a problem: {loi}. Fix it and answer again." if loi else "")
         try:
-            r = _chuan(ollama.sinh_json(cfg, p, HE_THONG, toi_da_token=1800))
-        except (ValueError, AttributeError, TypeError) as e:
+            r = _hai_luot(cfg, prompt, loi)
+        except (ValueError, AttributeError, TypeError, KeyError) as e:
             loi = f"invalid JSON ({e})"
             continue
         if r["sentences"] and not r["sentences"][0]["say"].endswith("?") and cau_hoi:
@@ -276,37 +290,58 @@ KHUNG_MEO = """{
  "sentences": [
   {"say": "<1. the question, as a hook, 6 to 12 words, ends with ?>", "key": ""},
   {"say": "<2. why this question matters to ordinary people, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<3. start the example with its first number, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<4. the example's next numbers, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<5. what the numbers add up to, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<6. compare with what happens if you do nothing, same numbers, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<7. why it works, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<8. a simple everyday picture of the idea, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<3. a short everyday situation: imagine someone facing this, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<4. start the example with its first number, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<5. the example's next numbers, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<6. the surprising result the numbers add up to, 12 to 18 words>", "key": "<2 or 3 words>"}
+ ]
+}"""
+
+KHUNG_MEO_2 = """{
+ "sentences": [
+  {"say": "<7. compare with what happens if you do nothing, same numbers, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<8. why it works, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<9. CAUTION_OR_TIP, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<10. how to start small, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<11. one action the viewer can take today, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<12. a one-line recap of the idea, 8 to 14 words>", "key": "<2 or 3 words>"}
+  {"say": "<12. a punchy one-line recap of the idea, 8 to 14 words>", "key": "<2 or 3 words>"}
  ]
 }"""
 
 
-def viet_meo(cfg: dict, cd: dict) -> dict | None:
-    """Kịch bản mẹo cho chủ đề `cd` (một mục của chu_de.json)."""
-    khung = KHUNG_MEO.replace("CAUTION_OR_TIP", "this caution: " + cd["can_than"] if cd.get("can_than") else "a common mistake to avoid")
-    prompt = f"""Write a YouTube Short script about ONE money idea, in normal sentence case (not all capitals).
-Question: {cd['cau_hoi']}
+def _de_meo(cd: dict) -> str:
+    return f"""Question: {cd['cau_hoi']}
 Main idea: {cd['y_chinh']}
 Worked example (use ONLY these numbers, written with digits like $400 and 7%): {cd['vi_du']}
-Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments. No goodbye line.
+Do not cite statistics, studies or surveys. Do not promise returns. Do not name products, brands or investments. No goodbye line."""
 
-Fill in every field of this JSON, keep all 12 sentences:
-{khung}"""
+
+def _da_viet(r: dict) -> str:
+    return " ".join(c["say"] for c in r["sentences"])
+
+
+def viet_meo(cfg: dict, cd: dict) -> dict | None:
+    """Kịch bản Short mẹo (~1 phút) cho chủ đề `cd` (một mục của chu_de.json), viết 2 nửa."""
+    meo = "this caution: " + cd["can_than"] if cd.get("can_than") else "a common mistake to avoid"
+    p1 = f"""Write the FIRST HALF of a one-minute YouTube Short about ONE money idea, in normal sentence case (not all capitals).
+The opening must hook a scrolling viewer in 2 seconds: a question they have wondered about, then a reason to keep watching.
+{_de_meo(cd)}
+
+Fill in every field of this JSON, keep all 6 sentences:
+{KHUNG_MEO}"""
+    p2 = lambda a: f"""Write the SECOND HALF of the same one-minute YouTube Short, in normal sentence case. Continue naturally; do not repeat the first half.
+{_de_meo(cd)}
+First half already written: {_da_viet(a)}
+
+Fill in every field of this JSON, keep all 6 sentences:
+{KHUNG_MEO_2.replace("CAUTION_OR_TIP", meo)}"""
     nguon = " ".join([cd["cau_hoi"], cd["y_chinh"], cd["vi_du"]])
-    r = _goi(cfg, prompt, "meo", set(cac_so(nguon)), chinh=cd.get("hinh_chinh"), cau_hoi=cd["cau_hoi"])
+    r = _goi(cfg, (p1, p2), "meo", set(cac_so(nguon)), chinh=cd.get("hinh_chinh"), cau_hoi=cd["cau_hoi"])
     if not r:
         return None
     kb = _kb(r, "meo", "MONEY TIP")
     kb["mo_ta_y"] = {"y": cd["y_chinh"], "vi_du": cd["vi_du"], "can_than": cd.get("can_than", ""), "ma": cd["ma"]}
+    kb["noi_dung"] = _da_viet(r)
     return kb
 
 
@@ -319,7 +354,12 @@ KHUNG_TIN = """{
   {"say": "<3. who announced it and when, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<4. more detail from the sources, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<5. how this compares with before, only numbers from the sources, 12 to 18 words>", "key": "<2 or 3 words>"},
-  {"say": "<6. why it happened, 12 to 18 words>", "key": "<2 or 3 words>"},
+  {"say": "<6. why it happened, 12 to 18 words>", "key": "<2 or 3 words>"}
+ ]
+}"""
+
+KHUNG_TIN_2 = """{
+ "sentences": [
   {"say": "<7. who is affected most, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<8. what it means for your money, use the word you, 12 to 18 words>", "key": "<2 or 3 words>"},
   {"say": "<9. one practical thing to check or do, no buy or sell advice, 12 to 18 words>", "key": "<2 or 3 words>"},
@@ -336,14 +376,24 @@ Headline: {tin['tieu_de']}
 Every number, name and date must appear in the sources; write numbers with digits. Keep the same certainty: a proposal or forecast is not a done deal.
 Give no advice to buy or sell any investment.
 
-Fill in every field of this JSON, keep all 11 sentences:
+Fill in every field of this JSON, keep all 6 sentences (this is the first half of a one-minute Short):
 {KHUNG_TIN}
 
 SOURCES:
 {van_ban[:4500]}"""
-    r = _goi(cfg, prompt, "tin", nguon=van_ban)
+    p2 = lambda a: f"""Write the SECOND HALF of the same one-minute YouTube Short about today's money news, in normal sentence case. Use ONLY facts from the sources.
+First half already written: {_da_viet(a)}
+Give no advice to buy or sell any investment. Do not repeat the first half.
+
+Fill in every field of this JSON, keep all 5 sentences:
+{KHUNG_TIN_2}
+
+SOURCES:
+{van_ban[:4500]}"""
+    r = _goi(cfg, (prompt, p2), "tin", nguon=van_ban)
     if not r:
         return None
     kb = _kb(r, "tin", "MONEY NEWS")
     kb["mo_ta_y"] = {"tin": tin["tieu_de"], "nguon": sorted({x["nguon"] for x in tin.get("cum", [tin])})}
+    kb["noi_dung"] = _da_viet(r)
     return kb

@@ -7,7 +7,7 @@ import cairocffi as cairo
 import pytest
 
 from kenh_chung import ollama, trang_thai
-from kenh_tai_chinh import canh, dung, kenh, kich_ban, tin
+from kenh_tai_chinh import ban_dai, canh, dung, kenh, kich_ban, tin
 
 SO_CAU_THAT, SO_TU_THAT = kich_ban.SO_CAU, kich_ban.SO_TU
 
@@ -28,15 +28,42 @@ def tra_loi(**sua):
     return r
 
 
+def nua_sau():
+    return {"sentences": [{"say": "If you spend first, the $400 quietly disappears into small things every single week."},
+                          {"say": "Saving first works because money you never see is money you do not miss."},
+                          {"say": "Start small if $400 feels like too much, the habit matters more than the amount."},
+                          {"say": "Pick one fixed day, right after payday, and make the transfer before anything else."},
+                          {"say": "Today, open your banking app and schedule that first transfer for your next paycheck."},
+                          {"say": "Pay yourself first, then enjoy the rest without guilt."}]}
+
+
+def hai_nua():
+    return [tra_loi(), nua_sau()]
+
+
+def phan_gia(i):
+    return {"sentences": [{"say": f"Here is point {i} of the lesson, explained in plain and simple words for you.", "key": "PLAIN WORDS"},
+                          {"say": "Your paycheck is $2,000, and every dollar needs a clear job before the week starts.", "key": "PAYCHECK"},
+                          {"say": "Move $400 into savings first, the moment the money lands in your account.", "key": "SAVE FIRST"},
+                          {"say": "That leaves $1,600 for rent, food and the fun things you actually enjoy.", "key": "SPEND REST"},
+                          {"say": "Doing it in this order removes the daily decision and the temptation that comes with it.", "key": "NO DECISION"},
+                          {"say": "Most people try to save what is left, and usually nothing is left at all.", "key": "NOTHING LEFT"},
+                          {"say": "So flip the order, and let the habit do the hard work for you every month.", "key": "FLIP IT"},
+                          {"say": "Small, steady and automatic beats big, rare and stressful every single time.", "key": "STEADY"},
+                          {"say": "Once it runs on its own, you stop thinking about it and the balance simply grows.", "key": "ON ITS OWN"},
+                          {"say": "That calm feeling of having $400 set aside changes how the rest of the month feels.", "key": "CALM"}]}
+
+
 def test_meo_dat_va_dung_kb(cfg):
-    ollama.dat_phan_hoi_gia([tra_loi()])
+    ollama.dat_phan_hoi_gia(hai_nua())
     kb = kich_ban.viet_meo(cfg, CD)
+    assert len(kb["cau"]) == 13 and 90 <= sum(len(c.split()) for c in kb["cau"][:-1]) and kb["noi_dung"].startswith("Why is your")
     assert kb["cau"][-1] == kich_ban.CAU_KET["meo"] and len(kb["hinh"]) == len(kb["cau"]) and kb["tieu_de"][-1]["nhan"]
 
 
 def test_so_bia_bi_bat_va_viet_lai(cfg):
     sai = tra_loi(); sai["sentences"][4]["say"] = "You still have $1,700 to spend, and the savings are safe."
-    ollama.dat_phan_hoi_gia([sai, tra_loi()])
+    ollama.dat_phan_hoi_gia([sai, nua_sau(), *hai_nua()])
     assert kich_ban.viet_meo(cfg, CD) is not None
     assert "1700" in kich_ban.kiem(kich_ban._chuan(sai), "meo", set(kich_ban.cac_so(CD["vi_du"])))
 
@@ -121,6 +148,33 @@ def test_canh_ve_moi_kieu_hinh():
     assert dung.KIEU["chung"] is canh.CanhChung and c.su_kien()
 
 
+def _clip(f, giay=2):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=green:s=1080x1920:d={giay}", "-f", "lavfi", "-i", f"sine=f=440:d={giay}",
+                    "-shortest", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", str(f)], check=True)
+
+
+def test_ghep_video_dai_tu_ban_dai(cfg, tmp_path):
+    d = kenh._kho_dai(cfg) / "2026-12-20"
+    for hm, n in (("1600", 3), ("1730", 0), ("1900", 2)):           # 1730: bản dài hỏng, dùng Short
+        m = d / hm; m.mkdir(parents=True); _clip(m / "short.mp4", 1)
+        for i in range(1, n + 1):
+            _clip(m / f"p{i:02d}.mp4", 1)
+        (m / "tin.json").write_text(json.dumps({"tieu_de": f"Lesson {hm}", "loai": "meo", "phan": ["THE QUESTION", "THE MATH", "WATCH OUT"][:n]}))
+    kq = kenh.ghep_video_dai(cfg, "2026-12-20", tmp_path / "dai")
+    assert [b for a, b in kq["chuong"]] == ["Lesson 1600", "Lesson 1730", "Lesson 1900"]
+    assert 5.5 < kq["thoi_luong"] < 6.8 and kq["chuong"][1][0] > 2.5          # 3 phần + 1 Short + 2 phần, mỗi clip 1 giây
+
+
+def test_ban_dai_bo_phan_hong_va_danh_so_lai(cfg):
+    sai = phan_gia(9); sai["sentences"][2]["say"] = "Move $900 into savings first, the moment the money lands in your account."
+    ollama.dat_phan_hoi_gia([phan_gia(1), phan_gia(2), sai, sai, sai, *[phan_gia(i) for i in range(4, 8)]])
+    ds = ban_dai.viet_dai_meo(cfg, CD)
+    assert len(ds) == 6 and [k["nhan_tren"] for k in ds][:2] == ["PART 1 OF 6", "PART 2 OF 6"]
+    assert ds[2]["cau"][0] == "Part three: the other path." and ds[1]["ket_chu"] == "NEXT: THE OTHER PATH"
+    assert ds[-1]["ket_nut"] == "Follow" and all(len(k["hinh"]) == len(k["cau"]) for k in ds)
+    assert sum(len(c.split()) for k in ds for c in k["cau"]) > 500             # ~5 phút ở tốc độ 0.95
+
+
 def test_ghep_video_dai(cfg, tmp_path):
     d = kenh._kho_dai(cfg) / "2026-12-17"; d.mkdir(parents=True)
     for i, hm in enumerate(("1600", "1730", "1900")):
@@ -133,17 +187,19 @@ def test_ghep_video_dai(cfg, tmp_path):
 
 
 def test_san_tin_xep_hang_dung_khung(cfg, monkeypatch, tmp_path):
-    ollama.dat_phan_hoi_gia([tra_loi()])
-    def gia(cfg, kb, thu_muc):
-        thu_muc.mkdir(parents=True, exist_ok=True); (thu_muc / "short.mp4").write_bytes(b"x"); (thu_muc / "thumbnail.jpg").write_bytes(b"x")
-        return thu_muc / "short.mp4"
+    ollama.dat_phan_hoi_gia([*hai_nua(), *[phan_gia(i) for i in range(1, 8)]])
+    def gia(cfg, kb, thu_muc, ten="short", toc_do=None):
+        thu_muc.mkdir(parents=True, exist_ok=True); (thu_muc / f"{ten}.mp4").write_bytes(b"x"); (thu_muc / "thumbnail.jpg").write_bytes(b"x")
+        return thu_muc / f"{ten}.mp4"
     monkeypatch.setattr(kenh, "lam_short", gia); monkeypatch.setattr(kenh, "chon_chu_de", lambda cfg, tt: CD)
     bay = datetime(2026, 12, 18, 9, 0, tzinfo=NY)
     monkeypatch.setattr(kenh, "datetime", type("D", (datetime,), {"now": classmethod(lambda cls, tz=None: bay.astimezone(tz) if tz else bay)}))
     kenh.san_tin(cfg)
     h = trang_thai.mo(cfg).hang_doi()
     assert len(h) == 1 and h[0]["gio_dang"] == "2026-12-18T22:30:00Z" and "not financial advice" in h[0]["mo_ta"]
-    assert (kenh._kho_dai(cfg) / "2026-12-18" / "1730.mp4").exists()
+    m = kenh._kho_dai(cfg) / "2026-12-18" / "1730"
+    assert (m / "short.mp4").exists() and len(list(m.glob("p*.mp4"))) == 7
+    assert json.loads((m / "tin.json").read_text())["phan"][2] == "THE MATH"
 
 
 def test_gan_hinh_va_sua_chu_hoa():
@@ -175,5 +231,5 @@ def test_tin_khong_bia_so_khong_chinh_tri(monkeypatch):
 
 
 def test_short_du_dai():
-    assert 60 <= SO_TU_THAT[0] <= 80 and SO_TU_THAT[1] >= 200 and SO_CAU_THAT["meo"][0] >= 10   # khung vẫn 12 câu; mô hình 7B viết ngắn thì vẫn nhận
-    assert kich_ban.KHUNG_MEO.count('"say"') == 12 and kich_ban.KHUNG_TIN.count('"say"') == 11
+    assert 90 <= SO_TU_THAT[0] <= 110 and SO_TU_THAT[1] >= 200 and SO_CAU_THAT["meo"][0] >= 10   # Short ~1 phút, viết 2 nửa
+    assert kich_ban.KHUNG_MEO.count('"say"') + kich_ban.KHUNG_MEO_2.count('"say"') == 12 and kich_ban.KHUNG_TIN.count('"say"') + kich_ban.KHUNG_TIN_2.count('"say"') == 11

@@ -1,10 +1,12 @@
-"""Kênh tài chính (tiếng Anh): mỗi ngày 5 Short theo giờ New York (`[youtube] gio_short`) và 1 video dài ghép 5 Short đó.
+"""Kênh tài chính (tiếng Anh): mỗi ngày 5 Short ~1 phút theo giờ New York (`[youtube] gio_short`); mỗi Short có một bản dài ~5 phút
+cùng chủ đề (ban_dai.py), và 1 video dài ~25 phút ghép 5 bản dài đó.
 
 Hợp đồng với kenh_chung: san_tin(cfg), dung_nen(cfg), lam_thu(cfg, thu_muc).
 san_tin (mỗi 30 phút): làm trước cho các khung Short trong `[tai_chinh] lam_truoc_gio` giờ tới, mỗi lượt 1 video, tải lên và hẹn đúng khung.
   Khung `khung_tin` dành cho tin tài chính trong ngày (làm sát giờ, `tin_truoc_gio`); không có tin đạt thì thay bằng mẹo. Các khung khác là mẹo
   theo chu_de.json, xoay vòng không lặp.
-dung_nen (01:00 New York): ghép các Short của chiều tối hôm trước thành video ngang, hẹn `[youtube] gio_dang` (09:00).
+  Cùng lượt viết luôn bản dài của chủ đề đó, dựng thành các phần dọc lưu ở kho_dai/<ngày>/<giờ>/.
+dung_nen (01:00 New York): ghép các bản dài của hôm trước (thiếu bản dài thì dùng Short) thành video ngang, hẹn `[youtube] gio_dang` (09:00).
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ import soundfile as sf
 from kenh_chung import cau_hinh as _ch
 from kenh_chung import giong_doc, khoa, kiem_hinh, ollama, trang_thai, youtube
 
-from . import am, canh, dung, kich_ban, tin  # noqa: F401  (canh tự đăng ký kiểu "chung")
+from . import am, ban_dai, canh, dung, kich_ban, tin  # noqa: F401  (canh tự đăng ký kiểu "chung")
 
 MAU = Path(__file__).with_name("kich_ban_mau.json")
 CHU_DE = Path(__file__).with_name("chu_de.json")
@@ -55,19 +57,20 @@ def tach_cum(wav, tg) -> list[list[tuple[str, float, float]]]:
     return ra
 
 
-def lam_short(cfg, kb: dict, thu_muc) -> Path:
-    """Giọng -> hình -> âm -> tự kiểm. Trả về đường dẫn short.mp4 (kèm thumbnail.jpg cùng thư mục)."""
+def lam_short(cfg, kb: dict, thu_muc, ten: str = "short", toc_do: float | None = None) -> Path:
+    """Giọng -> hình -> âm -> tự kiểm. Trả về đường dẫn <ten>.mp4 (kèm thumbnail.jpg cùng thư mục nếu là Short)."""
     d = Path(thu_muc); d.mkdir(parents=True, exist_ok=True); g = cfg["giong"]
-    tg = giong_doc.doc(kb["cau"], g["lang"], g["voice"], d / "giong.wav", toc_do=g["toc_do"], khoang_lang=g["khoang_lang_giay"])
+    tg = giong_doc.doc(kb["cau"], g["lang"], g["voice"], d / "giong.wav", toc_do=toc_do or g["toc_do"], khoang_lang=g["khoang_lang_giay"])
     cum = tach_cum(d / "giong.wav", tg)
     canh_ = dung.KIEU[kb["kieu"]](kb, tg, cum)
     canh_.dat_phu_de([q for c in cum for q in c])
-    ra = dung.dung(canh_, am.tron(d / "giong.wav", canh_.su_kien(), canh_.tong, d / "am.wav"), d / "short.mp4")
+    ra = dung.dung(canh_, am.tron(d / "giong.wav", canh_.su_kien(), canh_.tong, d / "am.wav"), d / f"{ten}.mp4")
     kq = kiem_hinh.kiem_video(ra)
     if kq["loi"]:
         raise RuntimeError("Tự kiểm không đạt: " + "; ".join(map(str, kq["loi"])))
-    (d / "kiem.json").write_text(json.dumps(kq, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.2", "-i", str(ra), "-frames:v", "1", "-q:v", "3", str(d / "thumbnail.jpg")], check=True)
+    if ten == "short":
+        (d / "kiem.json").write_text(json.dumps(kq, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.2", "-i", str(ra), "-frames:v", "1", "-q:v", "3", str(d / "thumbnail.jpg")], check=True)
     for f in ("giong.wav", "am.wav"):
         (d / f).unlink(missing_ok=True)
     return ra
@@ -187,20 +190,23 @@ def san_tin(cfg) -> None:
     gio, la_tin = k
     ngay = gio.astimezone(_tz(cfg))
     thu_muc = _ch.duong_dau_ra(cfg) / "short" / ngay.strftime("%Y%m%d_%H%M")
-    kb, cd, t = None, None, None
+    kb, cd, t, dai = None, None, None, None
     with ollama.ollama(cfg):
         if la_tin:
             r = _tim_tin(cfg, tt)
             if r:
                 t, vb = r
                 kb = kich_ban.viet_tin(cfg, t, vb)
-                if not kb:
+                if kb:
+                    dai = ban_dai.viet_dai_tin(cfg, t, vb, kb)
+                else:
                     tt.ghi_tin(t["url"], t["tieu_de"], t["nguon"])
         for _ in range(3 if not kb else 0):
             cd = chon_chu_de(cfg, tt)
             kb = kich_ban.viet_meo(cfg, cd)
             _qua_chu_de(tt)                                    # chủ đề hỏng cũng bỏ qua, lần sau lấy chủ đề khác
             if kb:
+                dai = ban_dai.viet_dai_meo(cfg, cd, kb)
                 break
         giai_phong_mo_hinh(cfg)
     if not kb:
@@ -216,50 +222,90 @@ def san_tin(cfg) -> None:
     if kb["loai"] == "tin":
         tt.ghi_tin(t["url"], t["tieu_de"], t["nguon"])
     md, the = mo_ta(cfg, kb)
-    luu = _kho_dai(cfg) / ngay.strftime("%Y-%m-%d"); luu.mkdir(parents=True, exist_ok=True)
+    luu = _kho_dai(cfg) / ngay.strftime("%Y-%m-%d") / f"{ngay:%H%M}"; luu.mkdir(parents=True, exist_ok=True)
     try:
-        os.link(video, luu / f"{ngay:%H%M}.mp4")                # bản cho video dài; còn lại khi Short đã xoá sau khi đăng
+        os.link(video, luu / "short.mp4")                     # dự phòng cho video dài khi bản dài hỏng; còn lại khi Short đã xoá sau khi đăng
     except OSError:
-        shutil.copy2(video, luu / f"{ngay:%H%M}.mp4")
-    (luu / f"{ngay:%H%M}.json").write_text(json.dumps({"tieu_de": kb["tieu_de_yt"], "loai": kb["loai"]}, ensure_ascii=False), "utf-8")
+        shutil.copy2(video, luu / "short.mp4")
     tt.them_hang_doi(video, gio, tieu_de=kb["tieu_de_yt"], mo_ta=md, the=the, thumbnail=thu_muc / "thumbnail.jpg", loai="short",
                      meta={"loai": kb["loai"], "ma": (cd or {}).get("ma"), "url_tin": t["url"] if kb["loai"] == "tin" else None})
     log.info("Đã xếp hàng Short %s (%s), hẹn %s", kb["tieu_de_yt"], kb["loai"], youtube.chu_gio(cfg, gio))
+    phan = lam_ban_dai(cfg, dai or [], luu)
+    (luu / "tin.json").write_text(json.dumps({"tieu_de": kb["tieu_de_yt"], "loai": kb["loai"], "phan": phan}, ensure_ascii=False), "utf-8")
+
+
+def lam_ban_dai(cfg, dai: list[dict], luu: Path) -> list[str]:
+    """Dựng các phần của bản dài thành p01.mp4, p02.mp4… trong `luu`. Trả về tên các phần đã dựng được (rỗng: dùng Short)."""
+    xong = []
+    for i, kb in enumerate(dai, 1):
+        try:
+            lam_short(cfg, kb, luu, ten=f"p{i:02d}", toc_do=cfg["giong"].get("toc_do_dai"))
+            xong.append(kb["ten_phan"])
+        except Exception:  # noqa: BLE001
+            log.exception("Dựng phần %d của bản dài lỗi", i)
+            for f in luu.glob("p*.mp4"):
+                f.unlink()
+            return []
+    if xong:
+        log.info("Đã dựng bản dài %d phần", len(xong))
+    return xong
 
 
 # ---------------------------------------------------------------- video dài
-def _nen_ngang(tieu: str, so: int, tong: int, loai: str, ra: Path) -> Path:
-    """Khung 1920x1080: nền giấy, bảng chữ bên trái; Short dọc đặt bên phải."""
+def _nen_ngang(tieu: str, so: int, tong: int, loai: str, ra: Path, phan: str = "") -> Path:
+    """Khung 1920x1080: nền giấy, bảng chữ bên trái (nhãn, tiêu đề chủ đề, tên phần); video dọc đặt bên phải."""
     import cairocffi as cairo
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1920, 1080); c = cairo.Context(s)
-    n = dung.nen(0); c.set_source_surface(n, 0, -300); c.paint()
-    nhan = f"{'MONEY NEWS' if loai == 'tin' else 'MONEY TIP'}  {so} OF {tong}"
-    w = dung.rong(c, nhan, 40) + 56; dung.hop(c, 150, 300, w, 66, 33); c.set_source_rgb(*(dung.DO if loai == "tin" else dung.XANH)); c.fill()
-    dung.chu(c, nhan, 150 + w / 2, 346, 40, dung.TRANG)
+    n = dung.nen(0)
+    for x in (0, 1080):                                      # nền giấy khổ dọc 1080: lát 2 lần cho kín khung ngang
+        c.set_source_surface(n, x, -300); c.paint()
+    nhan = f"{'MONEY NEWS' if loai == 'tin' else 'MONEY LESSON'}  {so} OF {tong}"
+    w = dung.rong(c, nhan, 40) + 56; dung.hop(c, 150, 260, w, 66, 33); c.set_source_rgb(*(dung.DO if loai == "tin" else dung.XANH)); c.fill()
+    dung.chu(c, nhan, 150 + w / 2, 306, 40, dung.TRANG)
     co = 76; dong = canh.chia_dong(c, tieu, co, 900)
     while len(dong) > 5:
         co *= .9; dong = canh.chia_dong(c, tieu, co, 900)
-    y = 470 + co
+    y = 430 + co
     for d in dong:
         dung.chu(c, d, 150, y, co, dung.MUC, giua=False); y += co * 1.22
+    if phan:
+        y += 30; w = dung.rong(c, phan, 46) + 48; dung.hop(c, 150, y, w, 72, 20); c.set_source_rgb(*dung.VANG); c.fill()
+        dung.chu(c, phan, 150 + w / 2, y + 52, 46, dung.MUC)
     s.write_to_png(str(ra)); return ra
 
 
+def _muc_trong_ngay(d: Path) -> list[tuple[dict, list[tuple[Path, str]]]]:
+    """Các chủ đề của một ngày, theo giờ: (thông tin, [(clip, tên phần)…]). Có bản dài thì dùng các phần, không thì dùng Short.
+    Đọc được cả kiểu lưu cũ (<giờ>.mp4 + <giờ>.json)."""
+    ra = []
+    for m in sorted(d.iterdir()) if d.exists() else []:
+        if m.is_dir() and (m / "tin.json").exists():
+            tin_ = json.loads((m / "tin.json").read_text("utf-8")); phan = sorted(m.glob("p*.mp4"))
+            if phan and len(phan) == len(tin_.get("phan") or []):
+                ra.append((tin_, list(zip(phan, tin_["phan"]))))
+            elif (m / "short.mp4").exists():
+                ra.append((tin_, [(m / "short.mp4", "")]))
+        elif m.suffix == ".mp4" and m.with_suffix(".json").exists():
+            ra.append((json.loads(m.with_suffix(".json").read_text("utf-8")), [(m, "")]))
+    return ra
+
+
 def ghep_video_dai(cfg, ngay: str, ra: Path) -> dict | None:
-    """Ghép các Short đã lưu của ngày `ngay` (giờ New York) thành video ngang. None nếu dưới `dai_toi_thieu` Short."""
-    d = _kho_dai(cfg) / ngay
-    clip = sorted(d.glob("*.mp4")) if d.exists() else []
-    if len(clip) < cfg["tai_chinh"]["dai_toi_thieu"]:
-        log.warning("Ngày %s chỉ có %d Short, không ghép video dài", ngay, len(clip))
+    """Ghép các bản dài đã lưu của ngày `ngay` (giờ New York) thành video ngang. None nếu dưới `dai_toi_thieu` chủ đề."""
+    muc = _muc_trong_ngay(_kho_dai(cfg) / ngay)
+    if len(muc) < cfg["tai_chinh"]["dai_toi_thieu"]:
+        log.warning("Ngày %s chỉ có %d chủ đề, không ghép video dài", ngay, len(muc))
         return None
-    ra.mkdir(parents=True, exist_ok=True); phan, chuong, t = [], [], 0.0
-    for i, f in enumerate(clip, 1):
-        m = json.loads(f.with_suffix(".json").read_text("utf-8"))
-        nen = _nen_ngang(m["tieu_de"], i, len(clip), m["loai"], ra / f"nen{i}.png"); o = ra / f"p{i}.mp4"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(nen), "-i", str(f), "-filter_complex",
-                        "[1:v]scale=-2:1000[v];[0:v][v]overlay=1236:40:shortest=1,fps=30,format=yuv420p[o]", "-map", "[o]", "-map", "1:a",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", str(o)], check=True)
-        chuong.append((t, m["tieu_de"])); t += float(kiem_hinh.kiem_video(o)["thoi_luong"]); phan.append(o)
+    ra.mkdir(parents=True, exist_ok=True); phan, chuong, t, k = [], [], 0.0, 0
+    for i, (m, clip) in enumerate(muc, 1):
+        chuong.append((t, m["tieu_de"]))
+        for f, ten in clip:
+            k += 1
+            nen = _nen_ngang(m["tieu_de"], i, len(muc), m["loai"], ra / f"nen{k}.png", ten); o = ra / f"p{k:03d}.mp4"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(nen), "-i", str(f), "-filter_complex",
+                            "[1:v]scale=-2:1000[v];[0:v][v]overlay=1236:40:shortest=1,fps=30,format=yuv420p[o]", "-map", "[o]", "-map", "1:a",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", str(o)], check=True)
+            t += float(kiem_hinh.kiem_video(o)["thoi_luong"]); phan.append(o)
     ds = ra / "ds.txt"; ds.write_text("".join(f"file '{p.resolve()}'\n" for p in phan))
     video = ra / "dai.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds), "-c", "copy", "-movflags", "+faststart", str(video)], check=True)
@@ -277,9 +323,9 @@ def dung_nen(cfg) -> None:
     if not kq:
         return
     ngay_chu = datetime.strptime(hom_qua, "%Y-%m-%d").strftime("%B %-d")
-    tieu = f"{len(kq['chuong'])} Money Moves for {ngay_chu}: {kq['chuong'][0][1]}"
+    tieu = f"{kq['chuong'][0][1]} + {len(kq['chuong']) - 1} More Money Lessons, Explained ({ngay_chu})"
     tieu = tieu if len(tieu) <= 100 else tieu[:97].rsplit(" ", 1)[0] + "..."
-    md = "\n".join([f"Today's money tips and news, {ngay_chu}.", "", "CHAPTERS"] + [f"{int(a // 60)}:{int(a % 60):02d} {b}" for a, b in kq["chuong"]]
+    md = "\n".join([f"{len(kq['chuong'])} money lessons explained in full, {ngay_chu}. Each one is the long version of a Short from the channel.", "", "CHAPTERS"] + [f"{int(a // 60)}:{int(a % 60):02d} {b}" for a, b in kq["chuong"]]
                    + ["", cfg["tai_chinh"]["mien_tru"], "", "#personalfinance #money"])
     tt.them_hang_doi(kq["video"], youtube.gio_dang_ke_tiep(cfg), tieu_de=tieu, mo_ta=md, the=["personal finance", "money tips", "budgeting", "money news"],
                      thumbnail=kq["video"].parent / "thumbnail.jpg", loai="dai", meta={"ngay": hom_qua, "so_short": len(kq["chuong"])})
